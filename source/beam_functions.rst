@@ -13,9 +13,9 @@ Two dimensional beam elements for nonlinear geometric and dynamic analysis are a
     * - beam1s
       - Compute section forces
     * - beam1we
-      - Compute element matrices for beam element on elastic foundation 
+      - Compute element matrices for beam element with elastic support 
     * - beam1ws
-      - Compute section forces for beam element on elastic foundation
+      - Compute section forces for beam element with elastic support
 
 .. list-table:: 2D beam elements
     :widths: 20 120 
@@ -30,17 +30,17 @@ Two dimensional beam elements for nonlinear geometric and dynamic analysis are a
     * - beam2ts
       - Compute section forces for Timoshenko beam element
     * - beam2we
-      - Compute element matrices for beam element on elastic foundation 
+      - Compute element matrices for beam element with elastic support 
     * - beam2ws
-      - Compute section forces for beam element on elastic foundation 
+      - Compute section forces for beam element with elastic support
     * - beam2ge
-      - Compute element matrices for geometric nonlinear beam element 
+      - Compute element matrices for beam element with geometric nonlinearity considering approximate solution
     * - beam2gs
-      - Compute section forces for geometric nonlinear beam element 
+      - Compute section forces for beam element with geometric nonlinearity considering approximate solution
     * - beam2gxe
-      - Compute element matrices for geometric nonlinear exact beam element 
+      - Compute element matrices for beam element with geometric nonlinearity considering exact solution
     * - beam2gxs
-      - Compute section forces for geometric nonlinear exact beam element 
+      - Compute section forces beam element with geometric nonlinearity considering exact solution
     * - beam2de
       - Compute element matrices for dynamic analysis 
     * - beam2ds

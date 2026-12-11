@@ -31,19 +31,19 @@ bar1e
     
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = bar1e(ex, ep)
-        [Ke, fe] = bar1e(ex, ep, eq)
+            Ke = bar1e(ex, ep)
+            [Ke, fe] = bar1e(ex, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.bar1e(ex, ep)
-        Ke, fe = cfc.bar1e(ex, ep, eq)
+            Ke = cfc.bar1e(ex, ep)
+            Ke, fe = cfc.bar1e(ex, ep, eq)
 
 :Description:
 
@@ -93,7 +93,7 @@ bar1e
 
     .. math::
 
-        D_{EA} = EA; \quad L = x_2 - x_1
+        D_{EA} = EA \qquad L = x_2 - x_1
 
     The element load vector :math:`\bar{\mathbf{f}}_l^e`, stored in :code:`fe`, is computed according to
 

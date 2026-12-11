@@ -35,23 +35,23 @@ beam2s
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        [es] = beam2s(ex, ey, ep, ed)
-        [es] = beam2s(ex, ey, ep, ed, eq)
-        [es, edi] = beam2s(ex, ey, ep, ed, eq, n)
-        [es, edi, eci] = beam2s(ex, ey, ep, ed, eq, n)
+            [es] = beam2s(ex, ey, ep, ed)
+            [es] = beam2s(ex, ey, ep, ed, eq)
+            [es, edi] = beam2s(ex, ey, ep, ed, eq, n)
+            [es, edi, eci] = beam2s(ex, ey, ep, ed, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.beam2s(ex, ey, ep, ed)
-        es = cfc.beam2s(ex, ey, ep, ed, eq)
-        es, edi = cfc.beam2s(ex, ey, ep, ed, eq, n)
-        es, edi, eci = cfc.beam2s(ex, ey, ep, ed, eq, n)
+            es = cfc.beam2s(ex, ey, ep, ed)
+            es = cfc.beam2s(ex, ey, ep, ed, eq)
+            es, edi = cfc.beam2s(ex, ey, ep, ed, eq, n)
+            es, edi, eci = cfc.beam2s(ex, ey, ep, ed, eq, n)
 
 :Description:
 
@@ -117,8 +117,8 @@ beam2s
         \begin{bmatrix}
         \bar{u}_1 \\
         \bar{u}_4
-        \end{bmatrix},
-        \quad
+        \end{bmatrix}
+        \qquad
         \bar{\mathbf{a}}^e_{\text{beam}} =
         \begin{bmatrix}
         \bar{u}_2 \\

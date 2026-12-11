@@ -32,19 +32,19 @@ beam1e
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = beam1e(ex, ep)
-        [Ke, fe] = beam1e(ex, ep, eq)
+            Ke = beam1e(ex, ep)
+            [Ke, fe] = beam1e(ex, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.beam1e(ex, ep)
-        Ke, fe = cfc.beam1e(ex, ep, eq)
+            Ke = cfc.beam1e(ex, ep)
+            Ke, fe = cfc.beam1e(ex, ep, eq)
 
 
 :Description:
@@ -96,9 +96,9 @@ beam1e
 
     .. math::
 
-        D_{EI} = EI; \quad L = x_2 - x_1
+        D_{EI} = EI \qquad L = x_2 - x_1
 
-    The element loads :math:`\bar{\mathbf{f}}_l^e` stored in the variable :code:`fe` are computed according to
+    The element loads :math:`\bar{\mathbf{f}}_l^e`, stored in the variable :code:`fe`, are computed according to
 
     .. math::
 

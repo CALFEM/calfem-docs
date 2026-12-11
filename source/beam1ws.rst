@@ -34,21 +34,21 @@ beam1ws
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code:: matlab
+        .. code:: matlab
 
-        es = beam1ws(ex, ep, ed)
-        es = beam1ws(ex, ep, ed, eq)
-        [es, edi, eci] = beam1ws(ex, ep, ed, eq, n)
+            es = beam1ws(ex, ep, ed)
+            es = beam1ws(ex, ep, ed, eq)
+            [es, edi, eci] = beam1ws(ex, ep, ed, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.beam1ws(ex, ep, ed)
-        es = cfc.beam1ws(ex, ep, ed, eq)
-        es, edi, eci = cfc.beam1ws(ex, ep, ed, eq, n)
+            es = cfc.beam1ws(ex, ep, ed)
+            es = cfc.beam1ws(ex, ep, ed, eq)
+            es, edi, eci = cfc.beam1ws(ex, ep, ed, eq, n)
 
 :Description:
 

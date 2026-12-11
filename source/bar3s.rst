@@ -31,23 +31,23 @@ bar3s
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        es = bar3s(ex, ey, ez, ep, ed)
-        es = bar3s(ex, ey, ez, ep, ed, eq)
-        [es, edi] = bar3s(ex, ey, ez, ep, ed, eq, n)
-        [es, edi, eci] = bar3s(ex, ey, ez, ep, ed, eq, n)
+            es = bar3s(ex, ey, ez, ep, ed)
+            es = bar3s(ex, ey, ez, ep, ed, eq)
+            [es, edi] = bar3s(ex, ey, ez, ep, ed, eq, n)
+            [es, edi, eci] = bar3s(ex, ey, ez, ep, ed, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.bar3s(ex, ey, ez, ep, ed)
-        es = cfc.bar3s(ex, ey, ez, ep, ed, eq)
-        es, edi = cfc.bar3s(ex, ey, ez, ep, ed, eq, n)
-        es, edi, eci = cfc.bar3s(ex, ey, ez, ep, ed, eq, n)
+            es = cfc.bar3s(ex, ey, ez, ep, ed)
+            es = cfc.bar3s(ex, ey, ez, ep, ed, eq)
+            es, edi = cfc.bar3s(ex, ey, ez, ep, ed, eq, n)
+            es, edi, eci = cfc.bar3s(ex, ey, ez, ep, ed, eq, n)                         
 
 :Description:
 

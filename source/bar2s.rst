@@ -30,23 +30,23 @@ bar2s
 
 :Syntax:
 
-.. only:: matlab
+     .. only:: matlab
 
-    .. code:: matlab
+          .. code:: matlab
 
-        es = bar2s(ex, ey, ep, ed)
-        es = bar2s(ex, ey, ep, ed, eq)
-        [es, edi] = bar2s(ex, ey, ep, ed, eq, n)
-        [es, edi, eci] = bar2s(ex, ey, ep, ed, eq, n)
+               es = bar2s(ex, ey, ep, ed)
+               es = bar2s(ex, ey, ep, ed, eq)
+               [es, edi] = bar2s(ex, ey, ep, ed, eq, n)
+               [es, edi, eci] = bar2s(ex, ey, ep, ed, eq, n)
 
-.. only:: python
+     .. only:: python
 
-    .. code-block:: python
+          .. code-block:: python
 
-        es = cfc.bar2s(ex, ey, ep, ed)
-        es = cfc.bar2s(ex, ey, ep, ed, eq)
-        es, edi = cfc.bar2s(ex, ey, ep, ed, eq, n)
-        es, edi, eci = cfc.bar2s(ex, ey, ep, ed, eq, n)    
+               es = cfc.bar2s(ex, ey, ep, ed)
+               es = cfc.bar2s(ex, ey, ep, ed, eq)
+               es, edi = cfc.bar2s(ex, ey, ep, ed, eq, n)
+               es, edi, eci = cfc.bar2s(ex, ey, ep, ed, eq, n)    
 
 :Description:
      :code:`bar2s` computes the normal force in the two dimensional bar element :code:`bar2e`.

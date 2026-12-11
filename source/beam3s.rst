@@ -36,23 +36,23 @@ beam3s
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        es = beam3s(ex, ey, ez, eo, ep, ed)
-        es = beam3s(ex, ey, ez, eo, ep, ed, eq)
-        [es, edi] = beam3s(ex, ey, ez, eo, ep, ed, eq, n)
-        [es, edi, eci] = beam3s(ex, ey, ez, eo, ep, ed, eq, n)
+            es = beam3s(ex, ey, ez, eo, ep, ed)
+            es = beam3s(ex, ey, ez, eo, ep, ed, eq)
+            [es, edi] = beam3s(ex, ey, ez, eo, ep, ed, eq, n)
+            [es, edi, eci] = beam3s(ex, ey, ez, eo, ep, ed, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.beam3s(ex, ey, ez, eo, ep, ed)
-        es = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq)
-        es, edi = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, n)
-        es, edi, eci = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, n)
+            es = cfc.beam3s(ex, ey, ez, eo, ep, ed)
+            es = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq)
+            es, edi = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, n)
+            es, edi, eci = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, n)
 
 :Description:
 
@@ -62,11 +62,12 @@ beam3s
 
     The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If a distributed load is applied to the element, the variable :code:`eq` must be included. The number of evaluation points for section forces and displacements are determined by :code:`n`. If :code:`n` is omitted, only the ends of the beam are evaluated.
 
-    The output variables:
+    The output variables
 
     :code:`es`:math:`= \begin{bmatrix}
     N(0) & V_{\bar{y}}(0)  & V_{\bar{z}}(0)  & T(0)  & M_{\bar{y}}(0) & M_{\bar{z}}(0) \\
     N(\bar{x}_{2}) & V_{\bar{y}}(\bar{x}_{2}) & V_{\bar{z}}(\bar{x}_{2}) & T(\bar{x}_{2}) & M_{\bar{y}}(\bar{x}_{2}) & M_{\bar{z}}(\bar{x}_{2}) \\
+    \vdots & \vdots & \vdots & \vdots \\
     N(\bar{x}_{n-1}) & V_{\bar{y}}(\bar{x}_{n-1}) & V_{\bar{z}}(\bar{x}_{n-1}) & T(\bar{x}_{n-1}) & M_{\bar{y}}(\bar{x}_{n-1}) & M_{\bar{z}}(\bar{x}_{n-1}) \\
     N(L) & V_{\bar{y}}(L) & V_{\bar{z}}(L) & T(\bar{x}_{n-1}) & M_{\bar{y}}(L) & M_{\bar{z}}(L)
     \end{bmatrix}`
@@ -114,18 +115,18 @@ beam3s
         \begin{bmatrix}
         \bar{u}_1 \\
         \bar{u}_7
-        \end{bmatrix};
-        \quad
+        \end{bmatrix}
+        \qquad
         \bar{\mathbf{a}}^e_{\text{beam},\bar{z}}=
         \begin{bmatrix}
         \bar{u}_2 \\ \bar{u}_6 \\ \bar{u}_8 \\ \bar{u}_{12}
-        \end{bmatrix};
-        \quad
+        \end{bmatrix}
+        \qquad
         \bar{\mathbf{a}}^e_{\text{beam},\bar{y}}=
         \begin{bmatrix}
         \bar{u}_3 \\ -\bar{u}_5 \\ \bar{u}_9 \\ -\bar{u}_{11}
-        \end{bmatrix};
-        \quad
+        \end{bmatrix}
+        \qquad
         \bar{\mathbf{a}}^e_{\text{torsion}}=
         \begin{bmatrix}
         \bar{u}_4 \\

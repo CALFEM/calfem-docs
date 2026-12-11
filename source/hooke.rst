@@ -17,9 +17,18 @@ hooke
     Compute material matrix for a linear elastic and isotropic material.
 
 :Syntax:
-    .. code:: matlab
 
-        D = hooke(ptype, E, v)
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            D = hooke(ptype, E, v)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            D = cfc.hooke(ptype, E, v)
 
 :Description:
     The function :code:`hooke` computes the material matrix :math:`\mathbf{D}` for a linear elastic and isotropic material.

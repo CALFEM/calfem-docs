@@ -31,23 +31,23 @@ bar1ws
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code:: matlab
-    
-        es = bar1ws(ex, ep, ed)
-        es = bar1ws(ex, ep, ed, eq)
-        [es, edi] = bar1ws(ex, ep, ed, eq, n)
-        [es, edi, eci] = bar1ws(ex, ep, ed, eq, n)
+        .. code:: matlab
+        
+            es = bar1ws(ex, ep, ed)
+            es = bar1ws(ex, ep, ed, eq)
+            [es, edi] = bar1ws(ex, ep, ed, eq, n)
+            [es, edi, eci] = bar1ws(ex, ep, ed, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.bar1ws(ex, ep, ed)
-        es = cfc.bar1ws(ex, ep, ed, eq)
-        es, edi = cfc.bar1ws(ex, ep, ed, eq, n)
-        es, edi, eci = cfc.bar1ws(ex, ep, ed, eq, n)    
+            es = cfc.bar1ws(ex, ep, ed)
+            es = cfc.bar1ws(ex, ep, ed, eq)
+            es, edi = cfc.bar1ws(ex, ep, ed, eq, n)
+            es, edi, eci = cfc.bar1ws(ex, ep, ed, eq, n)    
 
 :Description:
     :code:`bar1ws` computes the normal force in the one dimensional bar element :code:`bar1we`.

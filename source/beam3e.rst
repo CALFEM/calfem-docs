@@ -33,19 +33,19 @@ beam3e
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = beam3e(ex, ey, ez, eo, ep)
-        [Ke, fe] = beam3e(ex, ey, ez, eo, ep, eq)
+            Ke = beam3e(ex, ey, ez, eo, ep)
+            [Ke, fe] = beam3e(ex, ey, ez, eo, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.beam3e(ex, ey, ez, eo, ep)
-        Ke, fe = cfc.beam3e(ex, ey, ez, eo, ep, eq)
+            Ke = cfc.beam3e(ex, ey, ez, eo, ep)
+            Ke, fe = cfc.beam3e(ex, ey, ez, eo, ep, eq)
 
 :Description:
 
@@ -67,7 +67,7 @@ beam3e
 
     :code:`ep`:math:`= [E \;\; G \;\; A \;\; I_{\bar{y}} \;\; I_{\bar{z}} \;\; K_v]`
  
-    supplies the modulus of elasticity :math:`E`, the shear modulus :math:`G`, the cross section area :math:`A`, the moment of inertia with respect to the :math:`\bar{y}` axis :math:`I_{\bar{y}}`, the moment of inertia with respect to the :math:`\bar{z}` axis :math:`I_{\bar{z}}`, and St. Venant torsion constant :math:`K_v`.
+    supplies the modulus of elasticity :math:`E`, the shear modulus :math:`G`, the cross section area :math:`A`, the moment of inertia with respect to the :math:`\bar{y}` axis :math:`I_{\bar{y}}`, the moment of inertia with respect to the :math:`\bar{z}` axis :math:`I_{\bar{z}}`, and Saint-Venant torsion constant :math:`K_v`.
 
     The element load vector :code:`fe` can also be computed if uniformly distributed loads are applied to the element. The optional input variable
 
@@ -104,7 +104,19 @@ beam3e
         \end{array}
         \right]
 
-    and
+    where the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI_{\bar z}}`, the bending stiffness :math:`D_{EI_{\bar y}}`, and the Saint-Venant torsion stiffness :math:`D_{GK}` are given by
+
+    .. math::
+
+        D_{EA} = EA \qquad D_{EI_{\bar z}} = EI_{\bar z} \qquad D_{EI_{\bar y}} = EI_{\bar y} \qquad D_{GK} = GK_v
+
+    The length :math:`L` is given by
+
+    .. math::
+
+        L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}
+    
+    The transformation matrix :math:`\mathbf{G}` is given by
 
     .. math::
 
@@ -125,19 +137,7 @@ beam3e
         \end{array}
         \right]
 
-    where the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI_{\bar z}}`, the bending stiffness :math:`D_{EI_{\bar y}}`, and the St. Venant torsion stiffness :math:`D_{GK}` are given by
-
-    .. math::
-
-        D_{EA} = EA; \quad D_{EI_{\bar z}} = EI_{\bar z}; \quad D_{EI_{\bar y}} = EI_{\bar y}; \quad D_{GK} = GK_v
-
-    The length :math:`L` is given by
-
-    .. math::
-
-        L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}
-
-    The transformation matrix :math:`\mathbf{G}` contains direction cosines computed as
+    with the direction cosines computed as
 
     .. math::
 

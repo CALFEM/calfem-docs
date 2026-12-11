@@ -60,6 +60,15 @@ spring1s
     contains the spring force, or the analog quantity. 
 
 :Theory:
+
+    The nodal displacements are given by
+
+    .. math::
+
+        \mathbf{a}^e = \begin{bmatrix} u_1 \\ u_2 \end{bmatrix}
+
+    The transpose of :math:`\mathbf{a}^e` is stored in :code:`ed`.
+
     The spring force :math:`N`, or analog quantity, is computed according to
 
     .. math::

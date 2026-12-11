@@ -38,23 +38,23 @@ beam2gxs
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        [es,Qx] = beam2gxs(ex, ey, ep, ed, Qx)
-        [es,Qx] = beam2gxs(ex, ey, ep, ed, Qx, eq)
-        [es,Qx,edi] = beam2gxs(ex, ey, ep, ed, Qx, eq, n)
-        [es,Qx,edi,eci] = beam2gxs(ex, ey, ep, ed, Qx, eq, n)
+            [es,Qx] = beam2gxs(ex, ey, ep, ed, Qx)
+            [es,Qx] = beam2gxs(ex, ey, ep, ed, Qx, eq)
+            [es,Qx,edi] = beam2gxs(ex, ey, ep, ed, Qx, eq, n)
+            [es,Qx,edi,eci] = beam2gxs(ex, ey, ep, ed, Qx, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es,Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx)
-        es,Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq)
-        es,Qx,edi = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq, n)
-        es,Qx,edi,eci = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq, n)
+            es,Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx)
+            es,Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq)
+            es,Qx,edi = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq, n)
+            es,Qx,edi,eci = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq, n)
 
 :Description:
 
@@ -111,7 +111,7 @@ beam2gxs
         \bar{u}_1 \\
         \bar{u}_4
         \end{bmatrix}
-        ; \quad
+        \qquad
         \bar{\mathbf{a}}^e_{\text{beam}} =
         \begin{bmatrix}
         \bar{u}_2 \\ \bar{u}_3 \\ \bar{u}_5 \\ \bar{u}_6

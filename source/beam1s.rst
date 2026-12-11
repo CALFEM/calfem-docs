@@ -33,23 +33,21 @@ beam1s
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-    .. code-block:: matlab
+            es = beam1s(ex, ep, ed)
+            es = beam1s(ex, ep, ed, eq)
+            [es, edi, eci] = beam1s(ex, ep, ed, eq, n)
 
-        es = beam1s(ex, ep, ed)
-        es = beam1s(ex, ep, ed, eq)
-        [es, edi, eci] = beam1s(ex, ep, ed, eq, n)
+    .. only:: python
 
-.. only:: python
+        .. code-block:: python
 
-    .. code-block:: python
-
-        es = cfc.beam1s(ex, ep, ed)
-        es = cfc.beam1s(ex, ep, ed, eq)
-        es, edi, eci = cfc.beam1s(ex, ep, ed, eq, n)
+            es = cfc.beam1s(ex, ep, ed)
+            es = cfc.beam1s(ex, ep, ed, eq)
+            es, edi, eci = cfc.beam1s(ex, ep, ed, eq, n)
 
 :Description:
 

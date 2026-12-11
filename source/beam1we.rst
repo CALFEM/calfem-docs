@@ -34,23 +34,23 @@ beam1we
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = beam1we(ex, ep)
-        [Ke, fe] = beam1we(ex, ep, eq)
+            Ke = beam1we(ex, ep)
+            [Ke, fe] = beam1we(ex, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.beam1we(ex, ep)
-        Ke, fe = cfc.beam1we(ex, ep, eq)
+            Ke = cfc.beam1we(ex, ep)
+            Ke, fe = cfc.beam1we(ex, ep, eq)
 
 :Description:
 
-    :code:`beam1we` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a one dimensional beam element with elastic support.
+    :code:`beam1we` provides the element stiffness matrix :math:`\bar{\mathbf{K}}^e` for a one dimensional beam element with elastic support.
 
     The input variables
 
@@ -116,7 +116,7 @@ beam1we
 
         D_{EI} = EI \qquad L = x_2 - x_1
 
-    The element loads :math:`\bar{\mathbf{f}}_l^e` stored in the variable :code:`fe` are computed according to
+    The element loads :math:`\bar{\mathbf{f}}_l^e`, stored in the variable :code:`fe`, are computed according to
 
     .. math::
 

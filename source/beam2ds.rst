@@ -34,19 +34,19 @@ beam2ds
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-    .. code:: matlab
+        .. code:: matlab
 
-        es = beam2ds(ex, ey, ep, ed, ev, ea)
+            es = beam2ds(ex, ey, ep, ed, ev, ea)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.beam2ds(ex, ey, ep, ed, ev, ea)
+            es = cfc.beam2ds(ex, ey, ep, ed, ev, ea)
 
 :Description:
 
@@ -55,7 +55,7 @@ beam2ds
     The input variables :code:`ex`, :code:`ey` and :code:`ep` are defined in
     :code:`beam2de`. The element displacements, velocities, and accelerations, stored in :code:`ed`, :code:`ev`, and :code:`ea` respectively, are obtained by the function :code:`extract_ed`.
 
-    The output variable :code:`es` 
+    The output variable
 
     :code:`es`:math:`= \begin{bmatrix}
     N_1 & V_1 & M_1 \\

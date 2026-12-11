@@ -34,21 +34,21 @@ beam2ws
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        es = beam2ws(ex, ey, ep, ed)
-        es = beam2ws(ex, ey, ep, ed, eq)
-        [es, edi, eci] = beam2ws(ex, ey, ep, ed, eq, n)
+            es = beam2ws(ex, ey, ep, ed)
+            es = beam2ws(ex, ey, ep, ed, eq)
+            [es, edi, eci] = beam2ws(ex, ey, ep, ed, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.beam2ws(ex, ey, ep, ed)
-        es = cfc.beam2ws(ex, ey, ep, ed, eq)
-        es, edi, eci = cfc.beam2ws(ex, ey, ep, ed, eq, n)
+            es = cfc.beam2ws(ex, ey, ep, ed)
+            es = cfc.beam2ws(ex, ey, ep, ed, eq)
+            es, edi, eci = cfc.beam2ws(ex, ey, ep, ed, eq, n)
 
 :Description:
 
@@ -56,8 +56,7 @@ beam2ws
     along the beam element :code:`beam2we`.
 
     The input variables :code:`ex`, :code:`ey`, :code:`ep` and :code:`eq` are defined in
-    :code:`beam2we`, and the element displacements, stored
-    in :code:`ed`, are obtained by the function :code:`extract_ed`.
+    :code:`beam2we`, and the element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`.
     If distributed loads are applied to the element, the variable :code:`eq` must be
     included.
     The number of evaluation points for section forces and displacements are
@@ -105,8 +104,7 @@ beam2ws
         \end{bmatrix}
         = \mathbf{G} \mathbf{a}^e
 
-    where :math:`\mathbf{G}` is described in :code:`beam2we`
-    and the transpose of :math:`\mathbf{a}^e` is stored in :code:`ed`.
+    where :math:`\mathbf{G}` is described in :code:`beam2e` and the transpose of :math:`\mathbf{a}^e` is stored in :code:`ed`.
     The displacements associated with bar action and beam action are determined as
 
     .. math::

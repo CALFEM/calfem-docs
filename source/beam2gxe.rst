@@ -34,19 +34,19 @@ beam2gxe
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = beam2gxe(ex, ey, ep, Qx)
-        [Ke, fe] = beam2gxe(ex, ey, ep, Qx, eq)
+            Ke = beam2gxe(ex, ey, ep, Qx)
+            [Ke, fe] = beam2gxe(ex, ey, ep, Qx, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.beam2gxe(ex, ey, ep, Qx)
-        Ke, fe = cfc.beam2gxe(ex, ey, ep, Qx, eq)
+            Ke = cfc.beam2gxe(ex, ey, ep, Qx)
+            Ke, fe = cfc.beam2gxe(ex, ey, ep, Qx, eq)
 
 :Description:
 
@@ -82,7 +82,8 @@ beam2gxe
 
         \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
 
-    with
+    where :math:`\mathbf{G}` is described in :code:`beam2e`
+    and :math:`\bar{\mathbf{K}}^e` is given by
 
     .. math::
 
@@ -95,29 +96,11 @@ beam2gxe
         0 & \frac{6 D_{EI}}{L^2} \phi_2 & \frac{2 D_{EI}}{L} \phi_4 & 0 & -\frac{6 D_{EI}}{L^2} \phi_2 & \frac{4 D_{EI}}{L} \phi_3
         \end{bmatrix}
 
-    .. math::
-
-        \mathbf{G} = \begin{bmatrix}
-        n_{x\bar{x}} & n_{y\bar{x}} & 0 & 0 & 0 & 0 \\
-        n_{x\bar{y}} & n_{y\bar{y}} & 0 & 0 & 0 & 0 \\
-        0 & 0 & 1 & 0 & 0 & 0 \\
-        0 & 0 & 0 & n_{x\bar{x}} & n_{y\bar{x}} & 0 \\
-        0 & 0 & 0 & n_{x\bar{y}} & n_{y\bar{y}} & 0 \\
-        0 & 0 & 0 & 0 & 0 & 1
-        \end{bmatrix}
-
     where the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI}` and the length :math:`L` are given by
 
     .. math::
 
-        D_{EA} = EA; \quad D_{EI} = EI; \quad L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
-
-    The transformation matrix :math:`\mathbf{G}` contains the direction cosines
-
-    .. math::
-
-        n_{x\bar{x}} = n_{y\bar{y}} = \frac{x_2 - x_1}{L} \qquad
-        n_{y\bar{x}} = -n_{x\bar{y}} = \frac{y_2 - y_1}{L}
+        D_{EA} = EA \qquad D_{EI} = EI \qquad L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 
     For axial compression (:math:`Q_{\bar{x}} < 0`):
 
@@ -155,10 +138,7 @@ beam2gxe
 
         k = \sqrt{\frac{Q_{\bar{x}}}{D_{EI}}} \qquad \phi_1 = \frac{kL}{2} \coth \frac{kL}{2}
 
-    Element Loads
-    ^^^^^^^^^^^^^
-
-    The element loads :math:`\mathbf{f}^e_l` stored in the variable :code:`fe` are computed according to
+    The element loads :math:`\mathbf{f}^e_l`, stored in the variable :code:`fe`, are computed according to
 
     .. math::
 
@@ -168,7 +148,7 @@ beam2gxe
 
     .. math::
 
-        \bar{\mathbf{f}}^e_l = qL \begin{bmatrix} 0 \\ \frac{1}{2} \\ \frac{L}{12} \psi \\ 0 \\ \frac{1}{2} \\ -\frac{L}{12} \psi \end{bmatrix}
+        \bar{\mathbf{f}}^e_l = q_{\bar{y}} L \begin{bmatrix} 0 \\ \frac{1}{2} \\ \frac{L}{12} \psi \\ 0 \\ \frac{1}{2} \\ -\frac{L}{12} \psi \end{bmatrix}
 
     For an axial compressive force (:math:`Q_{\bar{x}} < 0`):
 

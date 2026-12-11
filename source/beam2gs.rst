@@ -34,23 +34,23 @@ beam2gs
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code:: matlab
+        .. code:: matlab
 
-        [es, Qx] = beam2gs(ex, ey, ep, ed, Qx)
-        [es, Qx] = beam2gs(ex, ey, ep, ed, Qx, eq)
-        [es, Qx, edi] = beam2gs(ex, ey, ep, ed, Qx, eq, n)
-        [es, Qx, edi, eci] = beam2gs(ex, ey, ep, ed, Qx, eq, n)
+            [es, Qx] = beam2gs(ex, ey, ep, ed, Qx)
+            [es, Qx] = beam2gs(ex, ey, ep, ed, Qx, eq)
+            [es, Qx, edi] = beam2gs(ex, ey, ep, ed, Qx, eq, n)
+            [es, Qx, edi, eci] = beam2gs(ex, ey, ep, ed, Qx, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx)
-        es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx, eq)
-        es, Qx, edi = cfc.beam2gs(ex, ey, ep, ed, Qx, eq, n)
-        es, Qx, edi, eci = cfc.beam2gs(ex, ey, ep, ed, Qx, eq, n)
+            es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx)
+            es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx, eq)
+            es, Qx, edi = cfc.beam2gs(ex, ey, ep, ed, Qx, eq, n)
+            es, Qx, edi, eci = cfc.beam2gs(ex, ey, ep, ed, Qx, eq, n)
 
 :Description:
 
@@ -98,7 +98,7 @@ beam2gs
         \end{bmatrix}
         = \mathbf{G} \mathbf{a}^e
 
-    where :math:`\mathbf{G}` is described in :code:`beam2ge` and the transpose of :math:`\mathbf{a}^e` is stored in :code:`ed`.
+    where :math:`\mathbf{G}` is described in :code:`beam2e` and the transpose of :math:`\mathbf{a}^e` is stored in :code:`ed`.
 
     The displacements associated with bar action and beam action are determined as
 
@@ -108,7 +108,7 @@ beam2gs
         \begin{bmatrix}
         \bar{u}_1 \\
         \bar{u}_4
-        \end{bmatrix};
+        \end{bmatrix}
         \qquad
         \bar{\mathbf{a}}^e_{\mathrm{beam}} =
         \begin{bmatrix}

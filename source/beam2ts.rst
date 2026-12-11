@@ -36,21 +36,21 @@ beam2ts
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        es = beam2ts(ex, ey, ep, ed)
-        es = beam2ts(ex, ey, ep, ed, eq)
-        [es, edi, eci] = beam2ts(ex, ey, ep, ed, eq, n)
+            es = beam2ts(ex, ey, ep, ed)
+            es = beam2ts(ex, ey, ep, ed, eq)
+            [es, edi, eci] = beam2ts(ex, ey, ep, ed, eq, n)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        es = cfc.beam2ts(ex, ey, ep, ed)
-        es = cfc.beam2ts(ex, ey, ep, ed, eq)
-        es, edi, eci = cfc.beam2ts(ex, ey, ep, ed, eq, n)
+            es = cfc.beam2ts(ex, ey, ep, ed)
+            es = cfc.beam2ts(ex, ey, ep, ed, eq)
+            es, edi, eci = cfc.beam2ts(ex, ey, ep, ed, eq, n)
 
 :Description:
 
@@ -58,8 +58,7 @@ beam2ts
     along the beam element :code:`beam2te`.
 
     The input variables :code:`ex`, :code:`ey`, :code:`ep` and :code:`eq` are defined in
-    :code:`beam2te`. The element displacements, stored
-    in :code:`ed`, are obtained by the function :code:`extract_ed`.
+    :code:`beam2te`. The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`.
     If distributed loads are applied to the element, the variable :code:`eq` must be
     included.
     The number of evaluation points for section forces and displacements are
@@ -67,21 +66,6 @@ beam2ts
     beam are evaluated.
 
     The output variables
-
-    .. math::
-
-        \begin{aligned}
-        \mathrm{es} &= \left[\; \mathbf{N} \; \mathbf{V} \; \mathbf{M}\; \right] \\
-        \mathrm{edi} &= \left[\; \mathbf{u} \; \mathbf{v} \; \boldsymbol{\theta} \; \right] \\
-        \mathrm{eci} &= \left[ \bar{\mathbf{x}} \right]
-        \end{aligned}
-
-    consist of column matrices that contain
-    the section forces, the displacements and rotation of the cross section
-    (note that the rotation :math:`\theta` is not equal to
-    :math:`\frac{d\bar v}{d\bar x}`),
-    and the evaluation points on the local :math:`\bar{x}`-axis.
-    The explicit matrix expressions are
 
     :code:`es`:math:`= \begin{bmatrix}
     N(0) & V(0) & M(0) \\
@@ -92,11 +76,11 @@ beam2ts
     \end{bmatrix}`
     :math:`\quad`
     :code:`edi`:math:`= \begin{bmatrix}
-    u_{1} & v_{1} & \theta_1   \\
-    u_{2} & v_{2} & \theta_2 \\
-    \vdots  & \vdots & \vdots   \\
-    u_{n-1} & v_{n-1} & \theta_{n-1}\\
-    u_{n} & v_{n} & \theta_n
+    u(0)            & v(0)              & \theta(0)             \\
+    u(\bar{x}_2)    & v(\bar{x}_2)      & \theta(\bar{x}_2)     \\
+    \vdots          & \vdots            & \vdots                \\
+    u(\bar{x}_{n-1})& v(\bar{x}_{n-1})  & \theta(\bar{x}_{n-1}) \\
+    u(L)            & v(L)              & \theta(L)
     \end{bmatrix}` 
     :math:`\quad` 
     :code:`eci`:math:`= \begin{bmatrix}
@@ -107,7 +91,7 @@ beam2ts
     L
     \end{bmatrix}` 
 
-    where :math:`L` is the length of the beam element.
+    contain the section forces, the displacements and rotation of the cross section (note that the rotation :math:`\theta` is not equal to :math:`\frac{d\bar v}{d\bar x}`), and the evaluation points on the local :math:`\bar{x}`-axis. :math:`L` is the length of the beam element.
 
 :Theory:
 

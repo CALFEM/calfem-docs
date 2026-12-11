@@ -30,19 +30,19 @@ bar2e
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = bar2e(ex, ey, ep)
-        [Ke, fe] = bar2e(ex, ey, ep, eq)
+            Ke = bar2e(ex, ey, ep)
+            [Ke, fe] = bar2e(ex, ey, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.bar2e(ex, ey, ep)
-        Ke, fe = cfc.bar2e(ex, ey, ep, eq)
+            Ke = cfc.bar2e(ex, ey, ep)
+            Ke, fe = cfc.bar2e(ex, ey, ep, eq)
 
 :Description:
     :code:`bar2e` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional bar element.

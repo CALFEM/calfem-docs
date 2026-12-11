@@ -16,7 +16,7 @@ bar2gs
 ^^^^^^
 
 :Purpose:
-    Compute normal force in a two dimensional bar element with geometric nonlinearity.
+     Compute the normal force and the axial force in a two dimensional bar element with geometric nonlinearity. 
     
      .. only:: html
           
@@ -32,24 +32,24 @@ bar2gs
 
 :Syntax:
 
-.. only:: matlab
+     .. only:: matlab
 
-    .. code:: matlab
+          .. code:: matlab
 
-        [es, Qx] = bar2gs(ex, ey, ep, ed)
-        [es, Qx, edi] = bar2gs(ex, ey, ep, ed, n)
-        [es, Qx, edi, eci] = bar2gs(ex, ey, ep, ed, n)
+               [es, Qx] = bar2gs(ex, ey, ep, ed)
+               [es, Qx, edi] = bar2gs(ex, ey, ep, ed, n)
+               [es, Qx, edi, eci] = bar2gs(ex, ey, ep, ed, n)
 
-.. only:: python
+     .. only:: python
 
-    .. code-block:: python
+          .. code-block:: python
 
-        es, Qx = cfc.bar2gs(ex, ey, ep, ed)
-        es, Qx, edi = cfc.bar2gs(ex, ey, ep, ed, n)
-        es, Qx, edi, eci = cfc.bar2gs(ex, ey, ep, ed, n)    
+               es, Qx = cfc.bar2gs(ex, ey, ep, ed)
+               es, Qx, edi = cfc.bar2gs(ex, ey, ep, ed, n)
+               es, Qx, edi, eci = cfc.bar2gs(ex, ey, ep, ed, n)    
 
 :Description:
-     :code:`bar2gs` computes the normal force, axial force and displacements in the two dimensional bar element :code:`bar2ge`.
+     :code:`bar2gs` computes the normal force and the axial force in the two dimensional bar element :code:`bar2ge`.
 
      The input variables :code:`ex`, :code:`ey`, and :code:`ep` are defined in :code:`bar2ge` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. The number of evaluation points for section forces and displacements are determined by ``n``. If ``n`` is omitted, only the ends of the bar are evaluated.
 

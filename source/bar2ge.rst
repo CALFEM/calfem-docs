@@ -32,17 +32,17 @@ bar2ge
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code:: matlab
-        
-        Ke = bar2ge(ex, ey, ep, Qx)
+        .. code:: matlab
+            
+            Ke = bar2ge(ex, ey, ep, Qx)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.bar2ge(ex, ey, ep, Qx)
+            Ke = cfc.bar2ge(ex, ey, ep, Qx)
     
 :Description:
     :code:`bar2ge` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional bar element with geometric nonlinearity.

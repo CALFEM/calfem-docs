@@ -34,19 +34,19 @@ beam2te
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = beam2te(ex, ey, ep)
-        [Ke, fe] = beam2te(ex, ey, ep, eq)
+            Ke = beam2te(ex, ey, ep)
+            [Ke, fe] = beam2te(ex, ey, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.beam2te(ex, ey, ep)
-        Ke, fe = cfc.beam2te(ex, ey, ep, eq)
+            Ke = cfc.beam2te(ex, ey, ep)
+            Ke, fe = cfc.beam2te(ex, ey, ep, eq)
 
 :Description:
 
@@ -97,7 +97,7 @@ beam2te
 
         \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
 
-    where :math:`\mathbf{G}` is described in :code:`beam2e`,
+    where :math:`\mathbf{G}` is described in :code:`beam2e`
     and :math:`\bar{\mathbf{K}}^e` is given by
 
     .. math::
@@ -121,10 +121,11 @@ beam2te
 
     .. math::
 
-        \mu = \frac{12 D_{EI}}{L^2 G A k_s}
+        \mu = \frac{12 D_{EI}}{L^2 D_{GA} k_s}
 
-    The element loads :math:`\mathbf{f}^e_l` stored in
-    the variable :code:`fe` are computed according to
+    with :math:`D_{GA} = GA`.
+
+    The element loads :math:`\mathbf{f}^e_l`, stored in the variable :code:`fe`, are computed according to
 
     .. math::
 

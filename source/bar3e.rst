@@ -31,19 +31,19 @@ bar3e
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = bar3e(ex, ey, ez, ep)
-        [Ke, fe] = bar3e(ex, ey, ez, ep, eq)
+            Ke = bar3e(ex, ey, ez, ep)
+            [Ke, fe] = bar3e(ex, ey, ez, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.bar3e(ex, ey, ez, ep)
-        Ke, fe = cfc.bar3e(ex, ey, ez, ep, eq)
+            Ke = cfc.bar3e(ex, ey, ez, ep)
+            Ke, fe = cfc.bar3e(ex, ey, ez, ep, eq)
 
 :Description:
 

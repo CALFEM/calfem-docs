@@ -33,19 +33,19 @@ beam2e
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = beam2e(ex, ey, ep)
-        [Ke, fe] = beam2e(ex, ey, ep, eq)
+            Ke = beam2e(ex, ey, ep)
+            [Ke, fe] = beam2e(ex, ey, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.beam2e(ex, ey, ep)
-        Ke, fe = cfc.beam2e(ex, ey, ep, eq)
+            Ke = cfc.beam2e(ex, ey, ep)
+            Ke, fe = cfc.beam2e(ex, ey, ep, eq)
 
 :Description:
 
@@ -101,6 +101,14 @@ beam2e
         0 & \frac{6D_{EI}}{L^2} & \frac{2D_{EI}}{L} & 0 & -\frac{6D_{EI}}{L^2} & \frac{4D_{EI}}{L}
         \end{bmatrix}
 
+    with the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI}`, and the length :math:`L` given by
+
+    .. math::
+
+        D_{EA} = EA \qquad D_{EI} = EI \qquad L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+
+    The transformation matrix :math:`\mathbf{G}` is given by
+
     .. math::
 
         \mathbf{G} =
@@ -113,17 +121,11 @@ beam2e
         0 & 0 & 0 & 0 & 0 & 1
         \end{bmatrix}
 
-    where the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI}`, and the length :math:`L` are given by
+    with the direction cosines given by
 
     .. math::
 
-        D_{EA} = EA, \quad D_{EI} = EI, \quad L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
-
-    The transformation matrix :math:`\mathbf{G}` contains the direction cosines
-
-    .. math::
-
-        n_{x\bar{x}} = n_{y\bar{y}} = \frac{x_2 - x_1}{L}, \quad
+        n_{x\bar{x}} = n_{y\bar{y}} = \frac{x_2 - x_1}{L} \qquad
         n_{y\bar{x}} = -n_{x\bar{y}} = \frac{y_2 - y_1}{L}
 
     The element loads :math:`\mathbf{f}^e_l`, stored in the variable :code:`fe`, are computed according to

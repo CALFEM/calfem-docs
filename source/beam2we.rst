@@ -35,19 +35,19 @@ beam2we
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        Ke = beam2we(ex, ey, ep)
-        [Ke, fe] = beam2we(ex, ey, ep, eq)
+            Ke = beam2we(ex, ey, ep)
+            [Ke, fe] = beam2we(ex, ey, ep, eq)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke = cfc.beam2we(ex, ey, ep)
-        Ke, fe = cfc.beam2we(ex, ey, ep, eq)
+            Ke = cfc.beam2we(ex, ey, ep)
+            Ke, fe = cfc.beam2we(ex, ey, ep, eq)
 
 :Description:
 
@@ -79,11 +79,14 @@ beam2we
 
         \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
 
-    where
+    where :math:`\mathbf{G}` is described in :code:`beam2e`
+    and :math:`\bar{\mathbf{K}}^e` is given by
 
     .. math::
 
         \bar{\mathbf{K}}^e = \bar{\mathbf{K}}^e_0 + \bar{\mathbf{K}}^e_s
+
+    with
 
     .. math::
 
@@ -97,6 +100,8 @@ beam2we
         0 & \frac{6 D_{EI}}{L^2} & \frac{2 D_{EI}}{L} & 0 & -\frac{6 D_{EI}}{L^2} & \frac{4 D_{EI}}{L}
         \end{bmatrix}
 
+    and 
+
     .. math::
 
         \bar{\mathbf{K}}^e_s = \frac{L}{420}
@@ -109,32 +114,13 @@ beam2we
         0 & -13k_{\bar{y}}L & -3k_{\bar{y}}L^2 & 0 & -22k_{\bar{y}}L & 4k_{\bar{y}}L^2
         \end{bmatrix}
 
-    .. math::
-
-        \mathbf{G} =
-        \begin{bmatrix}
-        n_{x\bar{x}} & n_{y\bar{x}} & 0 & 0 & 0 & 0 \\
-        n_{x\bar{y}} & n_{y\bar{y}} & 0 & 0 & 0 & 0 \\
-        0 & 0 & 1 & 0 & 0 & 0 \\
-        0 & 0 & 0 & n_{x\bar{x}} & n_{y\bar{x}} & 0 \\
-        0 & 0 & 0 & n_{x\bar{y}} & n_{y\bar{y}} & 0 \\
-        0 & 0 & 0 & 0 & 0 & 1
-        \end{bmatrix}
-
-    where the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI}` and the length :math:`L` are given by
+    and where the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI}` and the length :math:`L` are given by
 
     .. math::
 
-        D_{EA} = EA;\quad D_{EI} = EI;\quad L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+        D_{EA} = EA \qquad D_{EI} = EI \qquad L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 
-    The transformation matrix :math:`\mathbf{G}` contains the direction cosines
-
-    .. math::
-
-        n_{x\bar{x}} = n_{y\bar{y}} = \frac{x_2 - x_1}{L} \qquad
-        n_{y\bar{x}} = -n_{x\bar{y}} = \frac{y_2 - y_1}{L}
-
-    The element loads :math:`\mathbf{f}^e_l` stored in the variable :code:`fe` are computed according to
+    The element loads :math:`\mathbf{f}^e_l`, stored in the variable :code:`fe`, are computed according to
 
     .. math::
 

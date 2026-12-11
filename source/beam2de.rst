@@ -33,19 +33,19 @@ beam2de
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        [Ke, Me] = beam2de(ex, ey, ep)
-        [Ke, Me, Ce] = beam2de(ex, ey, ep)
+            [Ke, Me] = beam2de(ex, ey, ep)
+            [Ke, Me, Ce] = beam2de(ex, ey, ep)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ke, Me = cfc.beam2de(ex, ey, ep)
-        Ke, Me, Ce = cfc.beam2de(ex, ey, ep)
+            Ke, Me = cfc.beam2de(ex, ey, ep)
+            Ke, Me, Ce = cfc.beam2de(ex, ey, ep)
 
 :Description:
 
