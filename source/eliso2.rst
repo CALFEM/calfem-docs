@@ -18,19 +18,20 @@ eliso2
     Display element iso lines for two dimensional elements.
 
 :Syntax:
-.. only:: matlab
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        eliso2(Ex, Ey, Ed, isov)
-        eliso2(Ex, Ey, Ed, isov, plotpar)
+        .. code-block:: matlab
 
-.. only:: python
+            eliso2(Ex, Ey, Ed, isov)
+            eliso2(Ex, Ey, Ed, isov, plotpar)
 
-    .. code-block:: python
+    .. only:: python
 
-        cfv.eliso2(Ex, Ey, Ed, isov)
-        cfv.eliso2(Ex, Ey, Ed, isov, plotpar)
+        .. code-block:: python
+
+            cfv.eliso2(Ex, Ey, Ed, isov)
+            cfv.eliso2(Ex, Ey, Ed, isov, plotpar)
 
 :Description:
     :code:`eliso2` displays element iso lines for a number of elements of the same type.

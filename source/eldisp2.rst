@@ -19,21 +19,22 @@ eldisp2
 
 
 :Syntax:
-.. only:: matlab
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [sfac] = eldisp2(Ex, Ey, Ed)
-        [sfac] = eldisp2(Ex, Ey, Ed, plotpar)
-        eldisp2(Ex, Ey, Ed, plotpar, sfac)
+        .. code-block:: matlab
 
-.. only:: python
+            [sfac] = eldisp2(Ex, Ey, Ed)
+            [sfac] = eldisp2(Ex, Ey, Ed, plotpar)
+            eldisp2(Ex, Ey, Ed, plotpar, sfac)
 
-    .. code-block:: python
+    .. only:: python
 
-        sfac = cfv.eldisp2(Ex, Ey, Ed)
-        sfac = cfv.eldisp2(Ex, Ey, Ed, plotpar)
-        cfv.eldisp2(Ex, Ey, Ed, plotpar, sfac)
+        .. code-block:: python
+
+            sfac = cfv.eldisp2(Ex, Ey, Ed)
+            sfac = cfv.eldisp2(Ex, Ey, Ed, plotpar)
+            cfv.eldisp2(Ex, Ey, Ed, plotpar, sfac)
 
 :Description:
     :code:`eldisp2` displays the deformed mesh for a two dimensional structure.

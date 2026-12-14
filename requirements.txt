@@ -10,5 +10,5 @@ sphinx-copybutton
 sphinx-design
 sphinx-tabs
 sphinxcontrib-svg2pdfconverter
-sphinx-immaterial
+shibuya
 myst-parser

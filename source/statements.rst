@@ -1,5 +1,5 @@
 Statements and macros
-====================
+=====================
 
 .. only:: matlab
 

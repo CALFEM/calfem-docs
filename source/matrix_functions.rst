@@ -130,7 +130,7 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+    .. code-block:: text
 
         [ ] ( ) = ' . , ;
 
@@ -478,10 +478,11 @@ The following functions are described in this chapter:
     :Note:
 
         These are Python/NumPy built-in operations. Note the 0-based indexing and exclusive end indices.
+
 .. only:: matlab
 
-    + - * / (arithmetic operators)
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    \+ - * / (arithmetic operators)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: + - * /
 
@@ -528,8 +529,8 @@ The following functions are described in this chapter:
 
 .. only:: python
 
-    + - * / @ (arithmetic operators)
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    \+ - * / @ (arithmetic operators)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: + - * / @
 

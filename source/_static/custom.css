@@ -31,3 +31,79 @@
     height: auto !important;
     display: block;
 }
+
+/* --- Slate site header (colour taken from the CALFEM logo mesh, #a9b4bf) --- */
+
+/* Shibuya paints the header bar (.sy-head-blur) from this variable; the
+   trailing alpha keeps the theme's translucent blur effect. */
+:root,
+html.light {
+    --sy-c-background-dropback: #c4d1dde6;
+}
+
+html.dark {
+    --sy-c-background-dropback: #1f2a35e6;
+}
+
+/* On narrow screens the expanded nav drops down as a full-height panel using
+   the page background; tint it to match. Keep this inside the same breakpoint
+   the theme uses, or it paints an opaque block over the desktop header. */
+@media (max-width: 767px) {
+    .sy-head-nav {
+        background-color: #c4d1dd;
+    }
+
+    html.dark .sy-head-nav {
+        background-color: #1f2a35;
+    }
+}
+
+/* --- Logo + title in the header ----------------------------------------- */
+
+/* Shibuya hides the project title when a logo is set; show both, centred. */
+.sy-head-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sy-head-brand img + strong {
+    display: inline;
+    white-space: nowrap;
+}
+
+/* CALFEM symbol: the SVG has wide empty margins left and right (artwork spans
+   x = 145..553 of a 700 x 318 viewBox). Size the box to the artwork's aspect
+   ratio and let object-fit crop the margins evenly. */
+.sy-head-brand img {
+    height: 34px;
+    width: auto;
+    aspect-ratio: 408 / 318;
+    object-fit: cover;
+}
+
+/* Very narrow screens: keep the symbol, drop the title so the header fits. */
+@media (max-width: 480px) {
+    .sy-head-brand img + strong {
+        display: none;
+    }
+}
+
+/* --- Front page ------------------------------------------------------------ */
+
+/* The front page shows the stacked logo instead of its H1; the title is in the
+   header. Hide the heading visually but keep it for screen readers. */
+section.index-title > h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+img.index-logo,
+img.index-logo.align-center {
+    margin-top: 1rem;
+    margin-bottom: 2.5rem !important;
+}

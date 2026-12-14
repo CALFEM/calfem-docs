@@ -18,23 +18,24 @@ secforce2
     Draw the section force diagrams of a two dimensional bar or beam element in its global position.
 
 :Syntax:
-.. only:: matlab
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        secforce2(ex, ey, es, plotpar, sfac)
-        secforce2(ex, ey, es, plotpar, sfac, eci)
-        [sfac] = secforce2(ex, ey, es)
-        [sfac] = secforce2(ex, ey, es, plotpar)
+        .. code-block:: matlab
 
-.. only:: python
+            secforce2(ex, ey, es, plotpar, sfac)
+            secforce2(ex, ey, es, plotpar, sfac, eci)
+            [sfac] = secforce2(ex, ey, es)
+            [sfac] = secforce2(ex, ey, es, plotpar)
 
-    .. code-block:: python
+    .. only:: python
 
-        cfv.secforce2(ex, ey, es, plotpar, sfac)
-        cfv.secforce2(ex, ey, es, plotpar, sfac, eci)
-        sfac = cfv.secforce2(ex, ey, es)
-        sfac = cfv.secforce2(ex, ey, es, plotpar)
+        .. code-block:: python
+
+            cfv.secforce2(ex, ey, es, plotpar, sfac)
+            cfv.secforce2(ex, ey, es, plotpar, sfac, eci)
+            sfac = cfv.secforce2(ex, ey, es)
+            sfac = cfv.secforce2(ex, ey, es, plotpar)
 
 :Description:
     The input variables :code:`ex` and :code:`ey` are defined in :code:`bar2e` or :code:`beam2e`. The input variable

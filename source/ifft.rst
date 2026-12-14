@@ -1,7 +1,8 @@
-.. _ifft:
 .. index:: ifft, inverse fast fourier transform, frequency domain, time domain
 
 .. only:: matlab
+
+    .. _ifft:
 
     ifft
     ^^^^

@@ -18,21 +18,22 @@ eldraw2
 
 
 :Syntax:
-.. only:: matlab
 
-    .. code:: matlab
+    .. only:: matlab
 
-        eldraw2(Ex, Ey)
-        eldraw2(Ex, Ey, plotpar)
-        eldraw2(Ex, Ey, plotpar, elnum)
+        .. code:: matlab
 
-.. only:: python
+            eldraw2(Ex, Ey)
+            eldraw2(Ex, Ey, plotpar)
+            eldraw2(Ex, Ey, plotpar, elnum)
 
-    .. code-block:: python
+    .. only:: python
 
-        cfv.eldraw2(Ex, Ey)
-        cfv.eldraw2(Ex, Ey, plotpar)
-        cfv.eldraw2(Ex, Ey, plotpar, elnum)
+        .. code-block:: python
+
+            cfv.eldraw2(Ex, Ey)
+            cfv.eldraw2(Ex, Ey, plotpar)
+            cfv.eldraw2(Ex, Ey, plotpar, elnum)
 
 :Description:
     :code:`eldraw2` displays the undeformed mesh for a two dimensional structure.
