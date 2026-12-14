@@ -5,13 +5,48 @@
 
 .. only:: python
 
+   .. The title is shown in the site header; on this page it is hidden
+      (index-title in custom.css) and the logo is shown instead.
+
+   .. rst-class:: index-title
+
    CALFEM - A Finite Element Package (Python)
    ==========================================
 
+   .. only:: html
+
+      .. image:: images/calfem-staplad-farg-mork-text.svg
+         :alt: CALFEM logo
+         :width: 320px
+         :align: center
+         :class: light-only index-logo
+
+      .. image:: images/calfem-staplad-farg-vit-text.svg
+         :alt: CALFEM logo
+         :width: 320px
+         :align: center
+         :class: dark-only index-logo
+
 .. only:: matlab
+
+   .. rst-class:: index-title
 
    CALFEM - A Finite Element Toolbox (MATLAB)
    ==========================================
+
+   .. only:: html
+
+      .. image:: images/calfem-staplad-farg-mork-text.svg
+         :alt: CALFEM logo
+         :width: 320px
+         :align: center
+         :class: light-only index-logo
+
+      .. image:: images/calfem-staplad-farg-vit-text.svg
+         :alt: CALFEM logo
+         :width: 320px
+         :align: center
+         :class: dark-only index-logo
 
 CALFEM is an interactive computer program for learning the finite element method (FEM). The name CALFEM is an abbreviation of "Computer Aided Learning of the Finite Element Method". The program can be used for different types of structural mechanics problems and field problems.
 

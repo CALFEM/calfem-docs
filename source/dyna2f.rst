@@ -54,4 +54,10 @@ dyna2f
 
 :See also:
 
-    :ref:`gfunc`, :ref:`fft`, :ref:`ifft`
+    .. only:: matlab
+
+        :ref:`gfunc`, :ref:`fft`, :ref:`ifft`
+
+    .. only:: python
+
+        :ref:`gfunc`, :ref:`fft`

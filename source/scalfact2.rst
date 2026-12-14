@@ -18,17 +18,18 @@ scalfact2
 
 
 :Syntax:
-.. only:: matlab
 
-    .. code-block:: matlab
+    .. only:: matlab
+
+        .. code-block:: matlab
 
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        sfac = cfv.scalfact2(ex, ey, ed)
-        sfac = cfv.scalfact2(ex, ey, ed, rat)
+            sfac = cfv.scalfact2(ex, ey, ed)
+            sfac = cfv.scalfact2(ex, ey, ed, rat)
 
 :Description:
     :code:`scalfact2` determines a scale factor :code:`sfac` for drawing computational results, such as displacements, section forces, or flux.

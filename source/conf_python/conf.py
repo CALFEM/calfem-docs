@@ -11,7 +11,8 @@ import shutil
 import subprocess
 from docutils import nodes
 
-project = 'CALFEM - A Finite Element Package for Python'
+# Shown as the title in the site header.
+project = 'CALFEM - A Finite Element Package (Python)'
 copyright = '2025, ...'
 author = 'Per-Erik Austrell, Håkan Carlsson, Ola Dahlblom, Henrik Danielsson, Susanne Heyden, Jonas Lindemann, Anders Olsson, Karl-Gunnar Olsson, Kent Persson, Anders Peterson, Hans Petersson, Matti Ristinmaa, Göran Sandberg, Erik Serrano, Per-Anders Wernberg'
 author_names = [name.strip() for name in author.split(',')]
@@ -39,7 +40,6 @@ extensions = ['sphinx.ext.autodoc',
     'sphinx_design',
     'sphinx_tabs.tabs',
     'sphinxcontrib.rsvgconverter',
-    'sphinx_immaterial',  # For Material Design theme
     'myst_parser',
     'sphinx.ext.autodoc',
     'sphinx.ext.viewcode',
@@ -71,18 +71,46 @@ source_dir = os.path.abspath(os.path.join(conf_dir, '..'))
 sys.path.insert(0, source_dir)
 
 templates_path = [os.path.join(source_dir, '_templates')]
-exclude_patterns = []
+
+
+def _included_files(src):
+    """Files pulled into other pages with ``.. include::``.
+
+    Function reference pages (bar1e.rst, ...) are included into the group
+    pages (bar_functions.rst, ...). Excluding them stops Sphinx from also
+    building each one as a separate page, which defined every label twice.
+    Excluded files can still be included.
+    """
+    import re
+    pattern = re.compile(r'^\s*\.\. include::\s+(\S+)', re.MULTILINE)
+    found = set()
+    for root, _dirs, files in os.walk(src):
+        for name in files:
+            if name.endswith('.rst'):
+                with open(os.path.join(root, name), encoding='utf-8') as f:
+                    found.update(m.replace('\\', '/') for m in pattern.findall(f.read()))
+    return sorted(found)
+
+
+exclude_patterns = _included_files(source_dir)
+
+# Pages that only have content for the other language. index.rst lists both
+# variants in its toctree; the excluded one is skipped (see suppress_warnings).
+exclude_patterns += ['general_purpose_matlab.rst']
 
 # Suppress duplicate label warnings
-suppress_warnings = ['ref.duplicate']
+suppress_warnings = ['ref.duplicate', 'toc.excluded']
 
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = 'sphinx_immaterial'
+html_theme = 'shibuya'
 
 html_static_path = [os.path.join(source_dir, '_static')]
+
+# Header logo: the CALFEM symbol, shown next to the title (see custom.css).
+html_logo = os.path.join(source_dir, 'images', 'calfem-symbol-farg-mork-text.svg')
 html_css_files = ['custom.css']
 
 # Set the HTML title explicitly
@@ -92,62 +120,13 @@ html_title = 'CALFEM - A Finite Element Package for Python'
 html_short_title = 'CALFEM for Python'
 
 html_theme_options = {
-
-    # Set the name of the project to appear in the navigation.
-
-
-    # Set the repo location to get a badge with stats
-    'repo_url': 'https://github.com/CALFEM/calfem-python/',
-    'repo_name': 'CALFEM for Python',
-
-    "features": [
-        # "navigation.expand",
-        # "navigation.tabs",
-        # "navigation.tabs.sticky",
-        "navigation.sections",
-        # "navigation.instant",
-        # "header.autohide",
-        "navigation.top",
-        "navigation.footer",
-        # "navigation.tracking",
-        # "search.highlight",
-        "search.share",
-        "search.suggest",
-        "toc.integrate",
-        "toc.follow",
-        "toc.sticky",
-        "content.tabs.link",
-        "content.code.copy",
-        "content.action.edit",
-        "content.action.view",
-        "content.tooltips",
-        "announce.dismiss",
-    ],    
-
-    # If False, expand all TOC entries
-    
-    # 'globaltoc_collapse': True,
-    
-    # If True, show hidden TOC entries
-    
-    # 'globaltoc_includehidden': False,
-    
-    #'logo_icon': "&#xe913;"
-    
-    # 'toc_title': 'Contents',
-
-    'icon': {
-        'repo': 'fontawesome/brands/github',
-        'edit': 'material/file-edit-outline',
-    }   
+    "github_url": "https://github.com/CALFEM/calfem-python/",
+    "accent_color": "blue",
+    "color_mode": "auto",
+    "toctree_collapse": True,
+    "toctree_titles_only": True,
 }
 
-# Only keep search - Material theme handles navigation
-html_sidebars = {
-    "**": ["searchbox.html"]
-}
-
-#html_logo = 'images/calfem.logo.bw.svg'
 
 #html_theme = 'alabaster'
 #html_static_path = ['_static']

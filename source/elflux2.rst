@@ -18,21 +18,22 @@ elflux2
     Draw element flow arrows for two dimensional elements.
 
 :Syntax:
-.. only:: matlab
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [sfac] = elflux2(Ex, Ey, Es)
-        [sfac] = elflux2(Ex, Ey, Es, plotpar)
-        elflux2(Ex, Ey, Es, plotpar, sfac)
+        .. code-block:: matlab
 
-.. only:: python
+            [sfac] = elflux2(Ex, Ey, Es)
+            [sfac] = elflux2(Ex, Ey, Es, plotpar)
+            elflux2(Ex, Ey, Es, plotpar, sfac)
 
-    .. code-block:: python
+    .. only:: python
 
-        sfac = cfv.elflux2(Ex, Ey, Es)
-        sfac = cfv.elflux2(Ex, Ey, Es, plotpar)
-        cfv.elflux2(Ex, Ey, Es, plotpar, sfac)
+        .. code-block:: python
+
+            sfac = cfv.elflux2(Ex, Ey, Es)
+            sfac = cfv.elflux2(Ex, Ey, Es, plotpar)
+            cfv.elflux2(Ex, Ey, Es, plotpar, sfac)
 
 :Description:
     :code:`elflux2` displays element heat flux vectors (or corresponding quantities) for a number of elements of the same type.

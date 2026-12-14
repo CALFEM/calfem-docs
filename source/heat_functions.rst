@@ -43,7 +43,7 @@ for a chosen set of two dimensional physical problems.
          :math:`\Theta` = angle of torsion per unit length
 
 Element types
--------------
+^^^^^^^^^^^^^
 
 .. list-table::
     :widths: 50 50

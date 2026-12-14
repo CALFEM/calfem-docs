@@ -22,13 +22,14 @@ flw2te
         .. figure:: images/flw2te.svg
             :align: center
             :width: 400px
+            :alt: Two dimensional heat flow elements
     
     .. only:: latex
         
         .. figure:: images/flw2te.svg
             :align: center
             :width: 70%
-        :alt: Two dimensional heat flow elements    
+            :alt: Two dimensional heat flow elements
 
 :Syntax:
     .. code-block:: matlab

@@ -30,7 +30,6 @@ plani8s
         .. figure:: images/plani8s.svg
             :align: center
             :width: 70%
-        :align: center
 
 :Syntax:
     .. code:: matlab
