@@ -300,8 +300,8 @@ Run with:
   output is noisy; it is a reading aid.
 * Sign errors found by the check were confirmed by hand derivation (beam2gs)
   or by the boundary conditions (beam2gxs) before the page was changed.
-* Result after the fixes: **251/258 agree**. The 7 failures are library bugs
-  (below) and TH10.
+* Result after the fixes: **252/257 agree**. The 5 failures are library bugs
+  (below).
 
 ### Fixed
 
@@ -327,7 +327,7 @@ Run with:
 
 | ID | Sev | Where | Finding | Status |
 |----|-----|-------|---------|--------|
-| TH10 | H | `platrs` (MATLAB only) | The code returns et = −κ (`et=-inv(D)*M`), the page says κ; and the code's shear forces V do not equal ∇̃M from the page (test: page V = [8.71, −2.99], code V = [−4.59, 1.53]). Either the page or `platrs.m` is wrong. | question |
+| TH10 | H | `platrs` (MATLAB only) | The page disagreed with `platrs.m`. The code returns et = −κ (`et=-inv(D)*M`), where the page said κ. Its shear forces are V = −[∂Mxx/∂x, ∂Myy/∂y] (Mxy does not contribute), not ∇̃M; this was confirmed by porting the code and fitting it on random displacements, including anisotropic D. It uses only D11, D12, D22 and D33, so D13 = D23 = 0 is required. Decision: correct the page to match the code. The page now gives et = −κᵀ and the code's V, adds the D restriction, and replaces `\mathtt` with `:code:`. | fixed |
 | TH17 | L | several pages | Notation: dB/dx versus dB/dx̄ differs between pages; `platrs` uses `\mathtt`; `planre` has unformatted code names, `\mbox`, and "see Section Material". | open (step 7) |
 
 ### Library findings (reported, not fixed here)

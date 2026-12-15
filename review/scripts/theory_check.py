@@ -1419,13 +1419,12 @@ def ml_platrs():
         return t**3 / 12 * D @ (Nb_dd(x, y) @ al)
     dMdx = (Mat(h, 0) - Mat(-h, 0)) / (2 * h)
     dMdy = (Mat(0, h) - Mat(0, -h)) / (2 * h)
-    V = np.array([dMdx[0] + dMdy[2], dMdx[2] + dMdy[1]])
+    # Page (after TH10): V = -[dMxx/dx, dMyy/dy]; et = -kappa
+    V = -np.array([dMdx[0], dMdy[1]])
     es_ml, et_ml = np.ravel(ml('platrs_s')), np.ravel(ml('platrs_t'))
-    same('platrs et = kappa at the centre', kap, et_ml[:3])
-    same('platrs et = -kappa (what the code returns)', -kap, et_ml[:3])
-    print('platrs V doc', V, ' code', es_ml[3:5])
+    same('platrs et = -kappa at the centre', -kap, et_ml[:3])
     same('platrs es[:3] = M at the centre', Mo, es_ml[:3])
-    same('platrs es[3:5] = V = grad~ M', V, es_ml[3:5], rtol=1e-6)
+    same('platrs es[3:5] = V = -[dMxx/dx, dMyy/dy]', V, es_ml[3:5], rtol=1e-6)
     RESULTS.append(('platrs es size', es_ml.size == 5, f'{es_ml.size} columns (page: 5)'))
 
 
