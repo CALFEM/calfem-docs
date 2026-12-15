@@ -42,7 +42,6 @@ exd_beam2_tr
 
         >>> import numpy as np
         >>> import calfem.core as cfc
-        >>> from scipy import sparse
         >>> import matplotlib.pyplot as plt
         >>>
         >>> # Time integration and modal reduction parameters
@@ -61,13 +60,10 @@ exd_beam2_tr
         >>>
         >>> # Create force vector
         >>> f = np.zeros((15, len(g)))
-        >>> f[3, :] = 9000 * g  # Apply 9kN load at DOF 4 (0-based indexing)
+        >>> f[3, :] = 1000 * g  # 1000 N applied at DOF 4 (index 3)
         >>>
-        >>> # Reduced force vector using selected eigenvectors
-        >>> fr = sparse.csr_matrix(np.column_stack([
-        ...     np.arange(nev),  # DOF indices for reduced system
-        ...     Egv[:, :nev].T @ f  # Project forces onto modal coordinates
-        ... ]))
+        >>> # Reduced force vector: project the forces onto the selected eigenvectors
+        >>> fr = Egv[:, :nev].T @ f
         >>>
         >>> print("Load vector and modal projection completed")
         Load vector and modal projection completed
@@ -79,17 +75,17 @@ exd_beam2_tr
         >>> mr_full = Egv[:, :nev].T @ M @ Egv[:, :nev]
         >>>
         >>> # Extract diagonal terms (modal matrices should be diagonal)
-        >>> kr = sparse.diags(np.diag(kr_full))
-        >>> mr = sparse.diags(np.diag(mr_full))
+        >>> kr = np.diag(np.diag(kr_full))
+        >>> mr = np.diag(np.diag(mr_full))
         >>>
         >>> # Initial conditions for reduced system
-        >>> ar0 = np.zeros(nev)      # Initial modal displacements
-        >>> dar0 = np.zeros(nev)     # Initial modal velocities
+        >>> ar0 = np.zeros((nev, 1))      # Initial modal displacements
+        >>> dar0 = np.zeros((nev, 1))     # Initial modal velocities
         >>>
         >>> # Output parameters
         >>> times = np.arange(0.1, 1.1, 0.1)  # Output times [0.1, 0.2, ..., 1.0]
-        >>> dofsr = np.arange(nev)             # Reduced DOFs to monitor [0, 1]
-        >>> dofs = np.array([3, 10])           # Original DOFs to monitor (0-based: 4, 11)
+        >>> dofsr = np.arange(1, nev + 1)      # Reduced DOFs to monitor [1, 2]
+        >>> dofs = np.array([4, 11])           # Original DOFs to monitor
         >>>
         >>> # Time integration parameters [dt, T, beta, gamma] for Newmark method
         >>> ip = [dt, T, 0.25, 0.5]  # Average acceleration method
@@ -100,13 +96,13 @@ exd_beam2_tr
     .. code-block:: python
 
         >>> # Time integration on reduced system
-        >>> ar, dar, d2ar, arhist, darhist, d2arhist = cfc.step2(
-        ...     kr, None, mr, fr, ar0, dar0, None, ip, times, dofsr
-        ... )
+        >>> modelhist, dofhist = cfc.step2(kr, [], mr, fr, ar0, dar0, [], ip, times, dofsr)
+        >>> ar = modelhist["a"]        # Modal displacements at the output times
+        >>> arhist = dofhist["a"]      # Modal displacement history
         >>>
         >>> # Map back to original coordinate system
-        >>> aR = Egv[:, :nev] @ ar            # Final displacements in original coordinates
-        >>> aRhist = Egv[dofs, :nev] @ arhist # Time history for specific DOFs
+        >>> aR = Egv[:, :nev] @ ar                # Displacements at the output times
+        >>> aRhist = Egv[dofs - 1, :nev] @ arhist # Time history for the DOFs in dofs
         >>>
         >>> print("Modal time integration completed successfully")
         >>> print(f"Using {nev} eigenvectors for reduced order analysis")
@@ -143,5 +139,5 @@ exd_beam2_tr
         >>> print(f"Peak response at DOF 4: {np.max(np.abs(aRhist[0, :])):.6f} m")
         >>> print(f"Peak response at DOF 11: {np.max(np.abs(aRhist[1, :])):.6f} m")
         Modal reduction analysis completed
-        Peak response at DOF 4: 0.018000 m
-        Peak response at DOF 11: 0.012500 m
+        Peak response at DOF 4: 0.015171 m
+        Peak response at DOF 11: 0.001986 m

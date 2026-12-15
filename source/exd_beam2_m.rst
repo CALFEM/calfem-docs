@@ -119,13 +119,13 @@ exd_beam2_m
        >>>
        >>> # Assemble vertical beam elements (elements 1-2) with epv properties
        >>> for i in range(2):  # Elements 1 and 2 (vertical beam)
-       ...     k, m, c = cfc.beam2de(Ex[i], Ey[i], epv)
+       ...     k, m = cfc.beam2de(Ex[i], Ey[i], epv)
        ...     K = cfc.assem(Edof[i], K, k)
        ...     M = cfc.assem(Edof[i], M, m)
        >>>
        >>> # Assemble horizontal beam elements (elements 3-4) with eph properties
        >>> for i in range(2, 4):  # Elements 3 and 4 (horizontal beam)
-       ...     k, m, c = cfc.beam2de(Ex[i], Ey[i], eph)
+       ...     k, m = cfc.beam2de(Ex[i], Ey[i], eph)
        ...     K = cfc.assem(Edof[i], K, k)
        ...     M = cfc.assem(Edof[i], M, m)
        >>>
@@ -140,7 +140,7 @@ exd_beam2_m
        >>> import matplotlib.pyplot as plt
        >>>
        >>> # Plot finite element mesh
-       >>> cfv.figure(figsize=(10, 8))
+       >>> cfv.figure(fig_size=(10, 8))
        >>> cfv.eldraw2(Ex, Ey, [1, 2, 2], Edof[:, 0])  # Draw elements with numbering
        >>> plt.grid(True, alpha=0.3)
        >>> plt.title('2D Frame Structure')
@@ -215,7 +215,7 @@ exd_beam2_m
     .. code-block:: python
 
        >>> # Plot the first eigenmode
-       >>> cfv.figure(1, figsize=(10, 8))
+       >>> cfv.figure(1, fig_size=(10, 8))
        >>> plt.grid(True, alpha=0.3)
        >>> plt.title('The first eigenmode')
        >>>
@@ -253,7 +253,7 @@ exd_beam2_m
     .. code-block:: python
 
        >>> # Display first eight eigenmodes in a 2x4 grid layout
-       >>> cfv.figure(figsize=(16, 10))
+       >>> cfv.figure(fig_size=(16, 10))
        >>> plt.axis('equal')
        >>> plt.axis('off')
        >>> plt.title('The first eight eigenmodes (Hz)', fontsize=16, pad=20)

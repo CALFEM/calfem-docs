@@ -56,7 +56,7 @@ exs_beam1
 
     .. code-block:: matlab
 
-        >> E=210e9;     I=2510e-8;      ep=[E A I];
+        >> E=210e9;     I=2510e-8;      ep=[E I];
         >> ex1=[0 3];     ex2=[3 9];
 
         >> Ke1=beam1e(ex1,ep)
@@ -93,21 +93,22 @@ exs_beam1
     .. code-block:: matlab
 
         >> bc=[1 0; 5 0];
-        [a,r]=solveq(K,f,bc)
+        >> [a,r]=solveq(K,f,bc)
 
-    The section forces :code:`es` are calculated from element displacements :code:`Ed`:
+    The section forces :code:`es` are calculated from element displacements :code:`Ed`. There is no distributed load, so :code:`eq` is 0:
 
     .. code-block:: matlab
 
         >> Ed=extract_ed(Edof,a);
+        >> eq=0;
 
-        >> [es1,edi1]=beam1s(ex1,ep,Ed(1,:),eq,6)
+        >> [es1,edi1]=beam1s(ex1,ep,Ed(1,:),eq,4)
 
-        >> [es2,edi2]=beam1s(ex2,ep,Ed(2,:),eq,11)
+        >> [es2,edi2]=beam1s(ex2,ep,Ed(2,:),eq,7)
 
     **Results:**
 
-    .. code-block:: matlab
+    .. code-block:: none
 
         a =                      r =
                  0                   1.0e+003 *

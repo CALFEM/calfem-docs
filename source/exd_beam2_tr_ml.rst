@@ -43,8 +43,8 @@ exd_beam2_tr
         dt=0.002;    T=1;    nev=2;
         % --- the load -----------------------------------------------
         G=[0 0; 0.15 1; 0.25 0; T 0];       [t,g]=gfunc(G,dt);
-        f=zeros(15, length(g));             f(4,:)=9000*g;
-        fr=sparse([[1:1:nev]' Egv(:,1:nev)'*f]);
+        f=zeros(15, length(g));             f(4,:)=1000*g;
+        fr=sparse(Egv(:,1:nev)'*f);
         % --- reduced system matrices --------------------------------
         kr=sparse(diag(diag(Egv(:,1:nev)'*K*Egv(:,1:nev))));
         mr=sparse(diag(diag(Egv(:,1:nev)'*M*Egv(:,1:nev))));
@@ -63,9 +63,9 @@ exd_beam2_tr
         figure(1), plot(t,aRhist(1,:),'-',t,aRhist(2,:),'--')
         axis([0    1.0000   -0.0100    0.0200])
         grid, xlabel('time (sec)'), ylabel('displacement (m)')
-        title('Displacement(time) at the 4th and 11th'...
-              ' degree-of-freedom')
+        title(['Displacement(time) at the 4th and 11th'...
+               ' degree-of-freedom'])
         text(0.3,0.017,'solid line = impact point, x-direction')
-        text(0.3,0.012,'dashed line = center, horizontal beam,'...
-                       ' y-direction')
+        text(0.3,0.012,['dashed line = center, horizontal beam,'...
+                        ' y-direction'])
         text(0.3,-0.007,'2 EIGENVECTORS ARE USED')

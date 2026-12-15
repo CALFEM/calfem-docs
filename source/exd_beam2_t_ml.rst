@@ -69,11 +69,11 @@ exd_beam2_t
 
         figure(1), plot(t,ahist(1,:),'-',t,ahist(2,:),'--')
         grid, xlabel('time (sec)'), ylabel('displacement (m)')
-        title('Displacement(time) for the 4th and 11th'...
-              ' degree-of-freedom')
+        title(['Displacement(time) for the 4th and 11th'...
+               ' degree-of-freedom'])
         text(0.3,0.009,'solid line = impact point, x-direction')
-        text(0.3,0.007,'dashed line = center, horizontal beam,'...
-                       ' y-direction')
+        text(0.3,0.007,['dashed line = center, horizontal beam,'...
+                        ' y-direction'])
 
     .. only:: html
 

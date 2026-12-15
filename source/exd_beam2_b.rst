@@ -40,7 +40,6 @@ exd_beam2_b
 
         >>> import numpy as np
         >>> import calfem.core as cfc
-        >>> from scipy import sparse
         >>> import matplotlib.pyplot as plt
         >>>
         >>> # Time integration parameters
@@ -60,14 +59,14 @@ exd_beam2_b
         >>> # Boundary condition matrix setup
         >>> # bc format: [DOF, prescribed_displacement_values...]
         >>> bc = np.zeros((4, 1 + len(g)))
-        >>> bc[0, :] = np.concatenate([[0], g])    # DOF 1 (0-based) with time-varying displacement
-        >>> bc[1, 0] = 1    # DOF 2 (0-based) fixed
-        >>> bc[2, 0] = 2    # DOF 3 (0-based) fixed
-        >>> bc[3, 0] = 13   # DOF 14 (0-based) fixed
+        >>> bc[0, :] = np.concatenate([[1], g])    # DOF 1 with time-varying displacement
+        >>> bc[1, 0] = 2    # DOF 2 fixed
+        >>> bc[2, 0] = 3    # DOF 3 fixed
+        >>> bc[3, 0] = 14   # DOF 14 fixed
         >>>
         >>> # Initial conditions (structure at rest)
-        >>> a0 = np.zeros(15)   # Initial displacements
-        >>> da0 = np.zeros(15)  # Initial velocities
+        >>> a0 = np.zeros((15, 1))   # Initial displacements
+        >>> da0 = np.zeros((15, 1))  # Initial velocities
         >>>
         >>> print("Time-varying boundary conditions and initial conditions set up")
         Time-varying boundary conditions and initial conditions set up
@@ -76,24 +75,21 @@ exd_beam2_b
 
         >>> # Output parameters
         >>> times = np.arange(0.1, 1.1, 0.1)  # Output times [0.1, 0.2, ..., 1.0]
-        >>> dofs = np.array([0, 3, 10])        # DOFs to monitor (0-based: 1, 4, 11)
+        >>> dofs = np.array([1, 4, 11])        # DOFs to monitor
         >>>
         >>> # Time integration parameters [dt, T, beta, gamma] for Newmark method
         >>> ip = [dt, T, 0.25, 0.5]  # Average acceleration method
         >>>
-        >>> # Convert to sparse matrices for efficiency (assuming K, M from previous example)
-        >>> k = sparse.csr_matrix(K)
-        >>> m = sparse.csr_matrix(M)
-        >>>
-        >>> # Time integration with time-varying boundary conditions (no external forces)
-        >>> a, da, d2a, ahist, dahist, d2ahist = cfc.step2(
-        ...     k, None, m, np.array([]), a0, da0, bc, ip, times, dofs
-        ... )
+        >>> # Time integration with time-varying boundary conditions (no external forces),
+        >>> # K and M from exd_beam2_m
+        >>> modelhist, dofhist = cfc.step2(K, [], M, [], a0, da0, bc, ip, times, dofs)
+        >>> a = modelhist["a"]       # Displacements of all DOFs at the output times
+        >>> ahist = dofhist["a"]     # Displacement history of the DOFs in dofs
         >>>
         >>> print("Time integration with moving boundary completed successfully")
-        >>> print(f"Response history computed for DOFs {dofs+1} at {len(times)} time points")
+        >>> print(f"Response history computed for DOFs {dofs} at {len(t)} time steps")
         Time integration with moving boundary completed successfully
-        Response history computed for DOFs [1 4 11] at 10 time points
+        Response history computed for DOFs [ 1  4 11] at 501 time steps
 
     The time history plots are generated using matplotlib:
 
@@ -129,8 +125,8 @@ exd_beam2_b
         >>> print(f"DOF 11 (center horizontal): {np.max(np.abs(ahist[2, :])):.6f} m")
         Peak responses:
         DOF 1 (boundary): 0.020000 m
-        DOF 4 (center vertical): 0.015000 m
-        DOF 11 (center horizontal): 0.010000 m
+        DOF 4 (center vertical): 0.022394 m
+        DOF 11 (center horizontal): 0.003043 m
 
     .. only:: html
 
@@ -151,7 +147,7 @@ exd_beam2_b
     .. code-block:: python
 
         >>> # Create snapshots of deformed structure at different times
-        >>> import calfem.vis as cfv
+        >>> import calfem.vis_mpl as cfv
         >>>
         >>> fig2 = plt.figure(2, figsize=(15, 8))
         >>> fig2.clf()

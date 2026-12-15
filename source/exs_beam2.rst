@@ -96,6 +96,9 @@ exs_beam2
                 f = np.array(np.zeros((12, 1)))
                 f[3] = 2.0e3
 
+                cfu.disp_h1("Load vector f")
+                cfu.disp_array(f, ["f"])
+
         .. tab:: Output
 
             .. code-block:: none

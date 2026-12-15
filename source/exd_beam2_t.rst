@@ -49,7 +49,6 @@ exd_beam2_t
 
         >>> import numpy as np
         >>> import calfem.core as cfc
-        >>> from scipy import sparse
         >>>
         >>> # Time integration parameters
         >>> dt = 0.005   # Time step [s]
@@ -82,12 +81,12 @@ exd_beam2_t
         ... ])
         >>>
         >>> # Initial conditions (structure at rest)
-        >>> a0 = np.zeros(15)   # Initial displacements
-        >>> da0 = np.zeros(15)  # Initial velocities
+        >>> a0 = np.zeros((15, 1))   # Initial displacements
+        >>> da0 = np.zeros((15, 1))  # Initial velocities
         >>>
         >>> # Output parameters
         >>> times = np.arange(0.1, 1.1, 0.1)  # Output times [0.1, 0.2, ..., 1.0]
-        >>> dofs = np.array([4, 11])           # DOFs to monitor (1-based: 4, 11)
+        >>> dofs = np.array([4, 11])           # DOFs to monitor
         >>>
         >>> # Time integration parameters [dt, T, beta, gamma] for Newmark method
         >>> ip = [dt, T, 0.25, 0.5]  # Average acceleration method
@@ -97,19 +96,15 @@ exd_beam2_t
 
     .. code-block:: python
 
-        >>> # Convert to sparse matrices for efficiency (assuming K, M from previous example)
-        >>> k_sparse = sparse.csr_matrix(K)
-        >>> m_sparse = sparse.csr_matrix(M)
-        >>>
-        >>> # Perform time integration (no damping matrix = None)
-        >>> a, da, d2a, ahist, dahist, d2ahist = cfc.step2(
-        ...     k_sparse, None, m_sparse, f, a0, da0, bc, ip, times, dofs
-        ... )
+        >>> # Perform time integration without damping (C = []), K and M from exd_beam2_m
+        >>> modelhist, dofhist = cfc.step2(K, [], M, f, a0, da0, bc, ip, times, dofs)
+        >>> a = modelhist["a"]       # Displacements of all DOFs at the output times
+        >>> ahist = dofhist["a"]     # Displacement history of the DOFs in dofs
         >>>
         >>> print("Time integration completed successfully")
-        >>> print(f"Response history computed for DOFs {dofs} at {len(times)} time points")
+        >>> print(f"Response history computed for DOFs {dofs} at {len(t)} time steps")
         Time integration completed successfully
-        Response history computed for DOFs [4 11] at 10 time points
+        Response history computed for DOFs [ 4 11] at 201 time steps
 
     The time history plots are generated using matplotlib:
 
@@ -142,8 +137,8 @@ exd_beam2_t
         >>> print(f"DOF 4 (impact point): {np.max(np.abs(ahist[0, :])):.6f} m")
         >>> print(f"DOF 11 (beam center): {np.max(np.abs(ahist[1, :])):.6f} m")
         Peak responses:
-        DOF 4 (impact point): 0.012500 m
-        DOF 11 (beam center): 0.008750 m
+        DOF 4 (impact point): 0.015895 m
+        DOF 11 (beam center): 0.002914 m
 
     .. only:: html
 
@@ -165,7 +160,7 @@ exd_beam2_t
 
         >>> # Create snapshots of deformed structure at different times
         >>> import matplotlib.pyplot as plt
-        >>> import calfem.vis as cfv
+        >>> import calfem.vis_mpl as cfv
         >>>
         >>> fig2 = plt.figure(2, figsize=(15, 8))
         >>> fig2.clf()

@@ -11,7 +11,7 @@ exn_bar2g
 
 :Description:
 
-    Consider a plane truss consisting of two bars with the properties :math:`E=200` GPa, :math:`A_1=6.0 \times 10^{-4}` m², and :math:`A_2=3.0 \times 10^{-4}` m². The truss is loaded by a force :math:`P=10` MN to the left and a force :math:`F=0.2` MN downwards. The corresponding finite element model consists of two elements and six degrees of freedom.
+    Consider a plane truss consisting of two bars with the properties :math:`E=10` GPa, :math:`A_1=4.0 \times 10^{-2}` m², and :math:`A_2=1.0 \times 10^{-2}` m². The truss is loaded by a force :math:`P=10` MN to the left and a force :math:`F=0.2` MN downwards. The corresponding finite element model consists of two elements and six degrees of freedom.
 
     .. only:: html
 
@@ -47,7 +47,7 @@ exn_bar2g
         ex2 = np.array([0.0, 1.6])
         ey2 = np.array([1.2, 0])
 
-    The bar element function considering geometric nonlinearity :code:`bar2ge` requires the value of axial force :math:`Q_{\bar{x}}`. Since the axial forces are a result of the computation, the computation procedure is iterative. Initially, the axial forces :math:`Q_{\bar{x}}^{(1)}` and :math:`Q_{\bar{x}}^{(2)}` are assumed to be zero which means that the first iteration is equivalent to a linear analysis using :code:`bar2e`. In each iteration the variables :code:`QX1` and :code:`QX2`, used to store the axial forces, are updated according to the computational result. The iterations continue until the difference in axial force in Element 1 between the two latest iterations is less than an accepted error :code:`eps`, chosen as :math:`1.0 \times 10^{-6}`: (:code:`QX1` - :code:`QX01`) / :code:`QX01` :math:`<` :code:`eps`. To make sure that the first iteration is performed, the scalar :code:`QX1` used for storing the previous axial force in Element 1 is set to 1.0. To avoid dividing by 0 in the second convergence check, a nonzero but small value is set for :code:`QX1`. Thus, the variables used to store the axial forces are initially set as :code:`QX1=0.01` and :code:`QX2=0`, respectively:
+    The bar element function considering geometric nonlinearity :code:`bar2ge` requires the value of axial force :math:`Q_{\bar{x}}`. Since the axial forces are a result of the computation, the computation procedure is iterative. Initially, the axial forces :math:`Q_{\bar{x}}^{(1)}` and :math:`Q_{\bar{x}}^{(2)}` are assumed to be zero which means that the first iteration is equivalent to a linear analysis using :code:`bar2e`. In each iteration the variables :code:`QX1` and :code:`QX2`, used to store the axial forces, are updated according to the computational result. The iterations continue until the difference in axial force in Element 1 between the two latest iterations is less than an accepted error :code:`eps`, chosen as :math:`1.0 \times 10^{-6}`: (:code:`QX1` - :code:`QX01`) / :code:`QX01` :math:`<` :code:`eps`. To make sure that the first iteration is performed, the scalar :code:`QX01` used for storing the previous axial force in Element 1 is set to 1.0. To avoid dividing by 0 in the second convergence check, a nonzero but small value is set for :code:`QX1`. Thus, the variables used to store the axial forces are initially set as :code:`QX1=0.01` and :code:`QX2=0`, respectively:
 
     .. code-block:: python
 
@@ -89,9 +89,17 @@ exn_bar2g
                 print("The solution does not converge")
                 break
 
-    After 7 iterations the computation has converged and the axial forces are:
+    After 7 iterations the computation has converged. The displacements and the axial forces are:
 
     .. code-block:: python
+
+        cfu.disp_h1("Displacements:")
+        cfu.disp_array(a)
+        cfu.disp_h1("Normal forces:")
+        print(QX1)
+        print(QX2)
+
+    .. code-block:: none
 
         # Displacements:
 
@@ -111,15 +119,14 @@ exn_bar2g
 
     The displacements according to the linear analysis and the analysis considering geometric nonlinearity are respectively:
 
-    .. code-block:: python
+    .. code-block:: none
 
-        a =                         a =
+        DOF    linear    nonlinear
+         1      0          0
+         2      0          0
+         3      0          0
+         4      0          0
+         5     -0.0411    -0.0445
+         6     -0.0659    -0.1088
 
-                 0                           0
-                 0                           0
-                 0                           0
-                 0                           0
-           -0.0411                     -0.0445
-           -0.0659                     -0.1088
-
-    The vertical displacement at the node to the right is 108.8 mm, which is 1.6 times larger than the result from a linear computation according to the first iteration. The axial force in Element 2 is 1.483 kN, which is 4.5 times larger than the value obtained in the linear computation.
+    The vertical displacement at the node to the right is 108.8 mm, which is 1.65 times larger than the result from a linear computation according to the first iteration. The axial force in Element 2 is 1.483 MN, which is 4.5 times larger than the value obtained in the linear computation.

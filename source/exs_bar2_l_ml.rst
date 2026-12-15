@@ -150,7 +150,7 @@ exs_bar2_l
 
     .. code-block:: matlab
 
-        ed=extract_ed(Edof,a);
+        >> ed=extract_ed(Edof,a);
 
         >> for i=1:10
               es=bar2s(Ex(i,:),Ey(i,:),ep,ed(i,:));

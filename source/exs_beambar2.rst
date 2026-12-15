@@ -168,9 +168,7 @@ exs_beambar2
                 |  4.6604e+04 |
                 +-------------+
 
-    Maximum vertical displacement: 0.009 m = 9.5 mm
-
-    The section forces are calculated using :ref:`beam2s` and :ref:`bar2s` from element displacements. This yields normal forces of -35.4 kN and -152.5 kN in the bars and maximum moment of 20.0 kNm in the beam:
+    The section forces are calculated using :ref:`beam2s` and :ref:`bar2s` from element displacements. This yields normal forces of -17.7 kN and -76.2 kN in the bars and maximum moment of 20.0 kNm in the beam:
 
     .. tabs::
 

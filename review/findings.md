@@ -40,11 +40,11 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | B4 | M | `conf_matlab/conf.py:159-161` | The MATLAB `latex_documents` setting still writes `calfem-python.tex`, titled **"CALFEM for Python"**. **Resolution:** Now `calfem-matlab.tex`, titled "CALFEM for MATLAB". | fixed |
 | B5 | M | `conf_python/conf.py` vs `conf_matlab/conf.py` vs `index.rst` | The author lists differ. Python and `index.rst` name 15 people. MATLAB names 11; Carlsson, Heyden, A. Olsson, Peterson and Serrano are missing. | question |
 | B6 | L | LaTeX preamble | fancyhdr warning: the `E` footer option is used without the `twoside` option. | open |
-| T1 | H | `exd_beam2_m.rst:112,118`, `tests/test_exd_beam2_m.py:60` | The example runs `k, m, c = cfc.beam2de(Ex[i], Ey[i], epv)` with a 4-value `ep`, so `beam2de` returns only `Ke, Me` and the example raises `ValueError`. Fix: unpack two values, or pass a 6-value `ep` with damping `a, b`. The MATLAB `_ml` version should be checked too. | open |
+| T1 | H | `exd_beam2_m.rst:112,118`, `tests/test_exd_beam2_m.py:60` | The example runs `k, m, c = cfc.beam2de(Ex[i], Ey[i], epv)` with a 4-value `ep`, so `beam2de` returns only `Ke, Me` and the example raises `ValueError`. Fix: unpack two values, or pass a 6-value `ep` with damping `a, b`. The MATLAB `_ml` version should be checked too. Fixed in Step 6: `k, m = cfc.beam2de(...)`; MATLAB always returns `Ce`, so its page is correct. | fixed |
 | T2 | L | `tests/test_exs_flw_diff2.py` | The script prints Unicode superscripts (`⁻`, `²`) and crashes on a cp1252 Windows console. It passes with `PYTHONIOENCODING=utf-8`. | open |
-| T3 | M | `tests/` | The tests contain **no assertions**: they only show that the example code runs, not that the printed results match the manual. Address this in Step 6. | open |
+| T3 | M | `tests/` | The tests contain **no assertions**: they only show that the example code runs, not that the printed results match the manual. Address this in Step 6. Step 6: `review/scripts/run_examples.py` runs the pages themselves and compares the printed output. | fixed |
 | T4 | L | `README.md`, `requirements.txt` | Nothing documents how to run the tests. `sphinx-env` has neither numpy nor calfem. | open |
-| T5 | M | `exn_bar2g`, `exn_beam2g`, `exn_beam2g_b` | These three examples have no tests. | open |
+| T5 | M | `exn_bar2g`, `exn_beam2g`, `exn_beam2g_b` | These three examples have no tests. Covered by `run_examples.py`. | fixed |
 | L1 | M | calfem-python `core.py` `beam2de` (~L2401) | *(Library, not the docs.)* Leftover debug `print("E, A, I, m, a, b, L")` statements. Any `ep` size other than 4 or 6 raises `UnboundLocalError` instead of a clear error. | open |
 
 ---
@@ -184,7 +184,7 @@ Tool: `review/scripts/signature_check.py` (`-v` for every hit). It checks 147 Py
 
 | ID | Sev | Where | Finding | Status |
 |---|---|---|---|---|
-| E1 | H | `exd_beam2_b`, `exd_beam2_t`, `exd_beam2_tr` (Python) | The examples call `a, da, d2a, ahist, dahist, d2ahist = cfc.step2(…)`, which is the MATLAB form; Python returns `modelhist, dofhist`. Their printed output ("Time integration completed successfully") cannot come from a real run. The tests have exactly these lines commented out, so they pass anyway. Fix in **Step 6** by chaining `K`/`M` from `exd_beam2_m` and running the examples. | open |
+| E1 | H | `exd_beam2_b`, `exd_beam2_t`, `exd_beam2_tr` (Python) | The examples call `a, da, d2a, ahist, dahist, d2ahist = cfc.step2(…)`, which is the MATLAB form; Python returns `modelhist, dofhist`. Their printed output ("Time integration completed successfully") cannot come from a real run. The tests have exactly these lines commented out, so they pass anyway. Fix in **Step 6** by chaining `K`/`M` from `exd_beam2_m` and running the examples. Fixed in Step 6, see E2. | fixed |
 | A9 | L | 68 Python lines | Argument names differed from the code (`n`/`nep`, `Qx`/`QX`, `Ex`/`ex` and similar, `plotpar`/`plotcolor`, `arr`/`a`, `Edof/Coord/Dof`/`edof/coords/dofs`). Decision: follow the code. The Python syntax now uses the code's names; the shared Description text uses `|arg-*|` substitutions from `rst_prolog` in both `conf.py` files, so each manual shows its own name. The MATLAB text is unchanged (checked by snapshot diff). | fixed |
 | A10 | L | MATLAB: `statcon` (`b` vs `cd`), `dyna2` (`X` vs `Y`), `solveq` (`a, r` vs `d, Q`) | Name-only differences, consistent within each page. | wontfix |
 | A11 | L | `elflux2` | The Python `ax` parameter and the `plotcolor` codes are now documented in a python-only block. Other `vis_mpl` functions that take `ax` remain for Step 3. | fixed |
@@ -192,3 +192,56 @@ Tool: `review/scripts/signature_check.py` (`-v` for every hit). It checks 147 Py
 | A13 | M | `coordxtr` | The Python syntax `ex, ey, ez = ...` failed for 2D coordinates: the number of outputs follows the columns of `coords`. The page now has one line per dimension, the optional `nen` argument, and a python-only note (edof without element numbers; `coord_extract` alias). | fixed |
 | A14 | M | `cfu_disp_array` | The Description named `disp_h1` and `arr`; it now says `disp_array` and `a`. | fixed |
 | L2 | M | calfem-python | *(Library.)* Several functions `return None` (or `(None, None)`) on invalid input instead of raising: `flw2i4e`, `flw2i8e`, `flw2i8s`, `flw3i8e`, `flw3i8s`, `plante`, `plantf`, `beam2gs`, `beam2gxs`. `flw2te` and `platre` return a `MatrixCompat` object, where the other element functions return an `ndarray`. | open |
+
+## Step 6: Running the examples
+
+### How it was run
+
+* `review/scripts/run_examples.py` extracts the `code-block:: python` blocks of
+  each Python example page, runs them in order in one namespace (the
+  `exd_beam2_b/t/tr` pages after `exd_beam2_m`) and compares the printed output
+  with the documented output: inline doctest output, or the `code-block:: none`
+  block that follows. Numbers are compared with a tolerance, table borders are
+  ignored, and the `beam2de` debug prints (L1) are filtered out. `--figs DIR`
+  saves every figure; all were checked by eye.
+* `review/scripts/run_examples_ml.py` does the same for the `_ml` pages in
+  MATLAB R2022b with calfem-matlab @ d408aad: console blocks (`>>`) are split
+  into commands, the displayed matrices are parsed (scale factors, column
+  chunks) and compared at the displayed precision. Layouts it cannot parse (two
+  variables side by side, elided rows) were checked by hand.
+* Result: **15 of 15 Python pages and 12 of 12 MATLAB pages run without error
+  and print what the manual shows.** The peak values of the dynamic examples
+  agree between Python and MATLAB to six digits.
+
+Run with:
+
+    PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg PYTHONIOENCODING=utf-8 python review/scripts/run_examples.py
+    python review/scripts/run_examples_ml.py <calfem-matlab>/fem <workdir>
+
+### Fixed
+
+"Legacy" marks errors already present in the LaTeX manual (`calfem-manual`).
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| E2 | H | `exd_beam2_b`, `exd_beam2_t`, `exd_beam2_tr` (Python) | `step2` was called with sparse matrices (Python `step2` needs dense), 0-based DOF numbers in `bc` and `dofs` (it takes 1-based), 1-D `a0`/`da0`, and the six MATLAB return values. Now `modelhist, dofhist = cfc.step2(K, [], M, ...)` with `a = modelhist["a"]`, `ahist = dofhist["a"]`. The printed peak values had been made up; replaced with computed ones (b: DOF 4 0.015 to 0.022394, DOF 11 0.010 to 0.003043; t: 0.0125 to 0.015895, 0.00875 to 0.002914; tr: 0.018 to 0.015171, 0.0125 to 0.001986), all confirmed in MATLAB. `import calfem.vis` changed to `calfem.vis_mpl`. | fixed |
+| E3 | H | `exd_beam2_tr`, `exd_beam2_tr_ml` | Legacy. The load was `9000*g`; the figure in the manual shows the response to `1000*g` (peak 0.0152 m), the load of `exd_beam2_t`. Changed to 1000. `fr` was built with an extra first column of DOF numbers, which current `step2` reads as a load at t = 0 and which delays the load by one step; removed in both manuals. | fixed |
+| E4 | H | `exd_beam2_b_ml`, `exd_beam2_t_ml`, `exd_beam2_tr_ml` | `title('...'... ' ...')` and `text(x,y,'...'... ' ...')` split one string over two literals without brackets: a syntax error, so none of the three scripts ran. Wrapped in `[...]` (8 places). | fixed |
+| E5 | M | `exd_beam2_m` | `cfv.figure(figsize=...)`: the keyword is `fig_size` (3 places). | fixed |
+| E6 | H | `exn_bar2g` | Legacy. The Description gave E = 200 GPa, A1 = 6e-4, A2 = 3e-4 while the code (and the results) use 10 GPa, 4e-2, 1e-2: Description aligned with the code. "Axial force in Element 2 is 1.483 kN": 1.483 MN. "1.6 times larger": 1.65. The text said `QX1` is set to 1.0 where the code sets `QX01`. The output blocks were marked `python`, the first had no code printing it (display lines added), the second was a MATLAB-style side-by-side listing (now a small `none` table). | fixed |
+| E7 | L | `exs_beam2` | The Output tab showed the load vector, but the code did not print it: `disp_h1`/`disp_array` lines added. | fixed |
+| E8 | M | `exs_flw_diff2` | The display code was indented inside the element loop and printed eight times. The concentration table was headed "×10⁻³ kg/m³" but printed kg/m³; it now prints the values scaled by 1e3, consistent with the header and the "1.000" boundary line. | fixed |
+| E9 | M | `exs_flw_diff2_ml` | The flux loop overwrote `Es` with a `;` and printed nothing, while the results show all eight rows: now `Es(i,:)=...` and `>> Es`. An output line `Ke =` carried a `>>` prompt. | fixed |
+| E10 | M | `exs_bar2_ml`, `exs_bar2_l_ml`, `exs_beam1_ml` | Legacy. Commands in console blocks without the `>>` prompt (`f=zeros(8,1)...`, `ed=extract_ed(...)`, `[a,r]=solveq(...)`), so a reader takes them for output. | fixed |
+| E11 | H | `exs_beam1_ml` | Legacy. `ep=[E A I]` with `A` undefined (`beam1e` takes `[E I]`, as the Python page does); `eq` undefined (MATLAB then calls the built-in `eq`), now `eq=0` with a sentence; `beam1s(...,6)` and `(...,11)` while the results and the plot need 4 and 7 points. The output-only block was marked `matlab`: now `none`. | fixed |
+| E12 | M | `exs_bar2_ml` | Legacy. The normal force plot used `N1`, `N2`, `N3`, never defined: now `es1`, `es2`, `es3`. | fixed |
+| E13 | H | `exs_beam2_ml` | Legacy. `ey1=[0 4]; ey2=[0 4]` put the columns upside down relative to `Edof` (first node is the top node); the documented results come from `[4 0]`, which the Python page uses. With the fix MATLAB reproduces the documented `a`, `r` and `es1..3`. | fixed |
+| E14 | H | `exs_beambar2`, `exs_beambar2_ml` | Legacy. Bar forces given as -35.4 and -152.5 kN in the text of both pages and in the MATLAB output blocks; the computation gives -17.7 and -76.2 kN, which balance the support reactions (checked by hand). The MATLAB text gave the maximum moment as 10.00 kNm: 20.0 kNm. The MATLAB page defined `ep4` but used `ep2` for `es4`/`es5` (text says `ep2`): renamed to `ep2`. A stray Python line "Maximum vertical displacement: 0.009 m = 9.5 mm" contradicted the 13.0 mm above it: removed. | fixed |
+| E15 | L | `exs_flw_temp1_ml` | The reaction vector `r` was listed with 7 rows for 6 DOFs. | fixed |
+
+### Open
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| E16 | M | `tests/` | The test scripts are copies of the page code and had drifted from it (they kept the broken `step2` lines commented out). `run_examples.py` makes them redundant; proposal for Step 8: run `run_examples.py` in CI and remove `tests/`. | open |
+| L3 | M | calfem-python `core.py` `step2` | *(Library.)* `dofhist` is filled only when `times` is given: the `if ndofs:` block sits inside `elif sa==2`. Without `times`, the history of the DOFs in `dofs` stays zero. The examples pass `times`, so they are not affected. | open |

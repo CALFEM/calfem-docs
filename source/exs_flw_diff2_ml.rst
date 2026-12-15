@@ -56,7 +56,7 @@ exs_flw_diff2
 
        >> Ke=flw2qe(ex,ey,ep,D)
 
-       >> Ke =
+       Ke =
 
            0.7500   -0.2500   -0.2500   -0.2500
           -0.2500    0.7500   -0.2500   -0.2500
@@ -83,9 +83,11 @@ exs_flw_diff2
 
        >> Ed=extract_ed(Edof,a);
 
+       >> Es=zeros(8,2);
        >> for i=1:8
-            Es=flw2qs(ex,ey,ep,D,Ed(i,:));
+            Es(i,:)=flw2qs(ex,ey,ep,D,Ed(i,:));
           end
+       >> Es
 
     **Results:**
 

@@ -186,20 +186,20 @@ exs_flw_diff2
 
                 el_idx += 1
 
-                cfu.disp_h2(f"Element flux vectors [kg/m^2/s]:")
-                cfu.disp_array(es, headers=["qx", "qy"])
+             cfu.disp_h2(f"Element flux vectors [kg/m^2/s]:")
+             cfu.disp_array(es, headers=["qx", "qy"])
 
-                cfu.disp_h2("Concentration field [×10⁻³ kg/m³]:")
-                cfu.disp("Pure water boundaries (DOFs 1-4,7,10): 0.000")
-                cfu.disp(f"Internal concentrations:")
+             cfu.disp_h2("Concentration field [×10⁻³ kg/m³]:")
+             cfu.disp("Pure water boundaries (DOFs 1-4,7,10): 0.000")
+             cfu.disp(f"Internal concentrations:")
 
-                a_dofs = [5, 6, 8, 9, 11, 12]
-                a_internal = a[a_dofs - np.ones(len(a_dofs), dtype=int)]
-                a_table = np.hstack((np.array(a_dofs, dtype=int).reshape(-1, 1), a_internal.reshape(-1, 1)))
+             a_dofs = [5, 6, 8, 9, 11, 12]
+             a_internal = 1e3 * a[a_dofs - np.ones(len(a_dofs), dtype=int)]  # in 10^-3 kg/m^3
+             a_table = np.hstack((np.array(a_dofs, dtype=int).reshape(-1, 1), a_internal.reshape(-1, 1)))
 
-                cfu.disp_array(a_table, headers=["DOF", "Concentration"])
+             cfu.disp_array(a_table, headers=["DOF", "Concentration"])
 
-                cfu.disp(f"Solution boundaries (DOFs 14,15): 1.000")
+             cfu.disp(f"Solution boundaries (DOFs 14,15): 1.000")
 
        .. tab:: Output
 
@@ -227,12 +227,12 @@ exs_flw_diff2
              +------------+-----------------+
              |        DOF |   Concentration |
              |------------+-----------------|
-             | 5.0000e+00 |      6.6176e-05 |
-             | 6.0000e+00 |      9.3487e-05 |
-             | 8.0000e+00 |      1.7857e-04 |
-             | 9.0000e+00 |      2.5000e-04 |
-             | 1.1000e+01 |      4.3382e-04 |
-             | 1.2000e+01 |      5.4937e-04 |
+             | 5.0000e+00 |      6.6176e-02 |
+             | 6.0000e+00 |      9.3487e-02 |
+             | 8.0000e+00 |      1.7857e-01 |
+             | 9.0000e+00 |      2.5000e-01 |
+             | 1.1000e+01 |      4.3382e-01 |
+             | 1.2000e+01 |      5.4937e-01 |
              +------------+-----------------+
              Solution boundaries (DOFs 14,15): 1.000
 

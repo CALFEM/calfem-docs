@@ -40,7 +40,7 @@ exs_bar2
     .. code-block:: matlab
 
         >> K=zeros(8);
-           f=zeros(8,1); f(6)=-80e3;
+        >> f=zeros(8,1); f(6)=-80e3;
 
     The element property vectors :code:`ep1`, :code:`ep2` and :code:`ep3` are defined by:
 
@@ -217,10 +217,10 @@ exs_bar2
 
         >> figure(2)
         >> plotpar=[2 1];
-        >> sfac=scalfact2(ex1,ey1,N2(:,1),0.1);
-        >> secforce2(ex1,ey1,N1(:,1),plotpar,sfac);
-        >> secforce2(ex2,ey2,N2(:,1),plotpar,sfac);
-        >> secforce2(ex3,ey3,N3(:,1),plotpar,sfac);
+        >> sfac=scalfact2(ex1,ey1,es2(:,1),0.1);
+        >> secforce2(ex1,ey1,es1(:,1),plotpar,sfac);
+        >> secforce2(ex2,ey2,es2(:,1),plotpar,sfac);
+        >> secforce2(ex3,ey3,es3(:,1),plotpar,sfac);
         >> axis([-0.4 2.0 -0.4 1.4]);
         >> scalgraph2(sfac,[5e4 0 -0.3]);
         >> title('Normal force')
