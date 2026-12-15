@@ -51,10 +51,9 @@ beam2gxs
 
         .. code-block:: python
 
-            es,Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx)
-            es,Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq)
-            es,Qx,edi = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq, n)
-            es,Qx,edi,eci = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq, n)
+            es, Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx)
+            es, Qx = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq)
+            es, Qx, edi, eci = cfc.beam2gxs(ex, ey, ep, ed, Qx, eq, n)
 
 :Description:
 

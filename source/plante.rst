@@ -33,10 +33,19 @@ plante
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        Ke = plante(ex, ey, ep, D)
-        [Ke, fe] = plante(ex, ey, ep, D, eq)
+        .. code-block:: matlab
+
+            Ke = plante(ex, ey, ep, D)
+            [Ke, fe] = plante(ex, ey, ep, D, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            Ke = cfc.plante(ex, ey, ep, D)
+            Ke, fe = cfc.plante(ex, ey, ep, D, eq)
 
 :Description:
 

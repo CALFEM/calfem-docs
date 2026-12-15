@@ -34,10 +34,19 @@ soli8e
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        Ke = soli8e(ex, ey, ez, ep, D)
-        [Ke, fe] = soli8e(ex, ey, ez, ep, D, eq)
+        .. code-block:: matlab
+
+            Ke = soli8e(ex, ey, ez, ep, D)
+            [Ke, fe] = soli8e(ex, ey, ez, ep, D, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            Ke = cfc.soli8e(ex, ey, ez, ep, D)
+            Ke, fe = cfc.soli8e(ex, ey, ez, ep, D, eq)
 
 :Description:
 

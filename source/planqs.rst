@@ -30,10 +30,19 @@ planqs
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [es,et]=planqs(ex,ey,ep,D,ed)
-        [es,et]=planqs(ex,ey,ep,D,ed,eq)
+        .. code-block:: matlab
+
+            [es, et] = planqs(ex, ey, ep, D, ed)
+            [es, et] = planqs(ex, ey, ep, D, ed, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            es, et = cfc.planqs(ex, ey, ep, D, ed)
+            es, et = cfc.planqs(ex, ey, ep, D, ed, eq)
 
 :Description:
 

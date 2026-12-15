@@ -34,10 +34,19 @@ flw2te
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        Ke = flw2te(ex, ey, ep, D)
-        [Ke, fe] = flw2te(ex, ey, ep, D, eq)
+        .. code-block:: matlab
+
+            Ke = flw2te(ex, ey, ep, D)
+            [Ke, fe] = flw2te(ex, ey, ep, D, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            Ke = cfc.flw2te(ex, ey, ep, D)
+            Ke, fe = cfc.flw2te(ex, ey, ep, D, eq)
 
 :Description:
 

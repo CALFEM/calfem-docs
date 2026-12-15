@@ -32,10 +32,19 @@ planqe
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        Ke = planqe(ex, ey, ep, D)
-        [Ke, fe] = planqe(ex, ey, ep, D, eq)
+        .. code-block:: matlab
+
+            Ke = planqe(ex, ey, ep, D)
+            [Ke, fe] = planqe(ex, ey, ep, D, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            Ke = cfc.planqe(ex, ey, ep, D)
+            Ke, fe = cfc.planqe(ex, ey, ep, D, eq)
 
 :Description:
 

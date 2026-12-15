@@ -30,9 +30,17 @@ gfunc
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [t, g] = gfunc(G, dt)
+        .. code-block:: matlab
+
+            [t, g] = gfunc(G, dt)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            t, g = cfc.gfunc(G, dt)
 
 :Description:
 

@@ -30,11 +30,23 @@ step2
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [a, da, d2a] = step2(K, C, M, f, a0, da0, bc, ip)
-        [a, da, d2a] = step2(K, C, M, f, a0, da0, bc, ip, times)
-        [a, da, d2a, ahist, dahist, d2ahist] = step2(K, C, M, f, a0, da0, bc, ip, times, dofs)
+        .. code-block:: matlab
+
+            [a, da, d2a] = step2(K, C, M, f, a0, da0, bc, ip)
+            [a, da, d2a] = step2(K, C, M, f, a0, da0, bc, ip, times)
+            [a, da, d2a, ahist, dahist, d2ahist] = step2(K, C, M, f, a0, da0, bc, ip, times, dofs)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            modelhist, dofhist = cfc.step2(K, C, M, f, a0, da0, bc, ip, times, dofs)
+
+    .. only:: python
+
+        In Python, :code:`times` and :code:`dofs` are required; pass empty lists to store all time steps and no DOF histories. The results are returned in two dictionaries: :code:`modelhist['a']`, :code:`modelhist['da']` and :code:`modelhist['d2a']` correspond to :code:`a`, :code:`da` and :code:`d2a`, and :code:`dofhist['a']`, :code:`dofhist['da']` and :code:`dofhist['d2a']` to :code:`ahist`, :code:`dahist` and :code:`d2ahist`.
 
 :Description:
 

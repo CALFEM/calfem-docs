@@ -24,6 +24,8 @@ scalfact2
 
         .. code-block:: matlab
 
+            sfac = scalfact2(ex, ey, ed)
+            sfac = scalfact2(ex, ey, ed, rat)
 
     .. only:: python
 

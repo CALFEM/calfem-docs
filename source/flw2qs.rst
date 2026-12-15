@@ -18,10 +18,19 @@ flw2qs
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [es, et] = flw2qs(ex, ey, ep, D, ed)
-        [es, et] = flw2qs(ex, ey, ep, D, ed, eq)
+        .. code-block:: matlab
+
+            [es, et] = flw2qs(ex, ey, ep, D, ed)
+            [es, et] = flw2qs(ex, ey, ep, D, ed, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            es, et = cfc.flw2qs(ex, ey, ep, D, ed)
+            es, et = cfc.flw2qs(ex, ey, ep, D, ed, eq)
 
 :Description:
 

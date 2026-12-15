@@ -23,14 +23,12 @@ red
         .. code-block:: matlab
 
             B = red(A, b)
-            [B, b] = red(A, b)
 
     .. only:: python
 
         .. code-block:: python
 
             B = cfc.red(A, b)
-            B, b = cfc.red(A, b)
 
 :Description:
 

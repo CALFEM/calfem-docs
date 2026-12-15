@@ -20,9 +20,17 @@ flw2ts
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [es, et] = flw2ts(ex, ey, D, ed)
+        .. code-block:: matlab
+
+            [es, et] = flw2ts(ex, ey, D, ed)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            es, et = cfc.flw2ts(ex, ey, D, ed)
 
 :Description:
 

@@ -49,7 +49,6 @@ beam2gs
 
             es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx)
             es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx, eq)
-            es, Qx, edi = cfc.beam2gs(ex, ey, ep, ed, Qx, eq, n)
             es, Qx, edi, eci = cfc.beam2gs(ex, ey, ep, ed, Qx, eq, n)
 
 :Description:

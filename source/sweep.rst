@@ -21,6 +21,7 @@ sweep
     .. code-block:: matlab
 
         Y = sweep(K, C, M, p, w)
+        Y = sweep(K, C, M, p, w, b)
 
 :Description:
 
@@ -33,6 +34,8 @@ sweep
     Here, ``K``, ``C``, and ``M`` represent the *m*-by-*m* stiffness, damping, and mass matrices, respectively. The vector ``p`` defines the amplitude of the force. The frequency response function is computed for the values of :math:`\omega` given by the vector ``w``.
 
     The complex frequency response function is stored in the matrix ``Y`` with dimension *m*-by-*n*, where *n* is equal to the number of circular frequencies defined in ``w``.
+
+    If the optional vector ``b`` with prescribed degrees of freedom is given, the corresponding rows and columns are eliminated before the system is solved, and the corresponding rows of ``Y`` are zero.
 
 :Example:
 

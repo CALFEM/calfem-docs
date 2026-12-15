@@ -32,10 +32,19 @@ flw3i8e
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        Ke = flw3i8e(ex, ey, ez, ep, D)
-        [Ke, fe] = flw3i8e(ex, ey, ez, ep, D, eq)
+        .. code-block:: matlab
+
+            Ke = flw3i8e(ex, ey, ez, ep, D)
+            [Ke, fe] = flw3i8e(ex, ey, ez, ep, D, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            Ke = cfc.flw3i8e(ex, ey, ez, ep, D)
+            Ke, fe = cfc.flw3i8e(ex, ey, ez, ep, D, eq)
 
 :Description:
 

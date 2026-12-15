@@ -21,9 +21,17 @@ flw3i8s
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [es, et, eci] = flw3i8s(ex, ey, ez, ep, D, ed)
+        .. code-block:: matlab
+
+            [es, et, eci] = flw3i8s(ex, ey, ez, ep, D, ed)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            es, et, eci = cfc.flw3i8s(ex, ey, ez, ep, D, ed)
 
 :Description:
 

@@ -46,7 +46,6 @@ bar2gs
          .. code-block:: python
 
               es, Qx = cfc.bar2gs(ex, ey, ep, ed)
-              es, Qx, edi = cfc.bar2gs(ex, ey, ep, ed, n)
               es, Qx, edi, eci = cfc.bar2gs(ex, ey, ep, ed, n)
 
 :Description:

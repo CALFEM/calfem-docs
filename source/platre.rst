@@ -30,10 +30,19 @@ platre
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        Ke = platre(ex, ey, ep, D)
-        [Ke, fe] = platre(ex, ey, ep, D, eq)
+        .. code-block:: matlab
+
+            Ke = platre(ex, ey, ep, D)
+            [Ke, fe] = platre(ex, ey, ep, D, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            Ke = cfc.platre(ex, ey, ep, D)
+            Ke, fe = cfc.platre(ex, ey, ep, D, eq)
 
 :Description:
 

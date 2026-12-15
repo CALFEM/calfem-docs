@@ -23,7 +23,17 @@ flw2i8s
 
 :Syntax:
 
-    ``[es, et, eci] = flw2i8s(ex, ey, ep, D, ed)``
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            [es, et, eci] = flw2i8s(ex, ey, ep, D, ed)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            es, et, eci = cfc.flw2i8s(ex, ey, ep, D, ed)
 
 :Description:
 

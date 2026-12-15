@@ -24,10 +24,17 @@ plants
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [es, et] = plants(ex, ey, ep, D, ed)
+        .. code-block:: matlab
 
+            [es, et] = plants(ex, ey, ep, D, ed)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            es, et = cfc.plants(ex, ey, ep, D, ed)
 
 :Description:
 

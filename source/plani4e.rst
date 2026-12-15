@@ -34,10 +34,23 @@ plani4e
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        Ke = plani4e(ex, ey, ep, D)
-        [Ke, fe] = plani4e(ex, ey, ep, D, eq)
+        .. code-block:: matlab
+
+            Ke = plani4e(ex, ey, ep, D)
+            [Ke, fe] = plani4e(ex, ey, ep, D, eq)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            Ke, fe = cfc.plani4e(ex, ey, ep, D)
+            Ke, fe = cfc.plani4e(ex, ey, ep, D, eq)
+
+    .. only:: python
+
+        In Python, :code:`plani4e` always returns both :code:`Ke` and :code:`fe`; :code:`fe` is zero when :code:`eq` is omitted.
 
 :Description:
 

@@ -19,9 +19,17 @@ plantf
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        ef = plantf(ex, ey, ep, es)
+        .. code-block:: matlab
+
+            ef = plantf(ex, ey, ep, es)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            ef = cfc.plantf(ex, ey, ep, es)
 
 :Description:
 

@@ -34,9 +34,21 @@ soli8s
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [es,et,eci]=soli8s(ex,ey,ez,ep,D,ed)
+        .. code-block:: matlab
+
+            [es, et, eci] = soli8s(ex, ey, ez, ep, D, ed)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            et, es, eci = cfc.soli8s(ex, ey, ez, ep, D, ed)
+
+    .. only:: python
+
+        Note the order of the outputs: the Python version returns the strains :code:`et` before the stresses :code:`es`.
 
 :Description:
 

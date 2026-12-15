@@ -19,11 +19,23 @@ step1
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [a,da] = step1(K, C, f, a0, bc, ip)
-        [a,da] = step1(K, C, f, a0, bc, ip, times)
-        [a,da, ahist, dahist] = step1(K, C, f, a0, bc, ip, times, dofs)
+        .. code-block:: matlab
+
+            [a, da] = step1(K, C, f, a0, bc, ip)
+            [a, da] = step1(K, C, f, a0, bc, ip, times)
+            [a, da, ahist, dahist] = step1(K, C, f, a0, bc, ip, times, dofs)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            modelhist, dofhist = cfc.step1(K, C, f, a0, bc, ip, times, dofs)
+
+    .. only:: python
+
+        In Python, :code:`times` and :code:`dofs` are required; pass empty lists to store all time steps and no DOF histories. The results are returned in two dictionaries: :code:`modelhist['a']` and :code:`modelhist['da']` correspond to :code:`a` and :code:`da`, and :code:`dofhist['a']` and :code:`dofhist['da']` to :code:`ahist` and :code:`dahist`.
 
 :Description:
 

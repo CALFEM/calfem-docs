@@ -33,9 +33,21 @@ plani4s
 
 :Syntax:
 
-    .. code-block:: matlab
+    .. only:: matlab
 
-        [es,et,eci]=plani4s(ex,ey,ep,D,ed)
+        .. code-block:: matlab
+
+            [es, et, eci] = plani4s(ex, ey, ep, D, ed)
+
+    .. only:: python
+
+        .. code-block:: python
+
+            es, et = cfc.plani4s(ex, ey, ep, D, ed)
+
+    .. only:: python
+
+        The Python version returns :code:`es` and :code:`et` only, not the integration point coordinates :code:`eci`.
 
 :Description:
 

@@ -24,7 +24,7 @@ freqresp
 
     .. code-block:: matlab
 
-        [Freq, Resp] = freqresp(D, dt)
+        [Resp, Freq] = freqresp(D, dt)
 
 :Description:
 
