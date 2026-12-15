@@ -12,3 +12,5 @@ sphinx-tabs
 sphinxcontrib-svg2pdfconverter
 shibuya
 myst-parser
+linkify-it-py
+ipython
