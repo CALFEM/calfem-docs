@@ -1,5 +1,5 @@
 .. _plants:
-.. index:: 
+.. index::
    single: plants
    single: triangular stress
    single: plane stress

@@ -1,5 +1,5 @@
 .. _flw2ts:
-.. index:: 
+.. index::
    single: flw2ts
    single: triangular thermal stress
    single: heat flux
@@ -19,7 +19,7 @@ flw2ts
 
 :Syntax:
     .. code:: matlab
-        
+
         [es, et] = flw2ts(ex, ey, D, ed)
 
 :Description:

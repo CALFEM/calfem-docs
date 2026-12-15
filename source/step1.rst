@@ -1,5 +1,5 @@
 .. _step1:
-.. index:: 
+.. index::
    single: step1
    single: time integration
    single: first order differential equations

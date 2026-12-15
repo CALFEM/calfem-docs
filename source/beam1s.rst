@@ -1,5 +1,5 @@
 .. _beam1s:
-.. index:: 
+.. index::
    single: beam1s
    single: beam stress
    single: section forces
@@ -79,15 +79,15 @@ beam1s
     \vdots \\
     v(\bar{x}_{n-1})\\
     v(L)
-    \end{bmatrix}` 
-    :math:`\qquad` 
+    \end{bmatrix}`
+    :math:`\qquad`
     :code:`eci`:math:`= \begin{bmatrix}
     0 \\
     \bar{x}_2 \\
     \vdots \\
     \bar{x}_{n-1} \\
     L
-    \end{bmatrix}` 
+    \end{bmatrix}`
 
     contain the section forces, the displacements, and the evaluation points on the local :math:`\bar{x}`-axis.
     :math:`L` is the length of the beam element.

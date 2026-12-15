@@ -1,5 +1,5 @@
 .. _bar3e:
-.. index:: 
+.. index::
    single: bar3e
    single: bar element
    single: 3D bar
@@ -18,7 +18,7 @@ bar3e
     Compute element stiffness matrix for a three dimensional bar element.
 
     .. only:: html
-        
+
         .. figure:: images/bar3e.svg
             :align: center
             :width: 400px
@@ -52,11 +52,11 @@ bar3e
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ez`:math:`= [z_1 \;\; z_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \; A]`
 
     supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`z_1`, :math:`x_2`, :math:`y_2`, and :math:`z_2`, the modulus of elasticity :math:`E`, and the cross section area :math:`A`.

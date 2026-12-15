@@ -1,5 +1,5 @@
 .. _spring1e:
-.. index:: 
+.. index::
    single: spring1e
    single: spring element
    single: elastic spring
@@ -16,13 +16,13 @@ spring1e
     Compute element stiffness matrix for a spring element.
 
     .. only:: html
-        
+
         .. figure:: images/spring1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/spring1.svg
             :align: center
             :width: 70%

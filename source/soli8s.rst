@@ -1,5 +1,5 @@
 .. _soli8s:
-.. index:: 
+.. index::
    single: soli8s
    single: solid stress
    single: 3D stress
@@ -20,13 +20,13 @@ soli8s
     Compute stresses and strains in an 8 node isoparametric solid element.
 
     .. only:: html
-        
+
         .. figure:: images/soli8s.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/soli8s.svg
             :align: center
             :width: 70%

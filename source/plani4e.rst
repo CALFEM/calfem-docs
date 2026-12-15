@@ -1,5 +1,5 @@
 .. _plani4e:
-.. index:: 
+.. index::
    single: plani4e
    single: plane element
    single: isoparametric element
@@ -20,13 +20,13 @@ plani4e
     Compute element matrices for a 4 node isoparametric element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plani4e.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plani4e.svg
             :align: center
             :width: 70%

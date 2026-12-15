@@ -12,13 +12,13 @@ exs_bar2_l
     Consider a plane truss, loaded by a single force :math:`P=0.5` MN.
 
     .. only:: html
-        
+
         .. figure:: images/exs4_1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs4_1.svg
             :align: center
             :width: 70%
@@ -26,19 +26,19 @@ exs_bar2_l
     The corresponding finite element model consists of ten elements and twelve degrees of freedom.
 
     .. only:: html
-        
+
         .. figure:: images/exs4_2.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs4_2.svg
             :align: center
             :width: 70%
 
     **Material properties:**
-    
+
     - Cross-sectional area: :math:`A=25.0 \times 10^{-4}` m²
     - Young's modulus: :math:`E=2.10 \times 10^{5}` MPa
 

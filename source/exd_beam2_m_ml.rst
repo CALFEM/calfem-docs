@@ -11,7 +11,7 @@ The following data apply to the beams:
    :header-rows: 1
    :widths: 40 30 30
 
-   * - 
+   * -
      - vertical beam
      - horizontal beam
    * - Young's modulus (N/m²)
@@ -26,7 +26,7 @@ The following data apply to the beams:
    * - Density (kg/m³)
      - 2500
      - 2500
-  
+
 .. only:: html
 
    .. figure:: images/exd1fbig.svg
@@ -140,13 +140,13 @@ The eigenvectors can be plotted by entering the commands below:
 .. only:: html
 
     .. only:: html
-        
+
         .. figure:: images/exd1f3.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exd1f3.svg
             :align: center
             :width: 70%

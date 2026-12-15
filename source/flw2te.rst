@@ -1,5 +1,5 @@
 .. _flw2te:
-.. index:: 
+.. index::
    single: flw2te
    single: triangular element
    single: heat flow
@@ -18,14 +18,14 @@ flw2te
     Compute element stiffness matrix for a triangular heat flow element.
 
     .. only:: html
-        
+
         .. figure:: images/flw2te.svg
             :align: center
             :width: 400px
             :alt: Two dimensional heat flow elements
-    
+
     .. only:: latex
-        
+
         .. figure:: images/flw2te.svg
             :align: center
             :width: 70%

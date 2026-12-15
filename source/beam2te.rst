@@ -1,5 +1,5 @@
 .. _beam2te:
-.. index:: 
+.. index::
    single: beam2te
    single: Timoshenko beam
    single: beam element
@@ -56,9 +56,9 @@ beam2te
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \;\; G \;\; A \;\; I \;\; k_s]`
 
     supply the element nodal coordinates

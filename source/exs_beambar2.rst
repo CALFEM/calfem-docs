@@ -12,25 +12,25 @@ exs_beambar2
     Consider a structure consisting of a beam with :math:`A_1=4.0 \times 10^{-3}` m² and :math:`I_1=5.4 \times 10^{-5}` m⁴ supported by two bars with :math:`A_2=1.0 \times 10^{-3}` m². The beam as well as the bars have :math:`E=200` GPa. The structure is loaded by a distributed load :math:`q=10` kN/m. The corresponding finite element model consists of three beam elements and two bar elements and has 14 degrees of freedom.
 
     .. only:: html
-        
+
         .. figure:: images/exs7_1.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs7_1.svg
             :align: center
             :width: 70%
 
     .. only:: html
-        
+
         .. figure:: images/exs7_2.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs7_2.svg
             :align: center
             :width: 70%
@@ -48,12 +48,12 @@ exs_beambar2
         edof1 = np.array([
             [1,  2,  3,  4,  5,  6],
             [4,  5,  6,  7,  8,  9],
-            [7,  8,  9, 10, 11, 12]    
+            [7,  8,  9, 10, 11, 12]
         ])
 
         edof2 = np.array([
             [13, 14,  4,  5],
-            [13, 14,  7,  8]    
+            [13, 14,  7,  8]
         ])
 
         K = np.array(np.zeros((14, 14)))
@@ -164,8 +164,8 @@ exs_beambar2
                 |  3.8654e-11 |
                 |  8.0702e+04 |
                 |  4.6604e+04 |
-                +-------------+                
-        
+                +-------------+
+
     Maximum vertical displacement: 0.009 m = 9.5 mm
 
     The section forces are calculated using :func:`beam2s` and :func:`bar2s` from element displacements. This yields normal forces of -35.4 kN and -152.5 kN in the bars and maximum moment of 20.0 kNm in the beam:
@@ -194,7 +194,7 @@ exs_beambar2
                 cfu.disp_h2("es4 = ")
                 cfu.disp_array(es4, headers=["N"])
                 cfu.disp_h2("es5 = ")
-                cfu.disp_array(es5, headers=["N"])   
+                cfu.disp_array(es5, headers=["N"])
 
         .. tab:: Output
 
@@ -270,4 +270,4 @@ exs_beambar2
                 |-------------|
                 | -7.6244e+04 |
                 | -7.6244e+04 |
-                +-------------+                
+                +-------------+

@@ -1,5 +1,5 @@
 .. _dispbeam2:
-.. index:: 
+.. index::
    single: dispbeam2
    single: beam displacement
    single: displacement visualization
@@ -47,11 +47,11 @@ dispbeam2
         :header-rows: 1
 
         * - :math:`linetype`
-          - 
+          -
           - :math:`linecolor`
-          - 
+          -
           - :math:`nodemark`
-          - 
+          -
         * - 1
           - solid line
           - 1

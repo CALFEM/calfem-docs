@@ -1,5 +1,5 @@
 .. _scalfact2:
-.. index:: 
+.. index::
    single: scalfact2
    single: scale factor
    single: visualization scaling

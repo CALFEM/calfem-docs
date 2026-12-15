@@ -6,22 +6,22 @@
     The general purpose functions are used for managing variables and workspace, control of output, etc. The functions listed here are a subset of the general purpose functions described in the MATLAB manual. The functions can be divided into the following groups:
 
     .. list-table:: General functions
-        :widths: 30 120 
+        :widths: 30 120
         :header-rows: 0
 
         * - help
           - Online documentation
         * - type
-          - List file 
+          - List file
         * - what
-          - Directory listing of .m-files, .mat-files and .mex-files 
+          - Directory listing of .m-files, .mat-files and .mex-files
         * - ...
-          - Continuation 
+          - Continuation
         * - %
-          - Write a comment line 
- 
+          - Write a comment line
+
     .. list-table:: Variables and workspace
-        :widths: 30 120 
+        :widths: 30 120
         :header-rows: 0
 
         * - clear
@@ -29,14 +29,14 @@
         * - disp
           - Display a variable in matrix bank on display screen
         * - load
-          - Retrieve variable from disk and load in workspace 
+          - Retrieve variable from disk and load in workspace
         * - save
-          - Save workspace variables on disk 
+          - Save workspace variables on disk
         * - who, whos
           - List directory of variables in matrix bank
 
     .. list-table:: Files and command window
-        :widths: 30 120 
+        :widths: 30 120
         :header-rows: 0
 
         * - diary
@@ -44,7 +44,7 @@
         * - echo
           - Control output on the display screen
         * - format
-          - Control the output display format 
+          - Control the output display format
         * - quit
           - Terminate CALFEM session
 
@@ -132,7 +132,7 @@
         :code:`what dirname` lists the files in directory :code:`dirname` in the MATLAB search path. The syntax of the path depends on your operating system.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`what` function, type :code:`help what`.
 
     ...
@@ -150,7 +150,7 @@
         An expression can be continued on the next line by using :code:`...` .
 
     .. Note::
-        
+
         This is a MATLAB built-in function.
 
     %
@@ -168,7 +168,7 @@
         An arbitrary text can be written after the symbol :code:`\%`.
 
     .. Note::
-        
+
         This is a MATLAB built-in character.
 
     Variables and workspace
@@ -194,7 +194,7 @@
         :code:`clear name1 name2 name3 ...` removes specified variables from workspace.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`clear` function, type :code:`help clear`.
 
     .. _diary:
@@ -216,7 +216,7 @@
         :code:`disp(A)` displays the matrix :code:`A` on the display screen.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`disp` function, type :code:`help disp`.
 
     load
@@ -239,7 +239,7 @@
         :code:`load filename.ext` reads the ASCII file :code:`filename.ext` with numeric data arranged in :math:`m` rows and :math:`n` columns. The result is an :math:`m \times n` matrix residing in workspace with the name :code:`filename`, i.e. with the extension stripped.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`load` function, type :code:`help load`.
 
     save
@@ -265,7 +265,7 @@
         :code:`save filename variables -ascii` writes named variables in an ASCII file named :code:`filename`.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`save` function, type :code:`help save`.
 
     who, whos
@@ -304,17 +304,17 @@
 
             Name         Size            Bytes  Class     Attributes
 
-            A            3x3                72  double              
-            B            3x3                72  double              
-            C            3x3                72  double              
-            K           20x20             3200  double              
-            M           20x20             3200  double              
-            X           20x20             3200  double              
-            k            1x1                 8  double              
-            lambda      20x1               160  double              
+            A            3x3                72  double
+            B            3x3                72  double
+            C            3x3                72  double
+            K           20x20             3200  double
+            M           20x20             3200  double
+            X           20x20             3200  double
+            k            1x1                 8  double
+            lambda      20x1               160  double
 
     .. Note::
-        
+
         These are MATLAB built-in functions. For more information about the functions, type :code:`help who` or :code:`help whos`.
 
 
@@ -346,7 +346,7 @@
         The :code:`diary` function may be used to store the current session for later runs. To make this possible, finish each command line with semicolon ';' to avoid the storage of intermediate results on the named diary file.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`diary` function, type :code:`help diary`.
 
     .. _disp:
@@ -377,7 +377,7 @@
         :code:`echo` by itself toggles the echo state.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`echo` function, type :code:`help echo`.
 
     .. _format:
@@ -413,11 +413,11 @@
           - 5 digit floating point
           - :code:`3.1416e+00`
         * - :code:`format long e`
-          - 16 digit floating point 
+          - 16 digit floating point
           - :code:`3.141592653589793e+00`
-   
+
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`format` function, type :code:`help format`.
 
     quit
@@ -437,7 +437,7 @@
         :code:`quit` terminates CALFEM without saving the workspace.
 
     .. Note::
-        
+
         This is a MATLAB built-in function. For more information about the :code:`quit` function, type :code:`help quit`.
 
 

@@ -1,5 +1,5 @@
 .. _hooke:
-.. index:: 
+.. index::
    single: hooke
    single: material matrix
    single: elastic material
@@ -36,7 +36,7 @@ hooke
     The variable :code:`ptype` is used to define the type of analysis:
 
     * :code:`ptype = 1` - plane stress
-    * :code:`ptype = 2` - plane strain  
+    * :code:`ptype = 2` - plane strain
     * :code:`ptype = 3` - axisymmetry
     * :code:`ptype = 4` - three dimensional analysis
 

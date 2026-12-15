@@ -1,5 +1,5 @@
 .. _plante:
-.. index:: 
+.. index::
    single: plante
    single: triangular element
    single: plane element
@@ -12,19 +12,19 @@
    pair: 2D; element
 
 plante
-^^^^^^ 
+^^^^^^
 
 :Purpose:
     Compute element matrices for a triangular element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plante.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plante.svg
             :align: center
             :width: 70%

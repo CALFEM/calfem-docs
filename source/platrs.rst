@@ -7,13 +7,13 @@ platrs
     Compute section forces in a rectangular plate element.
 
     .. only:: html
-        
+
         .. figure:: images/platrs.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/platrs.svg
             :align: center
             :width: 70%

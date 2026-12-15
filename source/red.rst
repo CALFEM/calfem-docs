@@ -1,5 +1,5 @@
 .. _red:
-.. index:: 
+.. index::
    single: red
    single: matrix reduction
    single: model reduction

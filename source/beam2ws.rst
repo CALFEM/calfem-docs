@@ -1,5 +1,5 @@
 .. _beam2ws:
-.. index:: 
+.. index::
    single: beam2ws
    single: beam stress
    single: elastic support stress
@@ -79,15 +79,15 @@ beam2ws
     \vdots & \vdots \\
     u(\bar{x}_{n-1}) & v(\bar{x}_{n-1}) \\
     u(L) & v(L)
-    \end{bmatrix}` 
-    :math:`\quad` 
+    \end{bmatrix}`
+    :math:`\quad`
     :code:`eci`:math:`= \begin{bmatrix}
     0 \\
     \bar{x}_2 \\
     \vdots \\
     \bar{x}_{n-1} \\
     L
-    \end{bmatrix}` 
+    \end{bmatrix}`
 
     contain the section forces, the displacements, and the evaluation points on the local :math:`\bar{x}`-axis.
     :math:`L` is the length of the beam element.

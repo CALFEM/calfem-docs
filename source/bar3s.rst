@@ -1,5 +1,5 @@
 .. _bar3s:
-.. index:: 
+.. index::
    single: bar3s
    single: bar stress
    single: normal force
@@ -18,7 +18,7 @@ bar3s
     Compute normal force in a three dimensional bar element.
 
     .. only:: html
-        
+
         .. figure:: images/bar3s.svg
             :align: center
             :width: 400px
@@ -47,13 +47,13 @@ bar3s
             es = cfc.bar3s(ex, ey, ez, ep, ed)
             es = cfc.bar3s(ex, ey, ez, ep, ed, eq)
             es, edi = cfc.bar3s(ex, ey, ez, ep, ed, eq, n)
-            es, edi, eci = cfc.bar3s(ex, ey, ez, ep, ed, eq, n)                         
+            es, edi, eci = cfc.bar3s(ex, ey, ez, ep, ed, eq, n)
 
 :Description:
 
     :code:`bar3s` computes the normal force in the three dimensional bar element :code:`bar3e`.
 
-    The input variables :code:`ex`, :code:`ey`, and :code:`ep` are defined in :code:`bar3e` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`.  
+    The input variables :code:`ex`, :code:`ey`, and :code:`ep` are defined in :code:`bar3e` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`.
     The number of evaluation points for section forces and displacements are determined by :code:`n`. If :code:`n` is omitted, only the ends of the bar are evaluated.
 
     The output variables
@@ -64,26 +64,26 @@ bar3s
     \vdots \\
     N(\bar{x}_{n-1}) \\
     N(L)
-    \end{bmatrix}` 
-    :math:`\qquad` 
+    \end{bmatrix}`
+    :math:`\qquad`
     :code:`edi`:math:`= \begin{bmatrix}
     u(0) \\
     u(\bar{x}_2) \\
     \vdots \\
     u(\bar{x}_{n-1}) \\
     u(L)
-    \end{bmatrix}` 
-    :math:`\qquad` 
+    \end{bmatrix}`
+    :math:`\qquad`
     :code:`eci`:math:`= \begin{bmatrix}
     0 \\
     \bar{x}_2 \\
     \vdots \\
     \bar{x}_{n-1} \\
     L
-    \end{bmatrix}` 
+    \end{bmatrix}`
     :math:`\qquad`
 
-    contain the normal force, the displacement, and the evaluation points on the local :math:`\bar{x}`-axis.  
+    contain the normal force, the displacement, and the evaluation points on the local :math:`\bar{x}`-axis.
     :math:`L` is the length of the bar element.
 
 :Theory:

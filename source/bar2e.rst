@@ -1,5 +1,5 @@
 .. _bar2e:
-.. index:: 
+.. index::
    single: bar2e
    single: bar element
    single: 2D bar
@@ -17,7 +17,7 @@ bar2e
     Compute element stiffness matrix for a two dimensional bar element.
 
     .. only:: html
-        
+
         .. figure:: images/bar2e.svg
             :align: center
             :width: 400px
@@ -50,9 +50,9 @@ bar2e
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \; A]`
 
     supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, and the cross section area :math:`A`.
@@ -65,13 +65,13 @@ bar2e
     contains the distributed load per unit length, :math:`q_{\bar{x}}`.
 
     .. only:: html
-        
+
         .. figure:: images/bar2e_2.svg
             :align: center
             :width: 400px
 
     .. only:: latex
-    
+
         .. figure:: images/bar2e_2.svg
             :align: center
             :width: 70%

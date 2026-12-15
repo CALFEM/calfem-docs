@@ -1,5 +1,5 @@
 .. _bar2s:
-.. index:: 
+.. index::
    single: bar2s
    single: bar stress
    single: normal force
@@ -17,7 +17,7 @@ bar2s
     Compute normal force in a two dimensional bar element.
 
      .. only:: html
-          
+
           .. figure:: images/bar2s.svg
                :align: center
                :width: 400px
@@ -46,7 +46,7 @@ bar2s
                es = cfc.bar2s(ex, ey, ep, ed)
                es = cfc.bar2s(ex, ey, ep, ed, eq)
                es, edi = cfc.bar2s(ex, ey, ep, ed, eq, n)
-               es, edi, eci = cfc.bar2s(ex, ey, ep, ed, eq, n)    
+               es, edi, eci = cfc.bar2s(ex, ey, ep, ed, eq, n)
 
 :Description:
      :code:`bar2s` computes the normal force in the two dimensional bar element :code:`bar2e`.
@@ -62,7 +62,7 @@ bar2s
      \vdots \\
      N(\bar{x}_{n-1}) \\
      N(L)
-     \end{bmatrix}` 
+     \end{bmatrix}`
      :math:`\qquad`
      :code:`edi`:math:`= \begin{bmatrix}
      u(0) \\
@@ -70,15 +70,15 @@ bar2s
      \vdots \\
      u(\bar{x}_{n-1}) \\
      u(L)
-     \end{bmatrix}` 
-     :math:`\qquad` 
+     \end{bmatrix}`
+     :math:`\qquad`
      :code:`eci`:math:`= \begin{bmatrix}
      0 \\
      \bar{x}_2 \\
      \vdots \\
      \bar{x}_{n-1} \\
      L
-     \end{bmatrix}` 
+     \end{bmatrix}`
 
      contain the normal force, the displacement, and the evaluation points on the local :math:`\bar{x}`-axis. :math:`L` is the length of the bar element.
 

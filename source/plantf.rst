@@ -6,7 +6,7 @@ plantf
 
 :Syntax:
     .. code:: matlab
-    
+
         ef = plantf(ex, ey, ep, es)
 
 :Description:

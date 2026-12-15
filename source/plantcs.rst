@@ -7,13 +7,13 @@ plantcs
     Compute stresses and strains in a Turner-Clough element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plantrs.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plantrs.svg
             :align: center
             :width: 70%

@@ -5,13 +5,13 @@ platre
     Compute element stiffness matrix for a rectangular plate element.
 
     .. only:: html
-        
+
         .. figure:: images/platre.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/platre.svg
             :align: center
             :width: 70%
@@ -28,7 +28,7 @@ platre
     to the coordinate axes.
 
     The element nodal coordinates :math:`x_1, y_1, x_2` etc. are supplied to the function
-    by :math:`\mathbf{ex}` and :math:`\mathbf{ey}`, the element thickness :math:`t` 
+    by :math:`\mathbf{ex}` and :math:`\mathbf{ey}`, the element thickness :math:`t`
     by :math:`\mathbf{ep}`, and the material properties by the
     constitutive matrix :math:`D`. Any arbitrary :math:`\mathbf{D}`-matrix with
     dimensions :math:`(3 \times 3)` and valid for plane stress may be given.
@@ -60,7 +60,7 @@ platre
     then contains the load :math:`q_z` per unit area in the :math:`z`-direction.
 
 :Theory:
-    The element stiffness matrix :math:`\mathbf{K}^e` and the 
+    The element stiffness matrix :math:`\mathbf{K}^e` and the
     element load vector :math:`\mathbf{f}_l^e`, stored in :math:`Ke` and :math:`fe`
     respectively, are computed according to
 
@@ -82,7 +82,7 @@ platre
     and where :math:`\mathbf{D}` is defined by :math:`D`.
 
     The evaluation of the integrals for the rectangular plate element is based
-    on the displacement approximation :math:`w(x, y)` and is expressed 
+    on the displacement approximation :math:`w(x, y)` and is expressed
     in terms of the nodal variables :math:`u_1, u_2, \ldots, u_{12}` as
 
     .. math::

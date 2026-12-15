@@ -5,13 +5,13 @@ flw3i8e
     Compute element stiffness matrix for an 8 node isoparametric element.
 
     .. only:: html
-        
+
         .. figure:: images/flw3i8e.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/flw3i8e.svg
             :align: center
             :width: 70%

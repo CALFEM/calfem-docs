@@ -1,5 +1,5 @@
 .. _assem:
-.. index:: 
+.. index::
    single: assem
    single: assembly
    single: element matrices
@@ -15,13 +15,13 @@ assem
     Assemble element matrices.
 
     .. only:: html
-        
+
         .. figure:: images/assem.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/assem.svg
             :align: center
             :width: 70%
@@ -44,7 +44,7 @@ assem
 
 :Description:
 
-:code:`assem` adds the element stiffness matrix 
+:code:`assem` adds the element stiffness matrix
 :math:`\mathbf{K}^e`, stored in :code:`Ke`, to the structure stiffness matrix :math:`\mathbf{K}`, stored in :code:`K`, according to the topology matrix :code:`edof`.
 
 The element topology matrix :code:`edof` is defined as
@@ -55,7 +55,7 @@ The element topology matrix :code:`edof` is defined as
 
 .. only:: python
 
-    :code:`edof`:math:`= [\underbrace{dof_1\quad dof_2\quad\ldots \quad dof_{ned}}_{\text{global dof.}} ]`    
+    :code:`edof`:math:`= [\underbrace{dof_1\quad dof_2\quad\ldots \quad dof_{ned}}_{\text{global dof.}} ]`
 
 where the first column contains the element number, and columns 2 to :math:`(ned+1)` contain the corresponding global degrees of freedom (:math:`ned` = number of element degrees of freedom).
 

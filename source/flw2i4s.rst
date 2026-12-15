@@ -1,5 +1,5 @@
 .. _flw2i4s:
-.. index:: 
+.. index::
    single: flw2i4s
    single: heat flux
    single: temperature gradient

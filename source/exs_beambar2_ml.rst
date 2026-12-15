@@ -12,25 +12,25 @@ exs_beambar2
     Consider a structure consisting of a beam with :math:`A_1=4.0 \times 10^{-3}` m² and :math:`I_1=5.4 \times 10^{-5}` m⁴ supported by two bars with :math:`A_2=1.0 \times 10^{-3}` m². The beam as well as the bars have :math:`E=200` GPa. The structure is loaded by a distributed load :math:`q=10` kN/m. The corresponding finite element model consists of three beam elements and two bar elements and has 14 degrees of freedom.
 
     .. only:: html
-        
+
         .. figure:: images/exs7_1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs7_1.svg
             :align: center
             :width: 70%
 
     .. only:: html
-        
+
         .. figure:: images/exs7_2.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs7_2.svg
             :align: center
             :width: 70%
@@ -45,23 +45,23 @@ exs_beambar2
         >>         2  4  5  6  7  8  9;
         >>         3  7  8  9 10 11 12];
         >>  Edof2=[4 13 14  4  5;
-        >>         5 13 14  7  8];      
-        >>  
-        >>  K=zeros(14);	f=zeros(14,1);
+        >>         5 13 14  7  8];
+        >>
+        >>  K=zeros(14);   f=zeros(14,1);
 
     The element property vectors :code:`ep1` and :code:`ep2` and the element coordinate vectors :code:`ex1`, :code:`ex2`, :code:`ex3`, :code:`ex4`, :code:`ex5`, :code:`ey1`, :code:`ey2`, :code:`ey3`, :code:`ey4` and :code:`ey5` are defined:
 
     .. code-block:: matlab
 
-        >>  E=200e9;   A1=4.0e-3;   A2=1.0e-3;   I1=5.4e-5;	
-        >>  
+        >>  E=200e9;   A1=4.0e-3;   A2=1.0e-3;   I1=5.4e-5;
+        >>
         >>  ep1=[E A1 I1];   ep4=[E A2];
-        >>    
+        >>
         >>  eq1=[0 0];       eq2=[0 -10e3];
-        >>  
-        >>  ex1=[0 2];       ey1=[2 2];      
+        >>
+        >>  ex1=[0 2];       ey1=[2 2];
         >>  ex2=[2 4];       ey2=[2 2];
-        >>  ex3=[4 6];       ey3=[2 2];      
+        >>  ex3=[4 6];       ey3=[2 2];
         >>  ex4=[0 2];       ey4=[0 2];
         >>  ex5=[0 4];       ey5=[0 2];
 
@@ -89,7 +89,7 @@ exs_beambar2
 
     .. code-block:: matlab
 
-        >>  bc=[1 0; 2 0; 3 0; 13 0; 14 0];	
+        >>  bc=[1 0; 2 0; 3 0; 13 0; 14 0];
         >>  [a,r]=solveq(K,f,bc)
 
         a =                           r =
@@ -99,7 +99,7 @@ exs_beambar2
                  0                       -8.0702
             0.0002                       -0.6604
            -0.0006                       -0.1403
-           -0.0010                             0 
+           -0.0010                             0
             0.0004                       -0.0000
            -0.0046                       -0.0000
            -0.0033                             0
@@ -117,12 +117,12 @@ exs_beambar2
 
         >>  Ed1=extract_ed(Edof1,a);
         >>  Ed2=extract_ed(Edof2,a);
-        >>  
-        >>  es1=beam2s(ex1,ey1,ep1,Ed1(1,:),eq1,11) 
-        >>  es2=beam2s(ex2,ey2,ep1,Ed1(2,:),eq2,11) 
-        >>  es3=beam2s(ex3,ey3,ep1,Ed1(3,:),eq2,11) 
-        >>  es4=bar2s(ex4,ey4,ep2,Ed2(1,:)) 
-        >>  es5=bar2s(ex5,ey5,ep2,Ed2(2,:)) 
+        >>
+        >>  es1=beam2s(ex1,ey1,ep1,Ed1(1,:),eq1,11)
+        >>  es2=beam2s(ex2,ey2,ep1,Ed1(2,:),eq2,11)
+        >>  es3=beam2s(ex3,ey3,ep1,Ed1(3,:),eq2,11)
+        >>  es4=bar2s(ex4,ey4,ep2,Ed2(1,:))
+        >>  es5=bar2s(ex5,ey5,ep2,Ed2(2,:))
 
         es1 =
 

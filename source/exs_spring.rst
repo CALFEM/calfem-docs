@@ -20,25 +20,25 @@ exs_spring
     Consider the system of three linear elastic springs, and the corresponding finite element model. The system of springs is fixed in its ends and loaded by a single load :math:`F=100 N` and a stiffness :math:`k=1500 N/m`
 
     .. only:: html
-        
+
         .. figure:: images/exs1_1.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs1_1.svg
             :align: center
             :width: 70%
 
     .. only:: html
-        
+
         .. figure:: images/exs1_2.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs1_2.svg
             :align: center
             :width: 70%
@@ -64,7 +64,7 @@ exs_spring
     .. code-block:: python
 
         K = np.zeros((3, 3))        # empty global stiffness matrix
-        f = np.zeros((3, 1))        # empty global load vector        
+        f = np.zeros((3, 1))        # empty global load vector
 
     And the load vector :code:`f` (3×1) with the load :math:`F=100` at DOF 2:
 
@@ -97,7 +97,7 @@ exs_spring
 
         .. tab:: Output
 
-            .. code:: 
+            .. code::
 
                 ## Ke1
 
@@ -112,7 +112,7 @@ exs_spring
                 ## Ke3
 
                 3.0000e+03  -3.0000e+03
-                -3.0000e+03   3.0000e+03                    
+                -3.0000e+03   3.0000e+03
 
     The element stiffness matrices are assembled into the global stiffness matrix :code:`K` according to the topology:
 
@@ -204,4 +204,4 @@ exs_spring
 
                 N1 = 40.0
                 N2 = -20.0
-                N3 = -40.0            
+                N3 = -40.0

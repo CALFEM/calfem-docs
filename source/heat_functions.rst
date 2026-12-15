@@ -24,22 +24,22 @@ for a chosen set of two dimensional physical problems.
       - :math:`T`
       - :math:`\lambda_x`, :math:`\lambda_y`
       - :math:`Q`
-      - :math:`T` = temperature  
-         :math:`\lambda_x`, :math:`\lambda_y` = thermal conductivity  
+      - :math:`T` = temperature
+         :math:`\lambda_x`, :math:`\lambda_y` = thermal conductivity
          :math:`Q` = heat supply
     * - Groundwater flow
       - :math:`\phi`
       - :math:`k_x`, :math:`k_y`
       - :math:`Q`
-      - :math:`\phi` = piezometric head  
-         :math:`k_x`, :math:`k_y` = permeabilities  
+      - :math:`\phi` = piezometric head
+         :math:`k_x`, :math:`k_y` = permeabilities
          :math:`Q` = fluid supply
     * - St. Venant torsion
       - :math:`\phi`
       - :math:`1/G_{zy}`, :math:`1/G_{zx}`
       - :math:`2\Theta`
-      - :math:`\phi` = stress function  
-         :math:`G_{zy}`, :math:`G_{zx}` = shear moduli  
+      - :math:`\phi` = stress function
+         :math:`G_{zy}`, :math:`G_{zx}` = shear moduli
          :math:`\Theta` = angle of torsion per unit length
 
 Element types
@@ -71,7 +71,7 @@ Element types
 
 
 .. list-table:: 2D heat flow functions
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - flw2te
@@ -92,7 +92,7 @@ Element types
       - Compute temperature gradients and flux
 
 .. list-table:: 3D heat flow functions
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - flw3i8e

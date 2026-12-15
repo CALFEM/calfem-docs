@@ -7,7 +7,7 @@ flw3i8s
 
 :Syntax:
     .. code:: matlab
-        
+
         [es, et, eci] = flw3i8s(ex, ey, ez, ep, D, ed)
 
 :Description:

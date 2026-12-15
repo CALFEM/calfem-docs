@@ -1,5 +1,5 @@
 .. _beam1we:
-.. index:: 
+.. index::
    single: beam1we
    single: beam element
    single: elastic support
@@ -55,7 +55,7 @@ beam1we
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E\;\; I \;\; k_{\bar{y}}]`
 
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`, the moment of inertia :math:`I`, and the spring stiffness per unit length in the transverse direction :math:`k_{\bar{y}}`.

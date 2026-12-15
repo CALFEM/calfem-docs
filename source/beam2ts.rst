@@ -1,5 +1,5 @@
 .. _beam2ts:
-.. index:: 
+.. index::
    single: beam2ts
    single: Timoshenko beam stress
    single: beam stress
@@ -81,15 +81,15 @@ beam2ts
     \vdots          & \vdots            & \vdots                \\
     u(\bar{x}_{n-1})& v(\bar{x}_{n-1})  & \theta(\bar{x}_{n-1}) \\
     u(L)            & v(L)              & \theta(L)
-    \end{bmatrix}` 
-    :math:`\quad` 
+    \end{bmatrix}`
+    :math:`\quad`
     :code:`eci`:math:`= \begin{bmatrix}
     0 \\
     \bar{x}_2 \\
     \vdots \\
     \bar{x}_{n-1} \\
     L
-    \end{bmatrix}` 
+    \end{bmatrix}`
 
     contain the section forces, the displacements and rotation of the cross section (note that the rotation :math:`\theta` is not equal to :math:`\frac{d\bar v}{d\bar x}`), and the evaluation points on the local :math:`\bar{x}`-axis. :math:`L` is the length of the beam element.
 

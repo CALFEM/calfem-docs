@@ -15,7 +15,7 @@ The element presumes a linear elastic material which can be isotropic or anisotr
       - ..
 
 .. list-table:: Plate functions
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - planre

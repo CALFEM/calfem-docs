@@ -1,5 +1,5 @@
 .. _planqe:
-.. index:: 
+.. index::
    single: planqe
    single: quadrilateral element
    single: plane element
@@ -18,16 +18,16 @@ planqe
     Compute element matrices for a quadrilateral element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plani4e.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plani4e.svg
             :align: center
-            :width: 70%    
+            :width: 70%
 
 :Syntax:
     .. code:: matlab

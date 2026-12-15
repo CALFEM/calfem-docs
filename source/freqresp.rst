@@ -1,5 +1,5 @@
 .. _freqresp:
-.. index:: 
+.. index::
    single: freqresp
    single: frequency response
    single: frequency domain
@@ -16,17 +16,17 @@ freqresp
 
 .. include:: _snippets/matlab_only.rst
 
-:Purpose:  
+:Purpose:
 
     Compute frequency response of a known discrete time response.
 
-:Syntax:  
+:Syntax:
 
     .. code:: matlab
 
         [Freq, Resp] = freqresp(D, dt)
 
-:Description:  
+:Description:
 
     ``freqresp`` computes the frequency response of a discrete dynamic system.
 
@@ -49,6 +49,6 @@ freqresp
 
     The dimension of ``Resp`` is the same as that of the original time history function.
 
-    .. note:: 
+    .. note::
 
         The time history function of a discrete system computed by direct integration often behaves in an unstructured manner. The reason for this is that the time history is a mixture of several participating eigenmodes at different eigenfrequencies. By using a Fourier transform, however, the response as a function of frequency can be computed efficiently. In particular, it is possible to identify the participating frequencies.

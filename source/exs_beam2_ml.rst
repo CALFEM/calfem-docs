@@ -12,13 +12,13 @@ exs_beam2
     A frame consists of one horizontal and two vertical beams according to the figure.
 
     .. only:: html
-        
+
         .. figure:: images/exs6_1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_1.svg
             :align: center
             :width: 70%
@@ -54,13 +54,13 @@ exs_beam2
     The corresponding finite element model consists of three beam elements and twelve degrees of freedom.
 
     .. only:: html
-        
+
         .. figure:: images/exs6_2.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_2.svg
             :align: center
             :width: 70%
@@ -140,7 +140,7 @@ exs_beam2
 
           1.0e+004 *                        0.0003    0.0075
                                             0.0003    0.0084
-           -3.1259   -0.3927   -1.5707        .         .    
+           -3.1259   -0.3927   -1.5707        .         .
            -3.1259   -0.3927   -1.4922      0.0000    0.0000
               .         .         .
            -3.1259   -0.3927   -0.0000
@@ -205,57 +205,57 @@ exs_beam2
         >> title('Moment')
 
     .. only:: html
-        
+
         .. figure:: images/exs6_3.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_3.svg
             :align: center
             :width: 70%
-        
+
         Displacement diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs6_4.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_4.svg
             :align: center
             :width: 70%
-        
+
         Normal force diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs6_5.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_5.svg
             :align: center
             :width: 70%
-        
+
         Shear force diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs6_6.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_6.svg
             :align: center
             :width: 70%
-        
+
         Moment diagram

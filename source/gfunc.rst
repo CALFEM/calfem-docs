@@ -4,31 +4,31 @@
 gfunc
 ^^^^^
 
-:Purpose:  
+:Purpose:
 
     Form vector with function values at equally spaced points by linear interpolation.
 
     .. only:: html
-        
+
         .. figure:: images/f32.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/f32.svg
             :align: center
             :width: 70%
 
         Piecewise linear time dependent function
 
-:Syntax: 
+:Syntax:
 
     .. code:: matlab
 
         [t, g] = gfunc(G, dt)
 
-:Description:  
+:Description:
 
     ``gfunc`` uses linear interpolation to compute values at equally spaced points for a discrete function :math:`g` given by
 

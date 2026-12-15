@@ -12,25 +12,25 @@ exs_beam1
     Consider a beam with the length :math:`9.0` m. The beam is simply supported and loaded by a point load :math:`P=10000` N applied at a point :math:`3.0` m from the left support. The corresponding computational model has six degrees of freedom and consists of two beam elements with four degrees of freedom. The beam has Young's modulus :math:`E=210` GPa and moment of inertia :math:`I=2510 \times 10^{-8}` m⁴.
 
     .. only:: html
-        
+
         .. figure:: images/exs5_1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs5_1.svg
             :align: center
             :width: 70%
 
     .. only:: html
-        
+
         .. figure:: images/exs5_2.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs5_2.svg
             :align: center
             :width: 70%
@@ -109,25 +109,25 @@ exs_beam1
 
         a =                      r =
                  0                   1.0e+003 *
-           -0.0095    
+           -0.0095
            -0.0228                     6.6667
            -0.0038                    -0.0000
-                 0                    -0.0000 
-            0.0076                    -0.0000   
+                 0                    -0.0000
+            0.0076                    -0.0000
                                        3.3333
                                             0
 
         es1 =                        edi1 =
-                                     
+
           1.0e+004 *                           0
-                                         -0.0093 
-           -0.6667    0.0000             -0.0173 
-           -0.6667    0.6667             -0.0228  
-           -0.6667    1.3333                  
-           -0.6667    2.0000                 
+                                         -0.0093
+           -0.6667    0.0000             -0.0173
+           -0.6667    0.6667             -0.0228
+           -0.6667    1.3333
+           -0.6667    2.0000
 
         es2 =                        edi2 =
-         
+
          1.0e+004 *                      -0.0228
                                          -0.0248
             0.3333    2.0000             -0.0236
@@ -135,8 +135,8 @@ exs_beam1
             0.3333    1.3333             -0.0143
             0.3333    1.0000             -0.0075
             0.3333    0.6667             -0.0000
-            0.3333    0.3333                 
-            0.3333   -0.0000                 
+            0.3333    0.3333
+            0.3333   -0.0000
 
     A displacement diagram and section force diagrams are displayed using the function :code:`plot`:
 
@@ -169,43 +169,43 @@ exs_beam1
         title('moment')
 
     .. only:: html
-        
+
         .. figure:: images/exs5_3.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs5_3.svg
             :align: center
             :width: 70%
-        
+
         Displacement diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs5_4.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs5_4.svg
             :align: center
             :width: 70%
-        
+
         Shear force diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs5_5.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs5_5.svg
             :align: center
             :width: 70%
-        
+
         Moment diagram

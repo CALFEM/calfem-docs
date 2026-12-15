@@ -12,13 +12,13 @@ exn_bar2g
     Consider a plane truss consisting of two bars with the properties :math:`E=200` GPa, :math:`A_1=6.0 \times 10^{-4}` m², and :math:`A_2=3.0 \times 10^{-4}` m². The truss is loaded by a force :math:`P=10` MN to the left and a force :math:`F=0.2` MN downwards. The corresponding finite element model consists of two elements and six degrees of freedom.
 
     .. only:: html
-        
+
         .. figure:: images/exn1.svg
             :align: center
             :width: 700px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exn1.svg
             :align: center
             :width: 70%
@@ -31,9 +31,9 @@ exn_bar2g
 
         import numpy as np
         import calfem.core as cfc
-        import calfem.utils as cfu        
+        import calfem.utils as cfu
 
-        edof = np.array([[1, 2, 5, 6], [3, 4, 5, 6]])        
+        edof = np.array([[1, 2, 5, 6], [3, 4, 5, 6]])
         E = 10e9
         A1 = 4e-2
         A2 = 1e-2
@@ -54,7 +54,7 @@ exn_bar2g
         QX2 = 0
         # Initial axial forces
         QX01 = 1  # Axial force of the initial former iteration
-        n = 0  # Iteration counter	
+        n = 0  # Iteration counter
 
 
     In each iteration the global stiffness matrix :code:`K` (6×6) and the load vector :code:`f` (6×1) is initially filled with zeros. The nodal loads of 10.0 MN and 0.2 MN acting at lower right corner of the frame are placed in position 5 and 6 of the load vector, respectively. Element stiffness matrices are computed by :code:`bar2ge` and assembled using :code:`assem`, after which the system of equations is solved using :code:`solveq`. Based on the computed displacements :code:`a`, new values of section forces and axial forces are computed by :code:`bar2gs`. If :code:`QX1` does not converge in 20 iterations the analysis is interrupted:

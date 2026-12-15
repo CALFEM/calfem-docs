@@ -1,5 +1,5 @@
 .. _scalgraph2:
-.. index:: 
+.. index::
    single: scalgraph2
    single: graphic scale
    single: scale bar
@@ -47,7 +47,7 @@ scalgraph2
         :header-rows: 1
 
         * - :math:`color`
-          - 
+          -
         * - 1
           - black
         * - 2

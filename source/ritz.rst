@@ -1,5 +1,5 @@
 .. _ritz:
-.. index:: 
+.. index::
    single: ritz
    single: Lanczos method
    single: eigenvalue approximation

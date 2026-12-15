@@ -117,15 +117,15 @@ exn_beam2g_b
         cfv.show_and_wait()
 
     .. only:: html
-        
+
         .. figure:: images/exn_beam2g_b_fig1.png
             :align: center
             :width: 700px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exn_beam2g_b_fig1.png
             :align: center
             :width: 70%
-        
+
         Shape at instability

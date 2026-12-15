@@ -12,25 +12,25 @@ exs_flw_temp1
     Consider a wall built up of concrete and thermal insulation. The outdoor temperature is :math:`-17°\text{C}` and the temperature inside is :math:`20°\text{C}`. At the inside of the thermal insulation there is a heat source yielding :math:`10` W/m².
 
     .. only:: html
-        
+
         .. figure:: images/exs2_1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs2_1.svg
             :align: center
             :width: 70%
 
     .. only:: html
-        
+
         .. figure:: images/exs2_2.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs2_2.svg
             :align: center
             :width: 70%

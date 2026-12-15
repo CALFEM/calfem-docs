@@ -1,5 +1,5 @@
 .. _bar1we:
-.. index:: 
+.. index::
    single: bar1we
    single: bar element
    single: elastic support
@@ -19,7 +19,7 @@ bar1we
     Compute element stiffness matrix for a one dimensional bar element with elastic support.
 
     .. only:: html
-        
+
         .. figure:: images/bar1w_1.svg
             :align: center
             :width: 400px
@@ -52,8 +52,8 @@ bar1we
 
     The input variables
 
-    :code:`ex`:math:`= [x_1\;\; x_2]` 
-    :math:`\qquad` 
+    :code:`ex`:math:`= [x_1\;\; x_2]`
+    :math:`\qquad`
     :code:`ep`:math:`= [E\; A\; k_{\bar{x}}]`
 
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`, the cross section area :math:`A` and the stiffness of the axial springs :math:`k_{\bar{x}}`.

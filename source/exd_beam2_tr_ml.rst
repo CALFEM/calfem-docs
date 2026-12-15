@@ -21,13 +21,13 @@ exd_beam2_tr
     shall be compared to the result in **exd2**.
 
     .. only:: html
-        
+
         .. figure:: images/exd31.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exd31.svg
             :align: center
             :width: 70%

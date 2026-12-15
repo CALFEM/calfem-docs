@@ -1,5 +1,5 @@
 .. _beam3e:
-.. index:: 
+.. index::
    single: beam3e
    single: beam element
    single: 3D beam
@@ -20,7 +20,7 @@ beam3e
     Compute element stiffness matrix for a three dimensional beam element.
 
     .. only:: html
-        
+
         .. figure:: images/beam3e.svg
             :align: center
             :width: 400px
@@ -54,11 +54,11 @@ beam3e
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ez`:math:`= [z_1 \;\; z_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`eo`:math:`= [x_{\bar{z}} \;\; y_{\bar{z}} \;\; z_{\bar{z}}]`
 
     supply the element nodal coordinates :math:`x_1`, :math:`y_1`, etc. as well as the direction of the local beam coordinate system :math:`(\bar{x}, \bar{y}, \bar{z})`. By giving a global vector :math:`(x_{\bar{z}}, y_{\bar{z}}, z_{\bar{z}})` parallel with the positive local :math:`\bar{z}` axis of the beam, the local beam coordinate system is defined.
@@ -66,7 +66,7 @@ beam3e
     The variable
 
     :code:`ep`:math:`= [E \;\; G \;\; A \;\; I_{\bar{y}} \;\; I_{\bar{z}} \;\; K_v]`
- 
+
     supplies the modulus of elasticity :math:`E`, the shear modulus :math:`G`, the cross section area :math:`A`, the moment of inertia with respect to the :math:`\bar{y}` axis :math:`I_{\bar{y}}`, the moment of inertia with respect to the :math:`\bar{z}` axis :math:`I_{\bar{z}}`, and Saint-Venant torsion constant :math:`K_v`.
 
     The element load vector :code:`fe` can also be computed if uniformly distributed loads are applied to the element. The optional input variable
@@ -115,7 +115,7 @@ beam3e
     .. math::
 
         L = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}
-    
+
     The transformation matrix :math:`\mathbf{G}` is given by
 
     .. math::

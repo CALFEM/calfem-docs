@@ -1,5 +1,5 @@
 .. _dyna2f:
-.. index:: 
+.. index::
    single: dyna2f
    single: dynamic analysis
    single: differential equations

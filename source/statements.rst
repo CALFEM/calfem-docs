@@ -520,7 +520,7 @@ Macros and Functions
             E = 200e9;  % Young's modulus
             I = 1e-4;  % moment of inertia
             q = 1000;  % distributed load
-            
+
             % Maximum deflection
             w_max = q * L^4 / (8 * E * I);
             fprintf('Maximum deflection: %.2e m\n', w_max);
@@ -546,13 +546,13 @@ Macros and Functions
 
         # filename: my_module.py
         """Module documentation"""
-        
+
         import numpy as np
-        
+
         def function1():
             # function definition
             pass
-            
+
         # module-level code
         statements
 
@@ -569,15 +569,15 @@ Macros and Functions
             """Data analysis module"""
             import numpy as np
             import matplotlib.pyplot as plt
-            
+
             def load_data(filename):
                 return np.loadtxt(filename)
-            
+
             def plot_results(data):
                 plt.figure()
                 plt.plot(data)
                 plt.show()
-            
+
             # Module-level code (runs when imported)
             print("Analysis module loaded")
 
@@ -586,7 +586,7 @@ Macros and Functions
         .. code-block:: python
 
             import analysis
-            
+
             data = analysis.load_data('data.txt')
             analysis.plot_results(data)
 
@@ -595,7 +595,7 @@ Macros and Functions
         .. code-block:: python
 
             from analysis import load_data, plot_results
-            
+
             data = load_data('data.txt')
             plot_results(data)
 

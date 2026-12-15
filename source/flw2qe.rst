@@ -1,5 +1,5 @@
 .. _flw2qe:
-.. index:: 
+.. index::
    single: flw2qe
    single: quadrilateral flow element
    single: heat flow
@@ -19,13 +19,13 @@ flw2qe
      Compute element stiffness matrix for a quadrilateral heat flow element.
 
     .. only:: html
-        
+
         .. figure:: images/f14.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/f14.svg
             :align: center
             :width: 70%

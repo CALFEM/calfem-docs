@@ -1,5 +1,5 @@
 .. _flw2i4e:
-.. index:: 
+.. index::
    single: flw2i4e
    single: flow element
    single: heat flow
@@ -19,13 +19,13 @@ flw2i4e
     Compute element stiffness matrix for a 4 node isoparametric heat flow element.
 
     .. only:: html
-        
+
         .. figure:: images/flw2i4e.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/flw2i4e.svg
             :align: center
             :width: 70%

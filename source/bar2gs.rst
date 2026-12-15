@@ -1,5 +1,5 @@
 .. _bar2gs:
-.. index:: 
+.. index::
    single: bar2gs
    single: geometric nonlinear stress
    single: bar stress
@@ -16,10 +16,10 @@ bar2gs
 ^^^^^^
 
 :Purpose:
-     Compute the normal force and the axial force in a two dimensional bar element with geometric nonlinearity. 
-    
+     Compute the normal force and the axial force in a two dimensional bar element with geometric nonlinearity.
+
      .. only:: html
-          
+
           .. figure:: images/bar2s.svg
                :align: center
                :width: 400px
@@ -46,7 +46,7 @@ bar2gs
 
                es, Qx = cfc.bar2gs(ex, ey, ep, ed)
                es, Qx, edi = cfc.bar2gs(ex, ey, ep, ed, n)
-               es, Qx, edi, eci = cfc.bar2gs(ex, ey, ep, ed, n)    
+               es, Qx, edi, eci = cfc.bar2gs(ex, ey, ep, ed, n)
 
 :Description:
      :code:`bar2gs` computes the normal force and the axial force in the two dimensional bar element :code:`bar2ge`.
@@ -61,7 +61,7 @@ bar2gs
      \vdots \\
      N(\bar{x}_{n-1}) \\
      N(L)
-     \end{bmatrix}` 
+     \end{bmatrix}`
      :math:`\qquad`
      :code:`edi`:math:`= \begin{bmatrix}
      u(0) \\
@@ -69,15 +69,15 @@ bar2gs
      \vdots \\
      u(\bar{x}_{n-1}) \\
      u(L)
-     \end{bmatrix}` 
-     :math:`\qquad` 
+     \end{bmatrix}`
+     :math:`\qquad`
      :code:`eci`:math:`= \begin{bmatrix}
      0 \\
      \bar{x}_2 \\
      \vdots \\
      \bar{x}_{n-1} \\
      L
-     \end{bmatrix}` 
+     \end{bmatrix}`
 
      contain the normal force, the displacement, and the evaluation points on the local :math:`\bar{x}`-axis.
      :math:`L` is the length of the bar element.

@@ -12,25 +12,25 @@ exs_flw_temp1
     Consider a wall built up of concrete and thermal insulation. The outdoor temperature is :math:`-17°\text{C}` and the temperature inside is :math:`20°\text{C}`. At the inside of the thermal insulation there is a heat source yielding :math:`10` W/m².
 
     .. only:: html
-        
+
         .. figure:: images/exs2_1.svg
             :align: center
             :width: 1000px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs2_1.svg
             :align: center
             :width: 70%
 
     .. only:: html
-        
+
         .. figure:: images/exs2_2.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs2_2.svg
             :align: center
             :width: 70%
@@ -123,7 +123,7 @@ exs_flw_temp1
 
                 bc = np.array([1, 6])
                 bcVal = np.array([-17, 20])
-                a, r = cfc.solveq(K, f, bc, bcVal) 
+                a, r = cfc.solveq(K, f, bc, bcVal)
 
                 cfu.disp_h2("Temperatures a:")
                 cfu.disp_array(a, tablefmt="plain")
@@ -151,7 +151,7 @@ exs_flw_temp1
                 -1.1546e-14
                  0.0000e+00
                  5.6843e-14
-                 4.0394e+00            
+                 4.0394e+00
 
     The temperature values :math:`a_i` at the node points are given in the vector :code:`a` and the boundary heat flows in the vector :code:`r`.
 
@@ -190,8 +190,8 @@ exs_flw_temp1
 
         .. tab:: Output
 
-            .. code:: 
-                
+            .. code::
+
                 ## Element flows:
 
                 q1 =
@@ -203,6 +203,6 @@ exs_flw_temp1
                 q4 =
                 4.039386189223492
                 q5 =
-                4.03938618922342                
+                4.03938618922342
 
     The heat flow through the wall is :math:`q=14.0` W/m² in the part of the wall to the left of the heat source (elements 1-3), and :math:`q=4.0` W/m² in the part to the right of the heat source (elements 4-5). This demonstrates how the internal heat source affects the heat flow distribution through the wall.

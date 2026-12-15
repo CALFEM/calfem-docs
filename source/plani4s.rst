@@ -1,5 +1,5 @@
 .. _plani4s:
-.. index:: 
+.. index::
    single: plani4s
    single: plane stress
    single: plane strain
@@ -19,13 +19,13 @@ plani4s
     Compute stresses and strains in a 4 node isoparametric element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plani4s.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plani4s.svg
             :align: center
             :width: 70%

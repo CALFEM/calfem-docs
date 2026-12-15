@@ -71,8 +71,8 @@ where the two-by-two element stiffness matrix :math:`{\mathbf{K}}^e` for a sprin
     .. code-block:: matlab
 
         [L, X] = eigen(K, M)
-   
-    computes the eigenvalues and eigenvectors of a pair of matrices 
+
+    computes the eigenvalues and eigenvectors of a pair of matrices
     :code:`K` and :code:`M`. The output variables, the eigenvalues :math:`\lambda`, stored in the vector :code:`L` and the corresponding eigenvectors stored in the matrix :code:`X` are surrounded by brackets :code:`[ ]` and separated by commas. The input arguments are given inside the parentheses :code:`( )` and also separated by commas.
 
 .. only:: python
@@ -81,7 +81,7 @@ where the two-by-two element stiffness matrix :math:`{\mathbf{K}}^e` for a sprin
 
         L, X = cfc.eigen(K, M)
 
-    computes the eigenvalues and eigenvectors of a pair of matrices 
+    computes the eigenvalues and eigenvectors of a pair of matrices
     :code:`K` and :code:`M`. The output variables, the eigenvalues :math:`\lambda`, stored in the vector :code:`L` and the corresponding eigenvectors stored in the matrix :code:`X` are separated by commas. The input arguments are given inside the parentheses :code:`( )` and also separated by commas.
 
 The statement:
@@ -103,23 +103,23 @@ provides information about the purpose and syntax for the specified function.
 The available functions are organized in groups as follows.  Each group is described in a separate chapter.
 
 .. list-table:: Groups of functions
-    :widths: 40 100 
+    :widths: 40 100
     :header-rows: 0
 
     * - General purpose commands
-      - For managing variables, workspace, output etc.                           
+      - For managing variables, workspace, output etc.
     * - Matrix functions
       - For matrix handling
     * - Material functions
-      - For computing material matrices   
+      - For computing material matrices
     * - Element functions
       - For computing element matrices and element forces
     * - System functions
-      - For setting up and solving systems of equations 
+      - For setting up and solving systems of equations
     * - Statement functions
       - For algorithm definitions
-    * - Graphics functions 
-      - For plotting 
+    * - Graphics functions
+      - For plotting
 
 
 .. +--------------------------+--------------------------------------------------+

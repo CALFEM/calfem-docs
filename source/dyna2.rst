@@ -11,7 +11,7 @@ Compute the dynamic solution to a set of uncoupled second-order differential equ
 :Syntax:
 
    .. code:: matlab
-      
+
       X = dyna2(w2, xi, f, g, dt)
 
 :Description:
@@ -30,8 +30,8 @@ Compute the dynamic solution to a set of uncoupled second-order differential equ
 
    The dynamic solution is computed at equal time increments defined by ``dt``. Including the initial zero vector as the first column vector, the result is stored in the :math:`m \times n` matrix ``X``, where :math:`n-1` is the number of time steps.
 
-.. note:: 
-   
+.. note::
+
    The accuracy of the solution is *not* a function of the output time increment ``dt``, since the command produces the exact solution for straight line segments in the loading time function.
 
 :See also:

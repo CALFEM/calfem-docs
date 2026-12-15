@@ -24,8 +24,8 @@ be formed by the functions described in Section :ref:`material_functions`.
         .. centered:: ``planqe``
     * - .. image:: images/plantr.png
              :width: 70%
-             
-        .. centered:: ``planre``  
+
+        .. centered:: ``planre``
               ``plantce``
       - .. image:: images/plani4.png
              :width: 70%
@@ -42,51 +42,51 @@ be formed by the functions described in Section :ref:`material_functions`.
 
 
 .. list-table:: 2D solid functions
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - plante
-      - Compute element matrices for a triangular element 
+      - Compute element matrices for a triangular element
     * - plants
-      - Compute stresses and strains 
+      - Compute stresses and strains
     * - plantf
-      - Compute internal element forces 
+      - Compute internal element forces
     * - planqe
-      - Compute element matrices for a quadrilateral element 
+      - Compute element matrices for a quadrilateral element
     * - planqs
       - Compute stresses and strains
     * - planre
-      - Compute element matrices for a rectangular Melosh element 
+      - Compute element matrices for a rectangular Melosh element
     * - planrs
       - Compute stresses and strains
-    * - plantce 
-      - Compute element matrices for a rectangular Turner-Clough element 
+    * - plantce
+      - Compute element matrices for a rectangular Turner-Clough element
     * - plantcs
-      - Compute stresses and strains  
+      - Compute stresses and strains
     * - plani4e
-      - Compute element matrices, 4 node isoparametric element 
+      - Compute element matrices, 4 node isoparametric element
     * - plani4s
-      - Compute stresses and strains 
+      - Compute stresses and strains
     * - plani4f
-      - Compute internal element forces 
+      - Compute internal element forces
     * - plani8e
-      - Compute element matrices, 8 node isoparametric element 
+      - Compute element matrices, 8 node isoparametric element
     * - plani8s
-      - Compute stresses and strains 
+      - Compute stresses and strains
     * - plani8f
-      - Compute internal element forces 
+      - Compute internal element forces
 
 
 .. list-table:: 3D solid functions
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
-    
+
     * - soli8e
-      - Compute element matrices, 8 node isoparametric element 
+      - Compute element matrices, 8 node isoparametric element
     * - soli8s
-      - Compute stresses and strains 
+      - Compute stresses and strains
     * - soli8f
-      - Compute internal element forces 
+      - Compute internal element forces
 
 
 .. 2D Solid Functions

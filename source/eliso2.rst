@@ -1,5 +1,5 @@
 .. _eliso2:
-.. index:: 
+.. index::
    single: eliso2
    single: iso lines
    single: contour lines
@@ -59,11 +59,11 @@ eliso2
         :header-rows: 1
 
         * - :math:`linetype`
-          - 
+          -
           - :math:`linecolor`
           -
           - :math:`textfcn`
-          - 
+          -
         * - 1
           - solid line
           - 1

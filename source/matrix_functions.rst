@@ -136,24 +136,24 @@ The following functions are described in this chapter:
 
     :Description:
 
-        **[ ]** 
+        **[ ]**
             Brackets are used to form vectors and matrices.
-        
-        **( )** 
+
+        **( )**
             Parentheses are used to indicate precedence in arithmetic expressions and to specify an element of a matrix.
-        
-        **=** 
+
+        **=**
             Used in assignment statements.
-        
-        **'** 
+
+        **'**
             Matrix transpose. ``X'`` is the transpose of ``X``. If ``X`` is complex, the apostrophe sign performs complex conjugate as well. Do ``X.'`` if only the transpose of the complex matrix is desired.
-        
+
         **.**
             Decimal point. 314/100, 3.14 and 0.314e1 are all the same.
-        
+
         **,**
             Comma. Used to separate matrix subscripts and function arguments.
-        
+
         **;**
             Semicolon. Used inside brackets to end rows. Used after an expression to suppress printing or to separate statements.
 
@@ -221,21 +221,21 @@ The following functions are described in this chapter:
 
     :Description:
 
-        **[ ]** 
+        **[ ]**
             Brackets are used to create lists and arrays, and for indexing.
-        
-        **( )** 
+
+        **( )**
             Parentheses are used to indicate precedence in arithmetic expressions, for function calls, and to create tuples.
-        
-        **=** 
+
+        **=**
             Used in assignment statements.
-        
-        **'** 
+
+        **'**
             String delimiter. For matrix transpose, use ``.T`` or ``np.transpose()``.
-        
+
         **,**
             Comma. Used to separate array indices and function arguments.
-        
+
         **;**
             Semicolon. Used to separate statements on the same line (not commonly used in Python).
 
@@ -298,18 +298,18 @@ The following functions are described in this chapter:
 
         The colon operator uses the following rules to create regularly spaced vectors:
 
-        **j : k** 
+        **j : k**
             is the same as [ ``j``, ``j + 1, ... , k`` ]
-        
-        **j : i : k** 
+
+        **j : i : k**
             is the same as [ ``j``, ``j + i, j + 2i, ... , k`` ]
 
         The colon notation may also be used to pick out selected rows, columns, and elements of vectors and matrices:
 
-        **A( : , j )** 
+        **A( : , j )**
             is the ``j`` :th column of ``A``
-        
-        **A( i , : )** 
+
+        **A( i , : )**
             is the ``i`` :th row of ``A``
 
     :Examples:
@@ -396,18 +396,18 @@ The following functions are described in this chapter:
 
         In Python with NumPy, array creation and slicing use different syntax:
 
-        **np.arange(j, k)** 
+        **np.arange(j, k)**
             creates array [ ``j``, ``j + 1, ... , k-1`` ] (note: k is excluded)
-        
-        **np.arange(j, k, i)** 
+
+        **np.arange(j, k, i)**
             creates array [ ``j``, ``j + i, j + 2i, ... `` ] up to but not including ``k``
 
         The colon notation is used for array slicing:
 
-        **A[ : , j ]** 
+        **A[ : , j ]**
             is the ``j`` :th column of ``A``
-        
-        **A[ i , : ]** 
+
+        **A[ i , : ]**
             is the ``i`` :th row of ``A``
 
     :Examples:
@@ -933,7 +933,7 @@ The following functions are described in this chapter:
     :Description:
 
         ``n = len(x)`` returns the length of the first dimension of array ``x``.
-        
+
         ``n = np.size(x)`` returns the total number of elements in array ``x``.
 
     :Note:
@@ -1203,7 +1203,7 @@ The following functions are described in this chapter:
     :Description:
 
         ``A = np.ones((m, n))`` results in an :math:`m \times n` array :math:`A` with all ones.
-        
+
         ``A = np.ones(shape)`` creates an array with the specified shape filled with ones.
 
     :Note:
@@ -1533,7 +1533,7 @@ The following functions are described in this chapter:
     :Description:
 
         ``A = np.zeros((m, n))`` results in an :math:`m \times n` array :math:`A` of zeros.
-        
+
         ``A = np.zeros(shape)`` creates an array with the specified shape filled with zeros.
 
     :Note:

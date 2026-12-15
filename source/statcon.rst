@@ -1,5 +1,5 @@
 .. _statcon:
-.. index:: 
+.. index::
    single: statcon
    single: static condensation
    single: model reduction
@@ -12,11 +12,11 @@
 statcon
 ^^^^^^^
 
-:Purpose:  
+:Purpose:
 
     Reduce system of equations by static condensation.
 
-:Syntax:  
+:Syntax:
 
 .. only:: matlab
 
@@ -30,7 +30,7 @@ statcon
 
         K1, f1 = cfc.statcon(K, f, b)
 
-:Description:  
+:Description:
 
     :code:`statcon` reduces a system of equations
 

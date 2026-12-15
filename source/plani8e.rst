@@ -1,5 +1,5 @@
 .. _plani8e:
-.. index:: 
+.. index::
    single: plani8e
    single: plane element
    single: isoparametric element
@@ -23,13 +23,13 @@ plani8e
     Compute element matrices for an 8 node isoparametric element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plani8e.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plani8e.svg
             :align: center
             :width: 70%

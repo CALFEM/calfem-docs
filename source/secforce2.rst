@@ -1,5 +1,5 @@
 .. _secforce2:
-.. index:: 
+.. index::
    single: secforce2
    single: section force diagram
    single: force diagram

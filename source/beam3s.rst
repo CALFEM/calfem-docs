@@ -1,5 +1,5 @@
 .. _beam3s:
-.. index:: 
+.. index::
    single: beam3s
    single: beam stress
    single: section forces
@@ -23,7 +23,7 @@ beam3s
     Compute section forces in a three dimensional beam element.
 
     .. only:: html
-        
+
         .. figure:: images/beam3s.svg
             :align: center
             :width: 400px
@@ -78,15 +78,15 @@ beam3s
     \vdots & \vdots & \vdots & \vdots \\
     u(\bar{x}_{n-1}) & v(\bar{x}_{n-1}) & w(\bar{x}_{n-1}) & \varphi(\bar{x}_{n-1})\\
     u(L) & v(L) & w(L) & \varphi(L)
-    \end{bmatrix}` 
-    :math:`\quad` 
+    \end{bmatrix}`
+    :math:`\quad`
     :code:`eci`:math:`= \begin{bmatrix}
     0 \\
     \bar{x}_2 \\
     \vdots \\
     \bar{x}_{n-1} \\
     L
-    \end{bmatrix}` 
+    \end{bmatrix}`
 
     contain the section forces, the displacements, and the evaluation points on the local :math:`\bar{x}`-axis.
     :math:`L` is the length of the beam element.

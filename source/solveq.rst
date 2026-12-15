@@ -1,5 +1,5 @@
 .. _solveq:
-.. index:: 
+.. index::
    single: solveq
    single: equation solver
    single: linear system

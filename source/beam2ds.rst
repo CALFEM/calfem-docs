@@ -1,5 +1,5 @@
 .. _beam2ds:
-.. index:: 
+.. index::
    single: beam2ds
    single: dynamic beam stress
    single: beam section forces

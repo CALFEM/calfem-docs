@@ -1,5 +1,5 @@
 .. _spring1s:
-.. index:: 
+.. index::
    single: spring1s
    single: spring force
    single: spring stress
@@ -16,13 +16,13 @@ spring1s
     Compute spring force in a spring element.
 
     .. only:: html
-        
+
         .. figure:: images/spring3.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/spring3.svg
             :align: center
             :width: 70%
@@ -47,17 +47,17 @@ spring1s
     The input variable :code:`ep` is defined in :code:`spring1e` and the
     element nodal displacements :code:`ed` are obtained by the function :code:`extract_ed`.
 
-    .. The output variable 
-        
-    ..    :code:`es = [`:math:`N` :code:`]` 
-        
-    .. contains the spring force, or the analog quantity. 
+    .. The output variable
 
-    The output variable 
-        
-    :code:`es`:math:`= [N]` 
-        
-    contains the spring force, or the analog quantity. 
+    ..    :code:`es = [`:math:`N` :code:`]`
+
+    .. contains the spring force, or the analog quantity.
+
+    The output variable
+
+    :code:`es`:math:`= [N]`
+
+    contains the spring force, or the analog quantity.
 
 :Theory:
 

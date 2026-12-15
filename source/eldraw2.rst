@@ -1,5 +1,5 @@
 .. _eldraw2:
-.. index:: 
+.. index::
    single: eldraw2
    single: element drawing
    single: mesh visualization
@@ -43,7 +43,7 @@ eldraw2
     The variable :code:`plotpar` sets plot parameters for linetype, linecolor and node marker:
 
     :code:`plotpar`:math:`= [\, \text{linetype} \;\; \text{linecolor} \;\; \text{nodemark} \,]`
-    
+
     where
 
     .. list-table::
@@ -51,11 +51,11 @@ eldraw2
         :header-rows: 1
 
         * - :math:`linetype`
-          - 
+          -
           - :math:`linecolor`
-          - 
+          -
           - :math:`nodemark`
-          - 
+          -
         * - 1
           - solid line
           - 1

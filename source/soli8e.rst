@@ -1,5 +1,5 @@
 .. _soli8e:
-.. index:: 
+.. index::
    single: soli8e
    single: solid element
    single: 3D element
@@ -20,13 +20,13 @@ soli8e
     Compute element matrices for an 8 node isoparametric solid element.
 
     .. only:: html
-        
+
         .. figure:: images/soli8e.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/soli8e.svg
             :align: center
             :width: 70%

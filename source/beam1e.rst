@@ -1,5 +1,5 @@
 .. _beam1e:
-.. index:: 
+.. index::
    single: beam1e
    single: beam element
    single: 1D beam
@@ -19,7 +19,7 @@ beam1e
     Compute element stiffness matrix for a one dimensional beam element.
 
     .. only:: html
-        
+
         .. figure:: images/beam1e.svg
             :align: center
             :width: 400px
@@ -54,7 +54,7 @@ beam1e
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \; I]`
 
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E` and the moment of inertia :math:`I`.

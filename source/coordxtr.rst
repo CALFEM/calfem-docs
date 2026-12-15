@@ -1,5 +1,5 @@
 .. _coordxtr:
-.. index:: 
+.. index::
    single: coordxtr
    single: coordinate extraction
    single: element coordinates
@@ -12,7 +12,7 @@
 coordxtr
 ^^^^^^^^
 
-:Purpose:  
+:Purpose:
 
     Extract element coordinates from a global coordinate matrix.
 
@@ -28,12 +28,12 @@ coordxtr
             :width: 70%
             :align: center
 
-:Syntax:  
+:Syntax:
 
 .. only:: matlab
 
     .. code-block:: matlab
-       
+
         [Ex, Ey, Ez] = coordxtr(Edof, Coord, Dof, nen)
 
 .. only:: python
@@ -42,7 +42,7 @@ coordxtr
 
         Ex, Ey, Ez = cfc.coordxtr(Edof, Coord, Dof, nen)
 
-:Description:  
+:Description:
 
     :code:`coordxtr` extracts element nodal coordinates from the global coordinate matrix :code:`Coord` for elements with equal numbers of element nodes and dof's.
 

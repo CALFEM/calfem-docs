@@ -1,5 +1,5 @@
 .. _beam2we:
-.. index:: 
+.. index::
    single: beam2we
    single: beam element
    single: elastic support
@@ -56,9 +56,9 @@ beam2we
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E\;\; A\;\; I\;\; k_{\bar{x}}\;\; k_{\bar{y}}]`
 
     supply the element nodal coordinates :math:`x_1`, :math:`x_2`, :math:`y_1`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross section area :math:`A`, the moment of inertia :math:`I`, the spring stiffness per unit length in the axial direction :math:`k_{\bar{x}}`, and the spring stiffness per unit length in the transverse direction :math:`k_{\bar{y}}`.
@@ -100,7 +100,7 @@ beam2we
         0 & \frac{6 D_{EI}}{L^2} & \frac{2 D_{EI}}{L} & 0 & -\frac{6 D_{EI}}{L^2} & \frac{4 D_{EI}}{L}
         \end{bmatrix}
 
-    and 
+    and
 
     .. math::
 

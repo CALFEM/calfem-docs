@@ -1,5 +1,5 @@
 .. _bar1s:
-.. index:: 
+.. index::
    single: bar1s
    single: bar stress
    single: normal force
@@ -18,7 +18,7 @@ bar1s
     Compute normal force in a one dimensional bar element.
 
     .. only:: html
-        
+
         .. figure:: images/bar1s.svg
             :align: center
             :width: 400px
@@ -47,7 +47,7 @@ bar1s
             es = cfc.bar1s(ex, ep, ed)
             es = cfc.bar1s(ex, ep, ed, eq)
             es, edi = cfc.bar1s(ex, ep, ed, eq, n)
-            es, edi, eci = cfc.bar1s(ex, ep, ed, eq, n)    
+            es, edi, eci = cfc.bar1s(ex, ep, ed, eq, n)
 
 :Description:
 
@@ -65,7 +65,7 @@ bar1s
     \vdots \\
     N(\bar{x}_{n-1}) \\
     N(L)
-    \end{bmatrix}` 
+    \end{bmatrix}`
     :math:`\qquad`
     :code:`edi`:math:`= \begin{bmatrix}
     u(0) \\
@@ -73,15 +73,15 @@ bar1s
     \vdots \\
     u(\bar{x}_{n-1}) \\
     u(L)
-    \end{bmatrix}` 
-    :math:`\qquad` 
+    \end{bmatrix}`
+    :math:`\qquad`
     :code:`eci`:math:`= \begin{bmatrix}
     0 \\
     \bar{x}_2 \\
     \vdots \\
     \bar{x}_{n-1} \\
     L
-    \end{bmatrix}` 
+    \end{bmatrix}`
 
     contain the normal force, the displacement, and the evaluation points on the local :math:`\bar{x}`-axis. :math:`L` is the length of the bar element.
 

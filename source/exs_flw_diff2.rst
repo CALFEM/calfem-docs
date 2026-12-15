@@ -1,27 +1,27 @@
 exs_flw_diff2
 ^^^^^^^^^^^^^
 
-:Purpose: 
+:Purpose:
 
    Show how to solve a two dimensional diffusion problem.
 
-:Description: 
+:Description:
 
    Consider a filter paper of square shape. Three sides are in contact with pure water and the fourth side is in contact with a solution of concentration :math:`c=1.0 \cdot 10^{-3}` kg/m³. The length of each side is 0.100 m. Using symmetry, only half of the paper has to be analyzed. The paper and the corresponding finite element mesh are shown. The following boundary conditions are applied:
 
 .. only:: html
-    
+
     .. figure:: images/exs8f1.svg
         :align: center
         :width: 600px
 
 .. only:: latex
-    
+
     .. figure:: images/exs8f1.svg
         :align: center
         :width: 70%
 
-:Example: 
+:Example:
 
    The computation is initialized by importing CALFEM and NumPy. The element topology matrix contains only the degrees of freedom for each quadrilateral element:
 
@@ -41,7 +41,7 @@ exs_flw_diff2
          [8, 9, 12, 11],
          [10, 11, 14, 13],
          [11, 12, 15, 14],
-      ])      
+      ])
 
       coord = np.array([
          [0, 0],
@@ -61,16 +61,16 @@ exs_flw_diff2
          [0.05, 0.1],
       ])
 
-      dofs = np.arange(1, coord.shape[0] + 1).reshape(coord.shape[0], 1)  
+      dofs = np.arange(1, coord.shape[0] + 1).reshape(coord.shape[0], 1)
 
       ep = [1]
 
       D = np.array([
-         [1, 0], 
+         [1, 0],
          [0, 1]
       ])
 
-      ex, ey = cfc.coordxtr(edof, coord, dofs)          
+      ex, ey = cfc.coordxtr(edof, coord, dofs)
 
 
 The global system matrices are initialized:
@@ -157,7 +157,7 @@ Solve for concentrations and boundary fluxes
             |  1.6544e-05 |
             |  7.7075e-04 |
             |  2.5420e-04 |
-            +-------------+            
+            +-------------+
 
 The element flux vectors are calculated from element concentrations using :func:`flw2qs`:
 
@@ -230,7 +230,7 @@ Compute element flux vectors for all elements.
          | 1.1000e+01 |      4.3382e-04 |
          | 1.2000e+01 |      5.4937e-04 |
          +------------+-----------------+
-         Solution boundaries (DOFs 14,15): 1.000     
+         Solution boundaries (DOFs 14,15): 1.000
 
 .. code-block:: python
 
@@ -247,13 +247,13 @@ Visualization can be created using CALFEM's visualization functions:
    >>> cfv.show_and_wait()
 
 .. only:: html
-    
+
     .. figure:: images/exs8f2.svg
         :align: center
         :width: 600px
 
 .. only:: latex
-    
+
     .. figure:: images/exs8f2.svg
         :align: center
         :width: 70%
@@ -261,13 +261,13 @@ Visualization can be created using CALFEM's visualization functions:
    Flux vectors
 
 .. only:: html
-    
+
     .. figure:: images/exs8f3.svg
         :align: center
         :width: 600px
 
 .. only:: latex
-    
+
     .. figure:: images/exs8f3.svg
         :align: center
         :width: 70%

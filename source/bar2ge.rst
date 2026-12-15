@@ -1,5 +1,5 @@
 .. _bar2ge:
-.. index:: 
+.. index::
    single: bar2ge
    single: geometric nonlinear
    single: bar element
@@ -19,7 +19,7 @@ bar2ge
     Compute element stiffness matrix for a two dimensional bar element with geometric nonlinearity.
 
     .. only:: html
-        
+
         .. figure:: images/bar2g.svg
             :align: center
             :width: 400px
@@ -35,7 +35,7 @@ bar2ge
     .. only:: matlab
 
         .. code:: matlab
-            
+
             Ke = bar2ge(ex, ey, ep, Qx)
 
     .. only:: python
@@ -43,16 +43,16 @@ bar2ge
         .. code-block:: python
 
             Ke = cfc.bar2ge(ex, ey, ep, Qx)
-    
+
 :Description:
     :code:`bar2ge` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional bar element with geometric nonlinearity.
 
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \; A]`
 
     supply the element nodal coordinates
@@ -90,7 +90,7 @@ bar2ge
         -1 & 0 & 1 & 0 \\
         0 & 0 & 0 & 0
         \end{bmatrix}
-    
+
     .. math::
         \bar{\mathbf{K}}^e_{\sigma} = \frac{Q_{\bar{x}}}{L}
         \begin{bmatrix}

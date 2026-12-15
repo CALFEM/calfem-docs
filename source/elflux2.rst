@@ -1,5 +1,5 @@
 .. _elflux2:
-.. index:: 
+.. index::
    single: elflux2
    single: flow arrows
    single: flux visualization
@@ -53,9 +53,9 @@ elflux2
         :header-rows: 1
 
         * - :math:`arrowtype`
-          - 
+          -
           - :math:`arrowcolor`
-          - 
+          -
         * - 1
           - solid line
           - 1

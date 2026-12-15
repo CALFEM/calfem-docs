@@ -5,13 +5,13 @@ The spring element, shown below, can be used for the analysis of
 one dimensional spring systems and for a variety of analogous physical problems.
 
 .. only:: html
-    
+
     .. figure:: images/spring1.svg
         :align: center
         :width: 400px
 
 .. only:: latex
-    
+
     .. figure:: images/spring1.svg
         :align: center
         :width: 70%
@@ -116,7 +116,7 @@ of the spring are listed in Table 1.
 The following functions are available for the spring element:
 
 .. list-table:: Spring functions
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - spring1e

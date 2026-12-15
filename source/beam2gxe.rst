@@ -1,5 +1,5 @@
 .. _beam2gxe:
-.. index:: 
+.. index::
    single: beam2gxe
    single: geometric nonlinear beam
    single: exact solution
@@ -21,11 +21,11 @@ beam2gxe
     Compute element stiffness matrix for a two dimensional beam element with geometric nonlinearity considering exact solution.
 
     .. only:: html
- 
+
          .. figure:: images/beam2g.svg
              :align: center
              :width: 400px
- 
+
     .. only:: latex
 
         .. figure:: images/beam2g.svg
@@ -55,9 +55,9 @@ beam2gxe
     The input variables:
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \; A\; I]`
 
     supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross section area :math:`A`, and the moment of inertia :math:`I`.
@@ -69,7 +69,7 @@ beam2gxe
     contains the value of the predefined axial force :math:`Q_{\bar{x}}`, which is positive in tension.
 
     The element load vector :code:`fe` can also be computed if a uniformly distributed transverse load is applied to the element. The optional input variable
-        
+
     :code:`eq`:math:`= [q_{\bar{y}}]`
 
     then contains the distributed transverse load per unit length, :math:`q_{\bar{y}}`. Note that :code:`eq` is a scalar and not a vector as in :code:`beam2e`.

@@ -1,5 +1,5 @@
 .. _plani8s:
-.. index:: 
+.. index::
    single: plani8s
    single: plane stress
    single: plane strain
@@ -22,13 +22,13 @@ plani8s
     Compute stresses and strains in an 8 node isoparametric element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plani8s.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plani8s.svg
             :align: center
             :width: 70%

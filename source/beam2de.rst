@@ -1,5 +1,5 @@
 .. _beam2de:
-.. index:: 
+.. index::
    single: beam2de
    single: dynamic beam element
    single: beam element
@@ -26,7 +26,7 @@ beam2de
             :width: 400px
 
     .. only:: latex
-    
+
         .. figure:: images/beam2d.svg
             :align: center
             :width: 70%
@@ -54,8 +54,8 @@ beam2de
     The input variables :code:`ex` and :code:`ey` are described in :code:`beam2e`, and
 
     :code:`ep`:math:`=  [ E,\; A,\; I,\; m,\; [a_0,\; a_1] ]`
-    
-    contains the modulus of elasticity :math:`E`, the cross section area :math:`A`, the moment of inertia :math:`I`, the mass per unit length :math:`m`, and the Rayleigh damping coefficients :math:`a_0` and :math:`a_1`.  
+
+    contains the modulus of elasticity :math:`E`, the cross section area :math:`A`, the moment of inertia :math:`I`, the mass per unit length :math:`m`, and the Rayleigh damping coefficients :math:`a_0` and :math:`a_1`.
     If :math:`a_0` and :math:`a_1` are omitted, the element damping matrix :code:`Ce` is not computed.
 
 :Theory:

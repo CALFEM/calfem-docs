@@ -1,5 +1,5 @@
 .. _bar1ws:
-.. index:: 
+.. index::
    single: bar1ws
    single: bar stress
    single: elastic support stress
@@ -18,7 +18,7 @@ bar1ws
     Compute normal force in a one dimensional bar element with elastic support.
 
     .. only:: html
-        
+
         .. figure:: images/bar1s.svg
             :align: center
             :width: 400px
@@ -34,7 +34,7 @@ bar1ws
     .. only:: matlab
 
         .. code:: matlab
-        
+
             es = bar1ws(ex, ep, ed)
             es = bar1ws(ex, ep, ed, eq)
             [es, edi] = bar1ws(ex, ep, ed, eq, n)
@@ -47,7 +47,7 @@ bar1ws
             es = cfc.bar1ws(ex, ep, ed)
             es = cfc.bar1ws(ex, ep, ed, eq)
             es, edi = cfc.bar1ws(ex, ep, ed, eq, n)
-            es, edi, eci = cfc.bar1ws(ex, ep, ed, eq, n)    
+            es, edi, eci = cfc.bar1ws(ex, ep, ed, eq, n)
 
 :Description:
     :code:`bar1ws` computes the normal force in the one dimensional bar element :code:`bar1we`.

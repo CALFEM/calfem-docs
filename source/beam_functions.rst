@@ -5,7 +5,7 @@ Beam elements are available for one, two, and three dimensional linear static an
 Two dimensional beam elements for nonlinear geometric and dynamic analysis are also available.
 
 .. list-table:: 1D beam elements
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - beam1e
@@ -13,24 +13,24 @@ Two dimensional beam elements for nonlinear geometric and dynamic analysis are a
     * - beam1s
       - Compute section forces
     * - beam1we
-      - Compute element matrices for beam element with elastic support 
+      - Compute element matrices for beam element with elastic support
     * - beam1ws
       - Compute section forces for beam element with elastic support
 
 .. list-table:: 2D beam elements
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - beam2e
       - Compute element matrices
     * - beam2s
-      - Compute section forces 
+      - Compute section forces
     * - beam2te
-      - Compute element matrices for Timoshenko beam element  
+      - Compute element matrices for Timoshenko beam element
     * - beam2ts
       - Compute section forces for Timoshenko beam element
     * - beam2we
-      - Compute element matrices for beam element with elastic support 
+      - Compute element matrices for beam element with elastic support
     * - beam2ws
       - Compute section forces for beam element with elastic support
     * - beam2ge
@@ -42,17 +42,17 @@ Two dimensional beam elements for nonlinear geometric and dynamic analysis are a
     * - beam2gxs
       - Compute section forces beam element with geometric nonlinearity considering exact solution
     * - beam2de
-      - Compute element matrices for dynamic analysis 
+      - Compute element matrices for dynamic analysis
     * - beam2ds
-      - Compute section forces for dynamic analysis 
+      - Compute section forces for dynamic analysis
 
 .. list-table:: 3D beam elements
-    :widths: 20 120 
+    :widths: 20 120
     :header-rows: 0
 
     * - beam3e
       - Compute element matrices
-    * - beam3s 
+    * - beam3s
       - Compute section forces
 
 

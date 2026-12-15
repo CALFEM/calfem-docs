@@ -1,5 +1,5 @@
 .. _beam2e:
-.. index:: 
+.. index::
    single: beam2e
    single: beam element
    single: 2D beam
@@ -54,9 +54,9 @@ beam2e
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ey`:math:`= [y_1 \;\; y_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \; A\; I]`
 
     supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross-section area :math:`A`, and the moment of inertia :math:`I`.
@@ -78,7 +78,7 @@ beam2e
         .. figure:: images/beam2loa.svg
             :align: center
             :width: 70%
-    
+
 :Theory:
 
     The element stiffness matrix :math:`\mathbf{K}^e`, stored in :code:`Ke`, is computed according to

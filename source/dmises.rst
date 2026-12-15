@@ -1,5 +1,5 @@
 .. _dmises:
-.. index:: 
+.. index::
    single: dmises
    single: von Mises material
    single: elasto-plastic matrix

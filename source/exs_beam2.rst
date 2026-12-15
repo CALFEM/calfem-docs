@@ -12,13 +12,13 @@ exs_beam2
     A frame consists of one horizontal and two vertical beams according to the figure.
 
     .. only:: html
-        
+
         .. figure:: images/exs6_1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_1.svg
             :align: center
             :width: 70%
@@ -54,13 +54,13 @@ exs_beam2
     The corresponding finite element model consists of three beam elements and twelve degrees of freedom.
 
     .. only:: html
-        
+
         .. figure:: images/exs6_2.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_2.svg
             :align: center
             :width: 70%
@@ -77,10 +77,10 @@ exs_beam2
         import calfem.vis_mpl as cfv
 
         edof = np.array([
-            [4, 5, 6, 1, 2, 3], 
-            [7, 8, 9, 10, 11, 12], 
+            [4, 5, 6, 1, 2, 3],
+            [7, 8, 9, 10, 11, 12],
             [4, 5, 6, 7, 8, 9]
-        ])        
+        ])
 
     The global stiffness matrix :code:`K` and load vector :code:`f` are initialized. The point load P = 2000 N is applied at DOF 4:
 
@@ -96,7 +96,7 @@ exs_beam2
 
         .. tab:: Output
 
-            .. code:: 
+            .. code::
 
                 # Load vector f
 
@@ -115,7 +115,7 @@ exs_beam2
                 | 0.0000e+00 |
                 | 0.0000e+00 |
                 | 0.0000e+00 |
-                +------------+                
+                +------------+
 
     The material and geometric properties are defined for each element type:
 
@@ -148,7 +148,7 @@ exs_beam2
 
         Ke1 = cfc.beam2e(ex1, ey1, ep1)
         Ke2 = cfc.beam2e(ex2, ey2, ep1)
-        Ke3, fe3 = cfc.beam2e(ex3, ey3, ep3, eq3)   
+        Ke3, fe3 = cfc.beam2e(ex3, ey3, ep3, eq3)
 
         K = cfc.assem(edof[0, :], K, Ke1)
         K = cfc.assem(edof[1, :], K, Ke2)
@@ -205,9 +205,9 @@ exs_beam2
                 | -3.9268e+03 |
                 |  3.1259e+04 |
                 |  0.0000e+00 |
-                +-------------+                
+                +-------------+
 
-        
+
 
 
     The element displacements are extracted and section forces are computed along each element:
@@ -407,7 +407,7 @@ exs_beam2
                 | 7.5180e-03 | -3.2745e-03 |
                 | 7.5171e-03 | -1.7650e-03 |
                 | 7.5161e-03 | -3.1259e-04 |
-                +------------+-------------+            
+                +------------+-------------+
 
 
     Visualization of the frame analysis results using CALFEM's visualization functions:
@@ -475,57 +475,57 @@ exs_beam2
         cfv.show_and_wait()
 
     .. only:: html
-        
+
         .. figure:: images/exs6_3.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_3.svg
             :align: center
             :width: 70%
-        
+
         Displacement diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs6_4.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_4.svg
             :align: center
             :width: 70%
-        
+
         Normal force diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs6_5.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_5.svg
             :align: center
             :width: 70%
-        
+
         Shear force diagram
 
     .. only:: html
-        
+
         .. figure:: images/exs6_6.svg
             :align: center
             :width: 600px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_6.svg
             :align: center
             :width: 70%
-        
+
         Moment diagram

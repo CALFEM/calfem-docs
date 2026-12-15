@@ -1,5 +1,5 @@
 .. _extract_ed:
-.. index:: 
+.. index::
    single: extract_ed
    single: element extraction
    single: nodal quantities
@@ -19,21 +19,21 @@ extract_ed
     .. only:: html
 
         .. only:: matlab
-        
+
             .. figure:: images/extra_ml.svg
                 :align: center
                 :width: 400px
 
         .. only:: python
-    
+
             .. figure:: images/extra.svg
                 :align: center
                 :width: 400px
 
     .. only:: latex
-        
+
         .. only:: matlab
-        
+
             .. figure:: images/extra_ml.svg
                 :align: center
                 :width: 70%

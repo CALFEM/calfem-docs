@@ -1,5 +1,5 @@
 .. _elprinc2:
-.. index:: 
+.. index::
    single: elprinc2
    single: principal stress
    single: stress visualization
@@ -18,7 +18,7 @@ elprinc2
 
 :Purpose:
     Draw element principal stresses as arrows for two dimensional elements.
-    
+
 
 :Syntax:
 
@@ -44,9 +44,9 @@ elprinc2
       :header-rows: 1
 
       * - :math:`arrowtype`
-        - 
+        -
         - :math:`arrowcolor`
-        - 
+        -
       * - 1
         - solid line
         - 1

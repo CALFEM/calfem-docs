@@ -8,13 +8,13 @@ plantce
     element in plane strain or plane stress.
 
     .. only:: html
-        
+
         .. figure:: images/plantre.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/plantre.svg
             :align: center
             :width: 70%

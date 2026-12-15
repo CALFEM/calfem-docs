@@ -43,7 +43,7 @@ ifft
         \omega_N = e^{-2 \pi i / N}.
 
 
-    .. note:: 
+    .. note::
 
         This is a MATLAB built-in function.
 

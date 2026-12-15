@@ -14,13 +14,13 @@ exn_beam2g
     The frame has the following properties: :math:`E=200` GPa, :math:`A_1=2.0 \times 10^{-3}` m², :math:`I_1=1.6 \times 10^{-5}` m⁴, :math:`A_2=6.0 \times 10^{-3}` m², :math:`I_2=5.4 \times 10^{-5}` m⁴, :math:`P=10.0` kN, and :math:`q_0=50.0` kN/m. The corresponding computational model consists of three beam elements and twelve degrees of freedom.
 
     .. only:: html
-        
+
         .. figure:: images/exs6_1.svg
             :align: center
             :width: 700px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exs6_1.svg
             :align: center
             :width: 70%
@@ -182,58 +182,58 @@ exn_beam2g
         cfv.show_and_wait()
 
     .. only:: html
-        
+
         .. figure:: images/exn_beam2g_fig1.png
             :align: center
             :width: 700px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exn_beam2g_fig1.png
             :align: center
             :width: 70%
-        
+
         Displacement diagram
 
     .. only:: html
-        
+
         .. figure:: images/exn_beam2g_fig2.png
             :align: center
             :width: 700px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exn_beam2g_fig2.png
             :align: center
             :width: 70%
-        
+
         Normal force diagram
 
     .. only:: html
-        
+
         .. figure:: images/exn_beam2g_fig3.png
             :align: center
             :width: 700px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exn_beam2g_fig3.png
             :align: center
             :width: 70%
-        
+
         Shear force diagram
 
     .. only:: html
-        
+
         .. figure:: images/exn_beam2g_fig4.png
             :align: center
             :width: 700px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/exn_beam2g_fig4.png
             :align: center
             :width: 70%
-        
+
         Bending moment diagram
 

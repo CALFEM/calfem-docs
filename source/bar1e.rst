@@ -1,5 +1,5 @@
 .. _bar1e:
-.. index:: 
+.. index::
    single: bar1e
    single: bar element
    single: 1D bar
@@ -18,17 +18,17 @@ bar1e
     Compute element stiffness matrix for a one dimensional bar element.
 
     .. only:: html
-        
+
         .. figure:: images/bar1e_1.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/bar1e_1.svg
             :align: center
             :width: 70%
-    
+
 :Syntax:
 
     .. only:: matlab
@@ -48,11 +48,11 @@ bar1e
 :Description:
 
     :code:`bar1e` provides the element stiffness matrix :math:`\bar{\mathbf{K}}^e` for a one dimensional bar element.
-    
+
     The input variables
 
     :code:`ex`:math:`= [x_1 \;\; x_2]`
-    :math:`\qquad` 
+    :math:`\qquad`
     :code:`ep`:math:`=  [E \; A]`
 
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`,
@@ -66,13 +66,13 @@ bar1e
     contains the distributed load per unit length, :math:`q_{\bar{x}}`.
 
     .. only:: html
-        
+
         .. figure:: images/bar1e_2.svg
             :align: center
             :width: 400px
-    
+
     .. only:: latex
-        
+
         .. figure:: images/bar1e_2.svg
             :align: center
             :width: 70%

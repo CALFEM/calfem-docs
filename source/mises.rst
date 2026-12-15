@@ -1,5 +1,5 @@
 .. _mises:
-.. index:: 
+.. index::
    single: mises
    single: von Mises stress
    single: plasticity

@@ -13,7 +13,7 @@ To use this functions in Python the mesh modules needs to be imported, which can
 To visualise geometry and meshes we also optionally need the visualisation functions:
 
 .. code:: python
-    
+
     import calfem.vis_mpl as cfv
 
 Mesh generation in CALFEM is divided in three steps:
@@ -43,7 +43,7 @@ Using this object we will defin the geometry of our model. The first step is to 
     g.point([5.0, 0.0]) # point 1
     g.point([2.5, 4.0]) # point 2
 
-The points are connected together with line elements using the `.line()` method of the **Geometry**-object. It also possible to create splines as well using the `.spline()` method. The following code defines the three lines that make up the triangle: 
+The points are connected together with line elements using the `.line()` method of the **Geometry**-object. It also possible to create splines as well using the `.spline()` method. The following code defines the three lines that make up the triangle:
 
 .. code-block:: python
 
@@ -207,7 +207,7 @@ In this example we will also defined the element sizes on the lines of the geome
     MARKER_BOTTOM = 30
     MARKER_TOP = 40
     MARKER_HOLE = 50
-    MARKER_PLATE = 100    
+    MARKER_PLATE = 100
 
     g = cfg.Geometry()
 
@@ -269,7 +269,7 @@ To display the geometry we use the `draw_geometry()` function of the `calfem.vis
 .. code-block:: python
 
     cfv.figure(fig_size=(9, 4))
-    cfv.draw_geometry(g, title="Steel plate with circular bolt hole")    
+    cfv.draw_geometry(g, title="Steel plate with circular bolt hole")
     cfv.show_and_wait()
 
 Running the example will produce the following geometry with the four points and the four lines that make up the surface of the rectangle and the four points and four lines that make up the hole:

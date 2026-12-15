@@ -1,5 +1,5 @@
 .. _eigen:
-.. index:: 
+.. index::
    single: eigen
    single: eigenvalue problem
    single: modal analysis
@@ -13,11 +13,11 @@
 eigen
 ^^^^^
 
-:Purpose:  
+:Purpose:
 
     Solve the generalized eigenvalue problem.
 
-:Syntax:  
+:Syntax:
 
 .. only:: matlab
 
@@ -37,7 +37,7 @@ eigen
         L, X = cfc.eigen(K, M)
         L, X = cfc.eigen(K, M, b)
 
-:Description:  
+:Description:
 
     :code:`eigen` solves the eigenvalue problem
 
