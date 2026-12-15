@@ -95,9 +95,43 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 
 ---
 
-## Decisions needed before Step 2
+## Step 2: Style sheet and mechanical checks
 
-1. **S4/S5:** In the Python manual, should functions without a Python implementation be hidden, or shown with a "MATLAB only" note?
-2. **S1:** Delete `incoming/250925/`?
-3. **B5:** Which author list is correct for each manual?
-4. **B3:** Is the PDF manual still a deliverable? If so, fixing the preamble comes first, because the Step 5 and 7 reviews need the PDF.
+The style sheet is [`review/style.md`](style.md), derived from majority practice with
+`review/scripts/style_survey.py`. The checker is `review/scripts/style_check.py`
+(`-v` lists every hit as file:line; `-r <id>` limits it to one rule; the exit code is 1 on any hit).
+
+### Checker baseline (2026-12-15)
+
+| Rule | Hits | Files | What | Fix type |
+|---|---:|---:|---|---|
+| F1 | 20 | 20 | no final newline | automatic |
+| F2 | 918 | 124 | trailing whitespace | automatic |
+| F3 | 4 | 2 | tabs (`exn_bar2g`, `exs_beambar2_ml`) | automatic |
+| P1 | 45 | 45 | page label missing as first line (all 27 examples, 16 function pages, 2 utility pages) | automatic |
+| P2 | 26 | 26 | no `.. index::` (22), or a comma-list index (4: `dyna2 fft gfunc ifft`) | manual (choose terms) |
+| P3 | 5 | 5 | title underline length (`exd_beam2_b/t` + `_ml`, `soli8f`) | automatic |
+| P4 | 3 | 3 | `dyna2` has no Purpose; `mises`/`dmises` have no Theory | manual |
+| P5 | 337 | 67 | field body layout: 259 have no blank line after the field name; 52 bodies at column 0 break the field list (`assem coordxtr eigen extract_ed red solveq statcon` …); 9 have text on the same line | automatic, then check the rendering |
+| C1 | 103 | 54 | `.. code::` → `.. code-block::` | automatic |
+| C2 | 22 | 8 | code block without a language (program output in the examples) → `none` | automatic |
+| M1 | 4 | 4 | LaTeX inside `:code:`, rendered literally (see X2 below) | manual |
+| M2 | 338 | 53 | `{\mathbf{X}}` / `\bf` / `\boldsymbol` → `\mathbf{X}` | automatic, then check the rendering |
+| R1 | 16 | 7 | `:func:` → `:ref:` (= B2) | automatic |
+| T1 | 115 | 57 | terminology, outside code: "two/one/three dimensional" 74, "dof(s)" 17, "cross section area" 12, "Young's modulus" 6, British spellings 4, "eigen value" 2 | automatic for unambiguous cases, after the **[decide]** items |
+
+### Content errors found while surveying
+
+| ID | Sev | Where | Finding | Status |
+|---|---|---|---|---|
+| X1 | H | `solveq.rst` | The MATLAB syntax lists `solveq(K, f, bcP, bc)`, a variant that is not described. The Python syntax uses `bcPrescr`, but the text calls it `bcPresc`. `:code:\`\mathbf{r}\`` shows literal LaTeX. The Syntax and Description bodies sit at column 0. | open |
+| X2 | M | `eldraw2.rst:88`, `general_purpose_matlab.rst:168`, `general_purpose_python.rst:97` | Literal LaTeX in `:code:`: `\texttt{Edof}` shows as-is; `\%` should be `%` (the MATLAB comment character); `\\` should be `\` (Python line continuation). | open |
+| X3 | M | `general_purpose_python.rst:97` | It says `...` is used "for line continuation in some contexts (e.g., multi-line lambdas or function definitions)". That is wrong: in Python, `...` is the `Ellipsis` literal and never continues a line. | open |
+| X4 | L | `exs_flw_diff2_ml.rst:4-6` | `:Purpose:` and `:Description:` have their text on the same line, unlike the Python twin. | open |
+
+### Decisions needed (from style.md)
+
+1. **Hyphenation:** use "two-dimensional" / "cross-sectional area" (standard English), even though the unhyphenated forms are the majority today?
+2. **Examples:** Python examples as script blocks plus `code-block:: none` output (convert `exd_beam2_m` from doctest `>>>`); MATLAB examples stay as `>>` console transcripts?
+3. **Mechanical fixes:** apply the automatic fixes (F1–F3, P1, P3, P5, C1, C2, M2, R1) now, as one commit per rule? That touches most files, so it is best done before the content steps to keep later diffs small.
+4. **B5** (from Step 1) is still open: which author list is correct for each manual?
