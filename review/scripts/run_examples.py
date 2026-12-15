@@ -86,6 +86,9 @@ def split_doctest(text):
 def norm_tokens(s):
     # Table borders change width with the values (e.g. -2.3e-12 printed for 0),
     # so they are left out of the comparison.
+    # Brackets and commas separate tokens, so numpy's padding ("[   0.]" against
+    # "[-2.22e-16]" on another platform) does not change the token count.
+    s = re.sub(r"[\[\](),]", " ", s)
     return [w for w in s.split() if not re.fullmatch(r"[+|=-]+", w)]
 
 
