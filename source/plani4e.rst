@@ -34,7 +34,7 @@ plani4e
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = plani4e(ex, ey, ep, D)
         [Ke, fe] = plani4e(ex, ey, ep, D, eq)

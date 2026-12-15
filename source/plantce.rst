@@ -24,7 +24,7 @@ plantce
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = plantce(ex, ey, ep)
         [Ke, fe] = plantce(ex, ey, ep, eq)

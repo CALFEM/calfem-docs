@@ -22,7 +22,7 @@ freqresp
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [Freq, Resp] = freqresp(D, dt)
 

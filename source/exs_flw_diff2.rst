@@ -103,7 +103,7 @@ exs_flw_diff2
 
        .. tab:: Code
 
-          .. code:: python
+          .. code-block:: python
 
              a, r = cfc.solveq(K, f, bc_dofs, bc_vals)
 
@@ -115,7 +115,7 @@ exs_flw_diff2
 
        .. tab:: Output
 
-             .. code::
+             .. code-block:: none
 
                 ## Concentration at nodes [kg/m^3]:
 
@@ -201,7 +201,7 @@ exs_flw_diff2
 
        .. tab:: Output
 
-          .. code::
+          .. code-block:: none
 
              ## Element flux vectors [kg/m^2/s]:
 

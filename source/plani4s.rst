@@ -33,7 +33,7 @@ plani4s
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es,et,eci]=plani4s(ex,ey,ep,D,ed)
 

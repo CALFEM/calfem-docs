@@ -20,7 +20,7 @@ flw2ts
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es, et] = flw2ts(ex, ey, D, ed)
 

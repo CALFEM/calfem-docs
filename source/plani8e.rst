@@ -37,7 +37,7 @@ plani8e
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = plani8e(ex, ey, ep, D)
         [Ke, fe] = plani8e(ex, ey, ep, D, eq)

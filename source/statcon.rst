@@ -20,7 +20,7 @@ statcon
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             [K1, f1] = statcon(K, f, b)
 

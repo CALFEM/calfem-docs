@@ -21,7 +21,7 @@ flw3i8e
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = flw3i8e(ex, ey, ez, ep, D)
         [Ke, fe] = flw3i8e(ex, ey, ez, ep, D, eq)

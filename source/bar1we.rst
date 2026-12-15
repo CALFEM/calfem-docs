@@ -34,7 +34,7 @@ bar1we
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             Ke = bar1we(ex, ep)
             [Ke, fe] = bar1we(ex, ep, eq)

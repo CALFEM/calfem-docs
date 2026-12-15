@@ -20,19 +20,19 @@ disp_h[1-3]
 
     :code:`disp_h1` displays ``msg`` as a heading in markdown if running in a console or as a HTML heading if running in a Jupyter environment. The following code
 
-    .. code:: python
+    .. code-block:: python
 
         cfu.disp_h1("Element 1 stiffness matrix:")
 
     displays the following output in a console
 
-    .. code:: python
+    .. code-block:: python
 
         # Element 1 stiffness matrix:
 
     and
 
-    .. code:: html
+    .. code-block:: html
 
         <h1>Element 1 stiffness matrix:</h1>
 

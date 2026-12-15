@@ -33,7 +33,7 @@ flw2i4e
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = flw2i4e(ex, ey, ep, D)
         [Ke, fe] = flw2i4e(ex, ey, ep, D, eq)

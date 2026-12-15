@@ -10,7 +10,7 @@ Compute the dynamic solution to a set of uncoupled second-order differential equ
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
        X = dyna2(w2, xi, f, g, dt)
 

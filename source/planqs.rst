@@ -21,7 +21,7 @@ planqs
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es,et]=planqs(ex,ey,ep,D,ed)
         [es,et]=planqs(ex,ey,ep,D,ed,eq)

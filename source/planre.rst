@@ -23,7 +23,7 @@ planre
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = planre(ex, ey, ep, D)
         [Ke, fe] = planre(ex, ey, ep, D, eq)

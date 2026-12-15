@@ -30,7 +30,7 @@ assem
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             K = assem(edof, K, Ke)
             [K, f] = assem(edof, K, Ke, f, fe)

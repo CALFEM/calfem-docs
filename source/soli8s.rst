@@ -34,7 +34,7 @@ soli8s
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es,et,eci]=soli8s(ex,ey,ez,ep,D,ed)
 

@@ -21,7 +21,7 @@ platre
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = platre(ex, ey, ep, D)
         [Ke, fe] = platre(ex, ey, ep, D, eq)

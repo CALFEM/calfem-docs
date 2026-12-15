@@ -62,7 +62,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             help function_name
 
@@ -74,13 +74,13 @@
 
         Typing
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             >> help spring1e
 
         yields
 
-        .. code:: none
+        .. code-block:: none
 
             Ke=spring1e(ep)
             -------------------------------------------------------------
@@ -107,7 +107,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             type filename
 
@@ -130,7 +130,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             what
             what dirname
@@ -154,7 +154,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             ...
 
@@ -175,7 +175,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             % arbitrary text
 
@@ -201,7 +201,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             clear
             clear name1 name2 name3 ...
@@ -229,7 +229,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             disp(A)
 
@@ -252,7 +252,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             load filename
             load filename.ext
@@ -278,7 +278,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             save filename
             save filename variables
@@ -308,7 +308,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             who
             whos
@@ -321,7 +321,7 @@
 
     :Examples:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             who
 
@@ -329,7 +329,7 @@
 
             A       B       C       K       M       X       k       lambda
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             whos
 
@@ -363,7 +363,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             diary filename
             diary off
@@ -399,7 +399,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             echo on
             echo off
@@ -471,7 +471,7 @@
 
     :Syntax:
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             quit
 

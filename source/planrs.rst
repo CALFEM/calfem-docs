@@ -23,7 +23,7 @@ planrs
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es,et]=planrs(ex,ey,ep,D,ed)
 

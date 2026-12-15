@@ -10,7 +10,7 @@ and general graphics functions.
 
     To use this functions in Python the visualisation module needs to be imported, which can be done with the following statement:
 
-    .. code:: python
+    .. code-block:: python
 
         import calfem.vis_mpl as cfv
 

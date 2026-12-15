@@ -5,14 +5,14 @@ Included in the Python version of CALFEM is a mesh generation library based on G
 
 To use this functions in Python the mesh modules needs to be imported, which can be done with the following statements:
 
-.. code:: python
+.. code-block:: python
 
     import calfem.geometry as cfg
     import calfem.mesh as cfm
 
 To visualise geometry and meshes we also optionally need the visualisation functions:
 
-.. code:: python
+.. code-block:: python
 
     import calfem.vis_mpl as cfv
 

@@ -38,7 +38,7 @@ beam2ds
 
         .. code-block:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             es = beam2ds(ex, ey, ep, ed, ev, ea)
 

@@ -128,7 +128,7 @@ exs_beambar2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Displacements a:
 
@@ -200,7 +200,7 @@ exs_beambar2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## es1 =
 

@@ -32,7 +32,7 @@ planqe
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         Ke = planqe(ex, ey, ep, D)
         [Ke, fe] = planqe(ex, ey, ep, D, eq)

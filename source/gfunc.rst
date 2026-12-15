@@ -24,7 +24,7 @@ gfunc
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [t, g] = gfunc(G, dt)
 

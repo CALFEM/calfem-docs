@@ -9,7 +9,7 @@ plantf
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         ef = plantf(ex, ey, ep, es)
 

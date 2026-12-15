@@ -9,7 +9,7 @@ flw2qs
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es, et] = flw2qs(ex, ey, ep, D, ed)
         [es, et] = flw2qs(ex, ey, ep, D, ed, eq)

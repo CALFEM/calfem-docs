@@ -35,7 +35,7 @@ bar2ge
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             Ke = bar2ge(ex, ey, ep, Qx)
 

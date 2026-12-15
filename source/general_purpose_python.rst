@@ -81,7 +81,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             %who
             %whos
@@ -104,7 +104,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             ...
 
@@ -125,7 +125,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             # arbitrary text
 
@@ -151,7 +151,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             del var1, var2
             %reset
@@ -176,7 +176,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             print(A)
             display(A)  # in Jupyter/IPython
@@ -197,7 +197,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             import numpy as np
             A = np.load('filename.npy')
@@ -222,7 +222,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             np.save('filename.npy', A)
             np.savetxt('filename.txt', A)
@@ -243,7 +243,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             %who
             %whos
@@ -271,7 +271,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             %logstart filename
             %logstop
@@ -309,7 +309,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             # For NumPy arrays:
             np.set_printoptions(precision=5)
@@ -334,7 +334,7 @@
 
     :Syntax:
 
-        .. code:: python
+        .. code-block:: python
 
             exit()
             quit()

@@ -125,7 +125,7 @@ exs_bar2_l
 
         .. tab:: Code
 
-            .. code:: python
+            .. code-block:: python
 
                 bc_dofs = np.array([1, 2, 3, 4])
                 bc_vals = np.array([0.0, 0.0, 0.0, 0.0])
@@ -139,7 +139,7 @@ exs_bar2_l
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Displacements a:
 
@@ -196,7 +196,7 @@ exs_bar2_l
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Element forces:
 

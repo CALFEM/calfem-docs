@@ -135,7 +135,7 @@ exs_flw_temp1
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Temperatures a:
 
@@ -192,7 +192,7 @@ exs_flw_temp1
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Element flows:
 

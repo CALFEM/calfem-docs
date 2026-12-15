@@ -11,7 +11,7 @@ soli8f
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         ef = soli8f(ex, ey, ez, ep, es)
 

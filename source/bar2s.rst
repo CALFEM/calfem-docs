@@ -33,7 +33,7 @@ bar2s
 
     .. only:: matlab
 
-         .. code:: matlab
+         .. code-block:: matlab
 
               es = bar2s(ex, ey, ep, ed)
               es = bar2s(ex, ey, ep, ed, eq)

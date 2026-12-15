@@ -21,7 +21,7 @@ dispbeam2
 
     .. only:: matlab
 
-      .. code:: matlab
+      .. code-block:: matlab
 
            [sfac] = dispbeam2(ex, ey, edi)
            [sfac] = dispbeam2(ex, ey, edi, plotpar)

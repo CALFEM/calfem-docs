@@ -10,7 +10,7 @@ flw3i8s
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es, et, eci] = flw3i8s(ex, ey, ez, ep, D, ed)
 

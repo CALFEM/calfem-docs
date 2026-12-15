@@ -25,13 +25,13 @@ disp_array
 
     ``fmt`` Controls the format of each array cell. ``showindex`` is a flag to display indices as the first column.
 
-    .. code:: python
+    .. code-block:: python
 
         cfu.disp_array(edof, fmt=".0f", headers=["Element", "DOF1", "DOF2", "DOF3", "DOF4"])
 
     displays the following output in a console
 
-    .. code:: python
+    .. code-block:: python
 
         +-----------+--------+--------+--------+
         |   Element |   DOF1 |   DOF2 |   DOF3 |

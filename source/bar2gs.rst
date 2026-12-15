@@ -35,7 +35,7 @@ bar2gs
 
     .. only:: matlab
 
-         .. code:: matlab
+         .. code-block:: matlab
 
               [es, Qx] = bar2gs(ex, ey, ep, ed)
               [es, Qx, edi] = bar2gs(ex, ey, ep, ed, n)

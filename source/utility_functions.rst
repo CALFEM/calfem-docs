@@ -9,7 +9,7 @@
 
         To use these functions in Python the ``utils`` module needs to be imported, which can be done with the following statement:
 
-        .. code:: python
+        .. code-block:: python
 
             import calfem.utils as cfu
 

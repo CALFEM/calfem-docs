@@ -100,7 +100,7 @@ exs_bar2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Ke1
 
@@ -129,7 +129,7 @@ exs_bar2
 
         .. tab:: Code
 
-            .. code:: python
+            .. code-block:: python
 
                 K = cfc.assem(edof[0, :], K, Ke1)
                 K = cfc.assem(edof[1, :], K, Ke2)
@@ -140,7 +140,7 @@ exs_bar2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Stiffness matrix K (N/m):
 
@@ -173,7 +173,7 @@ exs_bar2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Displacements a (m):
 
@@ -207,7 +207,7 @@ exs_bar2
 
         .. tab:: Code
 
-            .. code:: python
+            .. code-block:: python
 
                 ed1 = cfc.extract_ed(edof[0, :], a)
                 ed2 = cfc.extract_ed(edof[1, :], a)
@@ -228,7 +228,7 @@ exs_bar2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Element normal forces (N):
 

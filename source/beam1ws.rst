@@ -36,7 +36,7 @@ beam1ws
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             es = beam1ws(ex, ep, ed)
             es = beam1ws(ex, ep, ed, eq)

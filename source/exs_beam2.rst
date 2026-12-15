@@ -98,7 +98,7 @@ exs_beam2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 # Load vector f
 
@@ -174,7 +174,7 @@ exs_beam2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 +-------------+
                 |           a |
@@ -241,7 +241,7 @@ exs_beam2
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## es1
 

@@ -23,7 +23,7 @@ platrs
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es,et]=platrs(ex,ey,ep,D,ed)
 

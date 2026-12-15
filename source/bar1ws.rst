@@ -34,7 +34,7 @@ bar1ws
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             es = bar1ws(ex, ep, ed)
             es = bar1ws(ex, ep, ed, eq)

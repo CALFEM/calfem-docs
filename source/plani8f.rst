@@ -11,7 +11,7 @@ plani8f
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         ef = plani8f(ex, ey, ep, es)
 

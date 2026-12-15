@@ -24,7 +24,7 @@ plants
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es, et] = plants(ex, ey, ep, D, ed)
 

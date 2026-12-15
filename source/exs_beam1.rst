@@ -89,7 +89,7 @@ exs_beam1
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Ke1
 
@@ -129,7 +129,7 @@ exs_beam1
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 +-------------+
                 |           a |
@@ -180,7 +180,7 @@ exs_beam1
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## es1
 

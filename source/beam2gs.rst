@@ -36,7 +36,7 @@ beam2gs
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             [es, Qx] = beam2gs(ex, ey, ep, ed, Qx)
             [es, Qx] = beam2gs(ex, ey, ep, ed, Qx, eq)

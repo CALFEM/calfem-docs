@@ -23,7 +23,7 @@ plantcs
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         [es, et] = plantcs(ex, ey, ep, ed)
 

@@ -22,7 +22,7 @@ eldraw2
 
     .. only:: matlab
 
-        .. code:: matlab
+        .. code-block:: matlab
 
             eldraw2(Ex, Ey)
             eldraw2(Ex, Ey, plotpar)

@@ -11,7 +11,7 @@ plani4f
 
 :Syntax:
 
-    .. code:: matlab
+    .. code-block:: matlab
 
         ef = plani4f(ex, ey, ep, es)
 

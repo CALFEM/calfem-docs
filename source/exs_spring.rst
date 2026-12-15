@@ -99,7 +99,7 @@ exs_spring
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Ke1
 
@@ -122,7 +122,7 @@ exs_spring
 
         .. tab:: Code
 
-            .. code:: python
+            .. code-block:: python
 
                 cfc.assem(edof[0, :], K, Ke1)   # assemble element stiffness matrix 1
                 cfc.assem(edof[1, :], K, Ke2)   # assemble element stiffness matrix 2
@@ -133,7 +133,7 @@ exs_spring
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Stiffness matrix K (N/m):
 
@@ -162,7 +162,7 @@ exs_spring
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Displacements a (m):
 
@@ -200,7 +200,7 @@ exs_spring
 
         .. tab:: Output
 
-            .. code::
+            .. code-block:: none
 
                 ## Element forces (N):
 
