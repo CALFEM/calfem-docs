@@ -85,11 +85,21 @@ eldraw2
 
     Default is solid black lines with circles at nodes.
 
-    Element numbers can be displayed at the center of the element if a column vector :code:`elnum` with the element numbers is supplied. This column vector can be derived from the element topology matrix :code:`Edof`:
+    Element numbers can be displayed at the center of the element if a column vector :code:`elnum` with the element numbers is supplied.
 
-    :code:`elnum = \texttt{Edof}(:,1)`
+    .. only:: matlab
 
-    i.e. the first column of the topology matrix.
+        This column vector can be derived from the element topology matrix :code:`Edof`:
+
+        :code:`elnum = Edof(:,1)`
+
+        i.e. the first column of the topology matrix.
+
+    .. only:: python
+
+        The topology matrix :code:`edof` contains only degrees of freedom, so the element numbers are created directly, e.g.
+
+        :code:`elnum = np.arange(1, edof.shape[0] + 1)`
 
 :Limitations:
 

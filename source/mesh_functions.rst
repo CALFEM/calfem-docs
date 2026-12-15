@@ -172,7 +172,7 @@ In the same way markers can be added to surfaces as well.
 Extracting DOFs defined by markers
 ----------------------------------
 
-To extract the DOFs defined by the marker we use the `bdofs`` dictionary
+To extract the DOFs defined by the marker we use the `bdofs` dictionary
 returned when the mesh was created by the `.create()`` method. If we
 print the bdofs dictionary we get the following output:
 

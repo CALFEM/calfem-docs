@@ -23,7 +23,6 @@ solveq
         .. code-block:: matlab
 
             a = solveq(K, f)
-            a = solveq(K, f, bcP, bc)
             [a, r] = solveq(K, f, bc)
 
     .. only:: python
@@ -31,7 +30,7 @@ solveq
         .. code-block:: python
 
             a = cfc.solveq(K, f)
-            a = cfc.solveq(K, f, bcPrescr, bcVal)
+            a, r = cfc.solveq(K, f, bcPrescr)
             a, r = cfc.solveq(K, f, bcPrescr, bcVal)
 
 :Description:
@@ -72,7 +71,7 @@ solveq
 
         If some values of :math:`\mathbf{a}` are to be prescribed, the row number and the corresponding values are given in the boundary condition matrices
 
-        :code:`bcPresc`:math:`= \left[
+        :code:`bcPrescr`:math:`= \left[
         \begin{array}{c}
         dof_1 \\
         dof_2 \\
@@ -90,9 +89,9 @@ solveq
         \end{array}
         \right]`
 
-        where :code:`bcPresc` contains the row numbers and :code:`bcVal` the corresponding prescribed values. If :code:`bcVal` is omitted, all prescribed values are assumed to be 0.
+        where :code:`bcPrescr` contains the row numbers and :code:`bcVal` the corresponding prescribed values. If :code:`bcVal` is omitted, all prescribed values are assumed to be 0.
 
-    If ``r`` is given in the function, support forces are computed according to
+    When boundary conditions are given, the support forces :code:`r` can also be returned. They are computed according to
 
-    :code:`\mathbf{r}`:math:`= \mathbf{K}\;\mathbf{a} - \mathbf{f}`
+    :code:`r`:math:`= \mathbf{K}\;\mathbf{a} - \mathbf{f}`
 

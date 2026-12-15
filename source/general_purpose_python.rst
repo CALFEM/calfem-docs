@@ -95,8 +95,10 @@
 
         These are IPython magic commands.
 
-    ...
-    ^^^
+    \\
+    ^^
+
+    .. index:: line continuation
 
     :Purpose:
 
@@ -106,11 +108,17 @@
 
         .. code-block:: python
 
-            ...
+            total = a + b + \
+                    c
+
+            total = (a + b +
+                     c)
 
     :Description:
 
-        In Python, :code:`...` is used as an Ellipsis object or for line continuation in some contexts (e.g., multi-line lambdas or function definitions). For line continuation, use the backslash :code:`\\` or parentheses.
+        A statement continues on the next line when the line ends with a backslash ``\``. Inside parentheses, brackets and braces no marker is needed, which is usually the clearer choice.
+
+        Unlike MATLAB, :code:`...` does not continue a line in Python. It is the :code:`Ellipsis` object.
 
     :Note:
 

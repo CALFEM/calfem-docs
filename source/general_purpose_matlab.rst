@@ -181,7 +181,7 @@
 
     :Description:
 
-        An arbitrary text can be written after the symbol :code:`\%`.
+        An arbitrary text can be written after the symbol :code:`%`.
 
     .. Note::
 
@@ -446,7 +446,7 @@
             * - :code:`format short`
               - 5 digit scaled fix point
               - :code:`3.1416`
-            * - :code:`format short`
+            * - :code:`format long`
               - 16 digit scaled fix point
               - :code:`3.141592653589793`
             * - :code:`format short e`
