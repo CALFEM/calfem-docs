@@ -3,6 +3,10 @@
 Usage (needs numpy/scipy/matplotlib; point PYTHONPATH at the calfem-python src):
 
     PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py source
+
+The exit code is 1 when a page shows Python syntax for a function that
+calfem-python does not export, so the script can run in CI. Functions without
+a page are only listed.
 """
 import importlib, inspect, re, sys
 from pathlib import Path
@@ -27,12 +31,15 @@ for g in GROUPS:
         documented[page] = g
 
 print("\nDocumented but not exported by calfem-python:")
+broken = []
 for page, g in documented.items():
     names = PAGE_FUNCS.get(page, [page])
     if not all(n in exported for n in names):
         text = (src / f"{page}.rst").read_text(encoding="utf-8")
         shows_python = bool(re.search(r"code(-block)?::\s*python|cf[cvu]\.\w+\(", text))
         print(f"  {g:20s} {page:12s} {'SHOWS PYTHON SYNTAX' if shows_python else 'matlab syntax only'}")
+        if shows_python:
+            broken.append(page)
 
 core = importlib.import_module("calfem.core")
 pub = sorted(n for n in dir(core) if not n.startswith("_")
@@ -40,3 +47,5 @@ pub = sorted(n for n in dir(core) if not n.startswith("_")
 covered = set(documented) | {n for v in PAGE_FUNCS.values() for n in v}
 print(f"\ncalfem.core public functions ({len(pub)}) without a function page:")
 print(" ", [n for n in pub if n not in covered])
+print(f"\nPages with Python syntax for a missing function: {len(broken)}")
+sys.exit(1 if broken else 0)

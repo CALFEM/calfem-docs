@@ -1,0 +1,70 @@
+# Build both manuals and run the review checks (review/findings.md, step 8).
+#
+# build:  style rules, both HTML manuals with warnings as errors, and the
+#         Python/MATLAB parity scan of the built HTML.
+# checks: the documentation against calfem-python: call syntax, exported
+#         functions, the example pages (run and compared with their printed
+#         output) and the theory formulas.
+
+name: docs
+
+on:
+  push:
+    branches: [main, develop, "review/**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      calfem_ref:
+        description: calfem-python branch or tag to check against
+        default: develop
+
+env:
+  CALFEM_PYTHON_REF: ${{ github.event.inputs.calfem_ref || 'develop' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install Sphinx and extensions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt beautifulsoup4
+      - name: Style rules (review/style.md)
+        run: python -I review/scripts/style_check.py source
+      - name: Python manual (HTML, nitpicky, warnings are errors)
+        run: sphinx-build -W --keep-going -n -E -b html source build/python -c source/conf_python -t python
+      - name: MATLAB manual (HTML, nitpicky, warnings are errors)
+        run: sphinx-build -W --keep-going -n -E -b html source build/matlab -c source/conf_matlab -t matlab
+      - name: Python/MATLAB parity of the built manuals
+        run: python review/scripts/parity_check.py build/python build/matlab
+
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: System libraries for gmsh
+        run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1
+      - name: Install calfem-python (${{ env.CALFEM_PYTHON_REF }})
+        run: |
+          python -m pip install --upgrade pip
+          pip install "calfem-python @ git+https://github.com/CALFEM/calfem-python@${CALFEM_PYTHON_REF}"
+      - name: Syntax sections against the calfem-python signatures
+        run: python review/scripts/signature_check.py source
+      - name: Documented functions are exported by calfem-python
+        run: python review/scripts/api_check.py source
+      - name: Run the example pages and compare the printed output
+        run: python review/scripts/run_examples.py
+      - name: Theory formulas against calfem-python
+        run: python review/scripts/theory_check.py

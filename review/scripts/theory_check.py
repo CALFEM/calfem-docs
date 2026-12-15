@@ -1429,21 +1429,47 @@ def ml_platrs():
 
 
 # ---------------------------------------------------------------- main
+# Failures caused by known calfem-python bugs (review/findings.md, Step 5
+# library findings). They are reported but do not fail the run; remove an
+# entry when the library is fixed.
+KNOWN_LIBRARY_BUGS = (
+    'flw3i8e n=1',          # n=1 not implemented (returns None)
+    'flw3i8e Ke n=3',       # wrong Gauss points for n=3
+    'flw3i8e fe n=3',
+    'flw3i8s eci n=3',
+    'plantf ef (6 stress',  # Python plantf accepts only 3 or 4 stress components
+)
+
+
 def main():
+    import os
     names = sys.argv[1:] or list(CHECKS)
+    if not os.environ.get('CALFEM_ML_MAT') and not sys.argv[1:]:
+        skipped = [n for n in names if n.startswith('ml_')]
+        names = [n for n in names if not n.startswith('ml_')]
+        print(f'CALFEM_ML_MAT not set: skipping the MATLAB-only checks {skipped}')
     for name in names:
         try:
             CHECKS[name]()
         except Exception as exc:  # report and continue
             RESULTS.append((name, False, f'{type(exc).__name__}: {exc}'))
             traceback.print_exc(limit=1)
+    known = lambda label: label.startswith(KNOWN_LIBRARY_BUGS)
     bad = [r for r in RESULTS if not r[1]]
     for label, ok, info in RESULTS:
-        print(f"{'ok  ' if ok else 'FAIL'} {label:32s} {info}")
-    print(f'\n{len(RESULTS) - len(bad)}/{len(RESULTS)} agree')
+        tag = 'ok  ' if ok else ('KNOWN' if known(label) else 'FAIL')
+        print(f"{tag} {label:32s} {info}")
+    unexpected = [r for r in bad if not known(r[0])]
+    fixed = [k for k in KNOWN_LIBRARY_BUGS if not any(r[0].startswith(k) for r in bad)
+             and any(r[0].startswith(k) for r in RESULTS)]
+    print(f'\n{len(RESULTS) - len(bad)}/{len(RESULTS)} agree, '
+          f'{len(bad) - len(unexpected)} known library bugs, {len(unexpected)} unexpected failures')
+    if fixed:
+        print('known bugs that now pass (remove from KNOWN_LIBRARY_BUGS):', fixed)
     for k, v in ORDERS.items():
         print('point order', k, v)
+    return 1 if unexpected else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

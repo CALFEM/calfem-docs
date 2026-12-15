@@ -161,3 +161,39 @@ available:
 ```powershell
 rsvg-convert --version
 ```
+
+## Checks
+
+The scripts in `review/scripts/` check the manuals; GitHub Actions runs them
+on every push and pull request (`.github/workflows/docs.yml`). To run them
+locally, from the repository root:
+
+```powershell
+# style rules (review/style.md); exit code 1 on any violation
+python -I review/scripts/style_check.py source
+
+# both manuals as HTML, nitpicky, warnings as errors
+sphinx-build -W --keep-going -n -E -b html source build/python -c source/conf_python -t python
+sphinx-build -W --keep-going -n -E -b html source build/matlab -c source/conf_matlab -t matlab
+
+# wrong-language text in the built HTML (needs beautifulsoup4)
+python review/scripts/parity_check.py build/python build/matlab
+```
+
+The remaining checks compare the manual with calfem-python. They need an
+environment with calfem-python (and NumPy, SciPy, Matplotlib) installed, or
+`PYTHONPATH` pointing at a calfem-python checkout's `src` directory:
+
+```powershell
+$env:MPLBACKEND = "Agg"; $env:PYTHONIOENCODING = "utf-8"
+python review/scripts/signature_check.py source   # Syntax sections vs signatures
+python review/scripts/api_check.py source         # documented functions exist
+python review/scripts/run_examples.py             # run the example pages, compare output
+python review/scripts/theory_check.py             # Theory formulas vs the code
+```
+
+`theory_check.py` lists known calfem-python bugs as `KNOWN` without failing.
+Its MATLAB-only checks run when `CALFEM_ML_MAT` points to a `.mat` file with
+MATLAB results; `signature_check.py` also checks the MATLAB syntax when given
+the calfem-matlab `fem` directory as a second argument.
+`run_examples_ml.py` runs the MATLAB example pages (needs MATLAB).

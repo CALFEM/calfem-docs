@@ -3,7 +3,10 @@
 Usage (Python side needs numpy/scipy/matplotlib):
 
     PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/signature_check.py \
-        source <calfem-matlab-dir> [-v]
+        source [<calfem-matlab-dir>] [-v]
+
+Without the MATLAB directory only the Python side is checked. The exit code
+is 1 when any Python issue is found, so the script can run in CI.
 
 For every documented call line:
   Python  - function exists in the module behind the alias (cfc, cfv, cfu, ...)
@@ -20,7 +23,9 @@ import ast, importlib, inspect, re, sys, textwrap
 from collections import defaultdict
 from pathlib import Path
 
-src, mdir = Path(sys.argv[1]), Path(sys.argv[2])
+pos = [a for a in sys.argv[1:] if not a.startswith("-")]
+src = Path(pos[0])
+mdir = Path(pos[1]) if len(pos) > 1 else None
 verbose = "-v" in sys.argv
 SKIP_PAGES = {"general_purpose_python", "general_purpose_matlab", "matrix_functions", "statements"}
 ALIASES = {"cfc": "calfem.core", "cfv": "calfem.vis_mpl", "cfu": "calfem.utils",
@@ -163,11 +168,11 @@ for (lang, key), uses in sorted(doc.items()):
 
 # ---- MATLAB ---------------------------------------------------------------
 mfiles = {}
-for f in mdir.rglob("*.m"):
+for f in (mdir.rglob("*.m") if mdir else ()):
     mfiles.setdefault(f.stem, f)
 FUNC = re.compile(r"^\s*function\s+(?:(\[[^\]]*\]|\w+)\s*=\s*)?(\w+)\s*(?:\(([^)]*)\))?", re.M)
 for (lang, name), uses in sorted(doc.items()):
-    if lang != "matlab":
+    if lang != "matlab" or mdir is None:
         continue
     where0 = f"{uses[0][0]}:{uses[0][1]}"
     f = mfiles.get(name)
@@ -202,10 +207,17 @@ for (lang, name), uses in sorted(doc.items()):
 documented_ml = {n for (l, n) in doc if l == "matlab"}
 print(f"Documented call lines: python {sum(len(v) for (l, _), v in doc.items() if l == 'python')}, "
       f"matlab {sum(len(v) for (l, _), v in doc.items() if l == 'matlab')}")
-print(f"MATLAB .m files without a documented syntax: {sorted(set(mfiles) - documented_ml)}\n")
+if mdir:
+    print(f"MATLAB .m files without a documented syntax: {sorted(set(mfiles) - documented_ml)}\n")
+else:
+    print("MATLAB side not checked (no calfem-matlab directory given)\n")
 for cat in sorted(issues):
     print(f"== {cat}: {len(issues[cat])}")
     for t in issues[cat] if verbose else issues[cat][:6]:
         print(f"   {t}")
     if not verbose and len(issues[cat]) > 6:
         print(f"   ... {len(issues[cat]) - 6} more (-v)")
+
+py_issues = sum(len(v) for c, v in issues.items() if c.startswith("PY"))
+print(f"\nPython issues: {py_issues}")
+sys.exit(1 if py_issues else 0)

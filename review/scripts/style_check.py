@@ -36,6 +36,7 @@ RULES = {
     "M1": "LaTeX inside :code:",
     "M2": "bold matrix written {\\mathbf{X}}, \\bf, or \\boldsymbol on a Latin letter",
     "R1": ":func: role (resolves to nothing; use :ref:)",
+    "R2": "single backticks (default role); use ``code`` or :code:`code`",
     "T1": "terminology (see style.md section 9)",
 }
 ORDER = ["Purpose", "Syntax", "Description", "Theory", "Limitations", "Example", "Examples", "Figures", "Note", "See also"]
@@ -174,6 +175,10 @@ for p in sorted(Path(args.src).glob("*.rst")):
             hit("M2", rel, i, mm.group(0))
         for mm in re.finditer(r":func:`[^`]+`", l):
             hit("R1", rel, i, mm.group(0))
+        if i not in literal:
+            bare = re.sub(r":[\w:+-]+:`[^`]*`|``[^`]*``", " ", l)  # roles and inline literals
+            for mm in re.finditer(r"`[^`]+`(?!_)", bare):
+                hit("R2", rel, i, mm.group(0))
         if i not in literal and not re.match(r"^\s+(single|pair):", l):  # index entries are search terms
             prose = re.sub(r":\w+:`[^`]*`|``[^`]*``|`[^`]*`_?", " ", l)
             for pat, pref in TERMS:

@@ -1,8 +1,3 @@
-.. CALFEM - A Finite Element Toolbox documentation master file, created by
-   sphinx-quickstart on Tue May 13 13:56:24 2025.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
-
 .. only:: python
 
    .. The title is shown in the site header; on this page it is hidden

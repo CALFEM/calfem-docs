@@ -39,11 +39,11 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | B3 | H | LaTeX preamble (`conf_python/conf.py`, `conf_matlab/conf.py`) | **The PDF build is broken while reporting success.** xelatex stops with `! TeX capacity exceeded [input stack size=10000]` at the first table (`\sphinxhline` → `\color@sphinxTableRowColor`, the "Groups of functions" table in `introduction.rst`). Output is 4 pages (Python) and 7 pages (MATLAB), and `make latexpdf` still exits 0. This is most likely a preamble macro or package interaction (`xcolor` / `tcolorbox` loaded after Sphinx's table colouring). PDF output was turned off on Read the Docs in commit `59217fd`. **Resolution:** Caused by Sphinx 8.1.3's default `colorrows` table style with LaTeX 2026-06 (it fails even with the custom preamble removed). Set `latex_table_style = ['booktabs']` in both configs. `make-python.bat`/`make-matlab.bat` now scan the LaTeX log for `!` errors after `latexpdf` and exit 1, because Sphinx's Windows `latex\make.bat` swallows latexmk's exit code. | fixed |
 | B4 | M | `conf_matlab/conf.py:159-161` | The MATLAB `latex_documents` setting still writes `calfem-python.tex`, titled **"CALFEM for Python"**. **Resolution:** Now `calfem-matlab.tex`, titled "CALFEM for MATLAB". | fixed |
 | B5 | M | `conf_python/conf.py` vs `conf_matlab/conf.py` vs `index.rst` | The author lists differ. Python and `index.rst` name 15 people. MATLAB names 11; Carlsson, Heyden, A. Olsson, Peterson and Serrano are missing. Decision: the 15 names everywhere; `conf_matlab` now has the same list. | fixed |
-| B6 | L | LaTeX preamble | fancyhdr warning: the `E` footer option is used without the `twoside` option. | open |
+| B6 | L | LaTeX preamble | fancyhdr warning: the `E` footer option is used without the `twoside` option. | fixed (step 8: one-sided `[R]`/`[L]` specifiers; the header now shows the chapter, it was empty) |
 | T1 | H | `exd_beam2_m.rst:112,118`, `tests/test_exd_beam2_m.py:60` | The example runs `k, m, c = cfc.beam2de(Ex[i], Ey[i], epv)` with a 4-value `ep`, so `beam2de` returns only `Ke, Me` and the example raises `ValueError`. Fix: unpack two values, or pass a 6-value `ep` with damping `a, b`. The MATLAB `_ml` version should be checked too. Fixed in Step 6: `k, m = cfc.beam2de(...)`; MATLAB always returns `Ce`, so its page is correct. | fixed |
-| T2 | L | `tests/test_exs_flw_diff2.py` | The script prints Unicode superscripts (`⁻`, `²`) and crashes on a cp1252 Windows console. It passes with `PYTHONIOENCODING=utf-8`. | open |
+| T2 | L | `tests/test_exs_flw_diff2.py` | The script prints Unicode superscripts (`⁻`, `²`) and crashes on a cp1252 Windows console. It passes with `PYTHONIOENCODING=utf-8`. | fixed (step 8: `tests/` removed, E16) |
 | T3 | M | `tests/` | The tests contain **no assertions**: they only show that the example code runs, not that the printed results match the manual. Address this in Step 6. Step 6: `review/scripts/run_examples.py` runs the pages themselves and compares the printed output. | fixed |
-| T4 | L | `README.md`, `requirements.txt` | Nothing documents how to run the tests. `sphinx-env` has neither numpy nor calfem. | open |
+| T4 | L | `README.md`, `requirements.txt` | Nothing documents how to run the tests. `sphinx-env` has neither numpy nor calfem. | fixed (step 8: README section "Checks") |
 | T5 | M | `exn_bar2g`, `exn_beam2g`, `exn_beam2g_b` | These three examples have no tests. Covered by `run_examples.py`. | fixed |
 | L1 | M | calfem-python `core.py` `beam2de` (~L2401) | *(Library, not the docs.)* Leftover debug `print("E, A, I, m, a, b, L")` statements. Any `ep` size other than 4 or 6 raises `UnboundLocalError` instead of a clear error. | open |
 
@@ -73,7 +73,7 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | S4 | H | 18 pages, see below | The Python manual includes pages for functions that calfem-python doesn't provide, with MATLAB syntax only and no note saying so: `planre planrs plantce plantcs plani4f plani8e plani8s plani8f soli8f platrs dyna2 dyna2f fft freqresp ifft ritz spectra sweep`. **Decision needed:** hide them in the Python manual, or keep them with a "MATLAB only" note. **Resolution:** Decision: keep the pages with a note. `source/_snippets/matlab_only.rst` (shown only with `only:: python`) is included under the heading of all 19 pages: the 18 listed here except `fft`/`ifft`, plus `mises`, `dmises`, `elprinc2`. `fft`/`ifft` get a dedicated note pointing to `numpy.fft.fft`/`ifft`. | fixed |
 | S5 | M | `fft.rst` vs `ifft.rst` | `ifft` is wrapped in `only:: matlab` but `fft` is not. The Python manual therefore shows `fft` (MATLAB syntax, not in calfem-python) without `ifft`. The S4 decision covers this. **Resolution:** `ifft` is no longer wrapped in `only:: matlab`, so it appears in both manuals. The `dyna2f` See-also list is merged into one. | fixed |
 | S6 | M | calfem-python `core.py` | Public `calfem.core` functions with no page: **`coord_extract`**, **`extract_eldisp`** (documented only under its alias `extract_ed`), **`spsolveq`**, **`effmises`**, **`stress2nodal`**, **`beam2crd`**, **`create_dofs`/`createdofs`**, `dof_hash`, `enable/disable_friendly_errors`, `easy_on/off`. Internal helpers such as `error`, `info`, `user_warning`, `check_length`, `check_list_array`, `c_mul`, `beam2crd_old`, `dofHash` and `extractEldisp` are public but probably shouldn't be (library question). `coordxtr` exists only in `core_compat`; check which name the Python manual should use. | question |
-| S7 | M | function pages | The section order varies (see table below). `dyna2` has no `:Purpose:`. 6 system pages have an `:Example:` and the other 15 don't. `mises`/`dmises` use `:Note:`. Field headings are written inconsistently: `:Purpose:` followed by an indented body vs a body on the next line, and some pages repeat the section per language. | open |
+| S7 | M | function pages | The section order varies (see table below). `dyna2` has no `:Purpose:`. 6 system pages have an `:Example:` and the other 15 don't. `mises`/`dmises` use `:Note:`. Field headings are written inconsistently: `:Purpose:` followed by an indented body vs a body on the next line, and some pages repeat the section per language. | partly fixed: field order and names are enforced by P4/P7 in CI; `dyna2` has `:Purpose:`. Open: 12 system pages have no `:Example:` (S7b) |
 | S8 | M | examples | `exd_beam2_b/t/tr` (and their `_ml` versions) have no `:Example:` section, but `exd_beam2_m` does. **Resolution:** P5: an `:Example:` field was added before the example code, as in `exd_beam2_m`. | fixed |
 | S9 | L | 24 files | Mixed `.. code::` (54 files) and `.. code-block::` (95 files) directives, 24 files use both. Pick one. Note that some MATLAB-syntax blocks sit in pages that are shared by both manuals. **Resolution:** C1/C2: everything is now `.. code-block::` with a language. | fixed |
 | S10 | L | `exn_*` | The three nonlinear examples are Python-only. That is probably intentional, but `examples.rst` doesn't say so. Step 3: the legacy MATLAB manual (`Manual_Full.tex`) has MATLAB versions of all three, plus `exn_bar2m` (material nonlinearity, no Python version). See P8. | wontfix (see P8) |
@@ -142,7 +142,7 @@ At the end, both PDFs were built through the batch files.
 | X3 | M | `general_purpose_python.rst:97` | It says `...` is used "for line continuation in some contexts (e.g., multi-line lambdas or function definitions)". That is wrong: in Python, `...` is the `Ellipsis` literal and never continues a line. **Resolution:** Replaced with a correct `\` entry: a trailing backslash continues a line, as does an open bracket (`7922019`). | fixed |
 | X4 | L | `exs_flw_diff2_ml.rst:4-6` | `:Purpose:` and `:Description:` have their text on the same line, unlike the Python twin. | fixed |
 | X5 | M | `general_purpose_matlab.rst` (`format` table) | The table lists `format short` twice; the second row (16 digits, `3.141592653589793`) should be `format long`. **Resolution:** Second row is now `format long` (`7922019`). | fixed |
-| X6 | L | `mesh_functions.rst` | Broken markup: `` `bdofs`` `` (mismatched backticks). The page uses single backticks (the default role) for code everywhere, instead of `:code:` or double backticks. **Resolution:** Backticks fixed (`7922019`). The default-role style remains (low priority). | fixed |
+| X6 | L | `mesh_functions.rst` | Broken markup: `` `bdofs`` `` (mismatched backticks). The page uses single backticks (the default role) for code everywhere, instead of `:code:` or double backticks. **Resolution:** Backticks fixed (`7922019`). Step 8: the 37 default-role uses are now ``literals``, and style rule R2 rejects single backticks. | fixed |
 
 ### Decisions (2026-12-15)
 
@@ -243,7 +243,7 @@ Run with:
 
 | ID | Sev | Where | Finding | Status |
 |----|-----|-------|---------|--------|
-| E16 | M | `tests/` | The test scripts are copies of the page code and had drifted from it (they kept the broken `step2` lines commented out). `run_examples.py` makes them redundant; proposal for Step 8: run `run_examples.py` in CI and remove `tests/`. | open |
+| E16 | M | `tests/` | The test scripts are copies of the page code and had drifted from it (they kept the broken `step2` lines commented out). `run_examples.py` makes them redundant; proposal for Step 8: run `run_examples.py` in CI and remove `tests/`. | fixed (step 8: `tests/` removed; `run_examples.py` runs in CI) |
 | L3 | M | calfem-python `core.py` `step2` | *(Library.)* `dofhist` is filled only when `times` is given: the `if ndofs:` block sits inside `elif sa==2`. Without `times`, the history of the DOFs in `dofs` stays zero. The examples pass `times`, so they are not affected. | open |
 
 ## Step 3: Python/MATLAB parity
@@ -375,5 +375,46 @@ Run with:
 
 | ID | Sev | Where | Finding | Status |
 |----|-----|-------|---------|--------|
-| R8 | L | function pages | No function page points to an example that uses it. A short "Used in" line, generated from the example code, would close the loop (step 8). | open |
-| R9 | L | PDF | Figures were not checked in the PDF in this step. | open |
+| R8 | L | function pages | No function page points to an example that uses it. A short "Used in" line, generated from the example code, would close the loop (step 8). | fixed (step 8: `_ext/used_in_examples.py`) |
+| R9 | L | PDF | Figures were not checked in the PDF in this step. | fixed (step 8: checked, see R10) |
+
+---
+
+## Step 8: Batch fixes and CI
+
+### CI
+
+`.github/workflows/docs.yml` runs on pushes to `main`, `develop` and
+`review/**`, on pull requests and by hand (with a choice of calfem-python
+branch). The `build` job:
+
+* runs `style_check.py` (all rules, including the new R2);
+* builds both HTML manuals with `-W --keep-going -n` (warnings are errors);
+* runs `parity_check.py` on the built HTML.
+
+The `checks` job installs calfem-python from GitHub (`develop` by default) and runs:
+
+* `signature_check.py` (Python side; exit 1 on any Python issue);
+* `api_check.py` (exit 1 when a page shows Python syntax for a missing function);
+* `run_examples.py`;
+* `theory_check.py`. Known library bugs print as `KNOWN` and don't fail the run; the MATLAB-only checks are skipped without `CALFEM_ML_MAT`.
+
+The PDF and the MATLAB checks are not in CI: they need LaTeX fonts and MATLAB. They were run locally.
+Every step passes locally on `develop`.
+
+### Fixed
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| CI1 | M | review scripts | `signature_check.py` required the MATLAB directory, and `api_check.py`/`theory_check.py` always exited 0. Now the MATLAB directory is optional, and both exit 1 on real failures. `theory_check.py` has a `KNOWN_LIBRARY_BUGS` list and says when an entry starts passing. | fixed |
+| CI2 | M | `source/_ext/used_in_examples.py` | R8: each function page gets a "Used in" field after Syntax that links the examples calling it, in chapter order. It is generated from the example code of the manual being built. 28 functions in the Python manual and 26 in the MATLAB manual get one; it also appears in the PDF. | fixed |
+| CI3 | L | `README.md` | How to run the checks locally. | fixed |
+
+### Open
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| R10 | L | PDF | The 12 × 12 matrices on `beam3e` run into the right margin. A field heading can end up alone at the bottom of a page (`flw2i8e` Syntax, p. 37). | open |
+| S7b | L | 12 system pages | No `:Example:` section: `assem`, `coordxtr`, `eigen`, `solveq`, `statcon`, `dyna2`, `fft`, `gfunc`, `ifft`, `ritz`, `step1`, `step2`. | open |
+
+Library findings L1–L3 and the Step 5 library list, and the S6 question about undocumented calfem-python functions, are for the calfem-python maintainers.

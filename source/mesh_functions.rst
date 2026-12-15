@@ -27,9 +27,9 @@ The following sections describe these steps.
 Defining geometry
 -----------------
 
-Geometry in CALFEM is defined using a `Geometry`-object. This object will hold all points, lines and surfaces that is ised to describe the geometry. The `Geometry`-object is also what is passed to the mesh generation routines as input. In the following example we will define a simple triangular geometry and create a mesh from it.
+Geometry in CALFEM is defined using a ``Geometry``-object. This object will hold all points, lines and surfaces that is ised to describe the geometry. The ``Geometry``-object is also what is passed to the mesh generation routines as input. In the following example we will define a simple triangular geometry and create a mesh from it.
 
-A **Geometry**-object, `g`, is created with the following statement:
+A **Geometry**-object, ``g``, is created with the following statement:
 
 .. code-block:: python
 
@@ -43,7 +43,7 @@ Using this object we will defin the geometry of our model. The first step is to 
     g.point([5.0, 0.0]) # point 1
     g.point([2.5, 4.0]) # point 2
 
-The points are connected together with line elements using the `.line()` method of the **Geometry**-object. It also possible to create splines as well using the `.spline()` method. The following code defines the three lines that make up the triangle:
+The points are connected together with line elements using the ``.line()`` method of the **Geometry**-object. It also possible to create splines as well using the ``.spline()`` method. The following code defines the three lines that make up the triangle:
 
 .. code-block:: python
 
@@ -51,13 +51,13 @@ The points are connected together with line elements using the `.line()` method 
     g.line([1, 2]) # line 1
     g.line([2, 0]) # line 2
 
-Finally we create the surface by defining what lines make up the surface using the `.surface()` method of the **Geometry**-object:
+Finally we create the surface by defining what lines make up the surface using the ``.surface()`` method of the **Geometry**-object:
 
 .. code-block:: python
 
     g.surface([0, 1, 2])
 
-To display our geometry, we use the `calfem.vis_mpl` module:
+To display our geometry, we use the ``calfem.vis_mpl`` module:
 
 .. code-block:: python
 
@@ -71,7 +71,7 @@ Running this example will show the following geometry with the three points and 
 Creating a mesh
 ---------------
 
-To create a mesh we need to create a `GmshMesh` object and initialize this
+To create a mesh we need to create a ``GmshMesh`` object and initialize this
 with our geometry as shown in the following code:
 
 .. code-block:: python
@@ -86,7 +86,7 @@ Next, we need to set some desired properties on our mesh:
     mesh.dofs_per_node = 1     # Degrees of freedom per node
     mesh.el_size_factor = 0.15 # Element size Factor
 
-The `el_type` property determines the element used for mesh generation.
+The ``el_type`` property determines the element used for mesh generation.
 Elements that can be generated are:
 
 - 2 - 3 node triangle element
@@ -94,11 +94,11 @@ Elements that can be generated are:
 - 5 - 8 node hexahedron
 - 16 - 8 node second order quadrangle
 
-The `dofs_per_node` defines the number of degrees of freedom for each
-node. `el_size_factor` determines the coarseness of the mesh.
+The ``dofs_per_node`` defines the number of degrees of freedom for each
+node. ``el_size_factor`` determines the coarseness of the mesh.
 
 To generate the mesh and at the same time get the needed data structures
-for use with CALFEM we call the `.create()` method of the mesh object:
+for use with CALFEM we call the ``.create()`` method of the mesh object:
 
 .. code-block:: python
 
@@ -106,15 +106,15 @@ for use with CALFEM we call the `.create()` method of the mesh object:
 
 The returned data structures are:
 
-- `coords` - Element coordinates
-- `edof` - Element topology
-- `dofs` - Degrees of freedom per node
-- `bdofs` - Boundary degrees of freedom. Dictionary containing the DOFs
+- ``coords`` - Element coordinates
+- ``edof`` - Element topology
+- ``dofs`` - Degrees of freedom per node
+- ``bdofs`` - Boundary degrees of freedom. Dictionary containing the DOFs
   for each boundary marker. More on markers in the next section.
-- `elementmarkers` - List of integer markers. Row i contains the marker
+- ``elementmarkers`` - List of integer markers. Row i contains the marker
   of element i. Can be used to determine what region an element is in.
 
-To display the generated mesh we can use the `draw_mesh()` function of
+To display the generated mesh we can use the ``draw_mesh()`` function of
 the calfem.vis module:
 
 .. code-block:: python
@@ -172,8 +172,8 @@ In the same way markers can be added to surfaces as well.
 Extracting DOFs defined by markers
 ----------------------------------
 
-To extract the DOFs defined by the marker we use the `bdofs` dictionary
-returned when the mesh was created by the `.create()`` method. If we
+To extract the DOFs defined by the marker we use the ``bdofs`` dictionary
+returned when the mesh was created by the ``.create()`` method. If we
 print the bdofs dictionary we get the following output:
 
 .. code-block:: text
@@ -182,7 +182,7 @@ print the bdofs dictionary we get the following output:
 
 If we examine the output we see that there is a key, 10, containing the
 DOFs of the number 2 line. We also have the key 20 with a single DOF 2
-in this case. If the `dofs_per_node` property in the mesh generator was
+in this case. If the ``dofs_per_node`` property in the mesh generator was
 set to 2 the marker 20 would have contained 2 integers.
 
 For a more complete example see the XXX example.
@@ -194,7 +194,7 @@ To make a more realistic example of mesh generation we will create a rectangular
 
 .. image:: images/mesh_plate_hole_dimensions.svg
 
-In this example we will also defined the element sizes on the lines of the geometry. The element size is defined as a parameter to the `.line()` method of the `Geometry` object. First we create our `Geometry` object, `g`, and define some variables for the geometry. We also define constants for markers, so they are more easily understood in the code:
+In this example we will also defined the element sizes on the lines of the geometry. The element size is defined as a parameter to the ``.line()`` method of the ``Geometry`` object. First we create our ``Geometry`` object, ``g``, and define some variables for the geometry. We also define constants for markers, so they are more easily understood in the code:
 
 .. code-block:: python
 
@@ -218,7 +218,7 @@ In this example we will also defined the element sizes on the lines of the geome
     edge_element_size = 0.015
     hole_element_size = 0.004
 
-Next, we define our points for the outer rectangle. We also define the element size on the lines of the rectangle using the `el_size` argument.
+Next, we define our points for the outer rectangle. We also define the element size on the lines of the rectangle using the ``el_size`` argument.
 
 .. code-block:: python
 
@@ -227,7 +227,7 @@ Next, we define our points for the outer rectangle. We also define the element s
     g.point([length, height], el_size=edge_element_size)
     g.point([0.0, height], el_size=edge_element_size)
 
-For the hole we need to define a point for the center of the hole and then define a circle using the `.circle()` method of the `Geometry` object. The element size on the circle is defined using the `el_size` argument.
+For the hole we need to define a point for the center of the hole and then define a circle using the ``.circle()`` method of the ``Geometry`` object. The element size on the circle is defined using the ``el_size`` argument.
 
 .. code-block:: python
 
@@ -258,13 +258,13 @@ The hole is defined by circle segments. The circle is defined by the center poin
     g.circle([7, 4, 6], marker=MARKER_HOLE)
     g.circle([6, 4, 5], marker=MARKER_HOLE)
 
-Finally we create the surface by defining what lines make up the surface using the `.surface()` method of the **Geometry**-object. The hole is defined as a hole in the surface by giving the line segments of the hole using the keyword, `holes` in the `.surface()` method. We also give the surface a marker, so we can easily identify the DOFs on the surface later.
+Finally we create the surface by defining what lines make up the surface using the ``.surface()`` method of the **Geometry**-object. The hole is defined as a hole in the surface by giving the line segments of the hole using the keyword, ``holes`` in the ``.surface()`` method. We also give the surface a marker, so we can easily identify the DOFs on the surface later.
 
 .. code-block:: python
 
     g.surface([0, 1, 2, 3], holes=[5, 6, 7, 8], marker=MARKER_PLATE)
 
-To display the geometry we use the `draw_geometry()` function of the `calfem.vis_mpl` module:
+To display the geometry we use the ``draw_geometry()`` function of the ``calfem.vis_mpl`` module:
 
 .. code-block:: python
 
@@ -301,7 +301,7 @@ This will produce the following output:
     Boundary markers: [10, 20, 30, 40, 50]
     Element markers: [100]
 
-To display the geometry and the generated mesh we can use the `draw_mesh()` function of the `calfem.vis_mpl` module:
+To display the geometry and the generated mesh we can use the ``draw_mesh()`` function of the ``calfem.vis_mpl`` module:
 
 .. code-block:: python
 
@@ -320,7 +320,7 @@ This will produce the following mesh with triangular elements:
 
 .. image:: images/mesh_guide2.svg
 
-To apply boundary conditions and loads to a meshed model we need to know what DOFs are defined by the markers we defined on the geometry. The `bdofs` dictionary returned when the mesh was created by the `.create()` method contains this information. The dictionary key is the marker and the value is a list of DOFs defined by that marker. For example, to get the DOFs defined by the hole we can use the following code:
+To apply boundary conditions and loads to a meshed model we need to know what DOFs are defined by the markers we defined on the geometry. The ``bdofs`` dictionary returned when the mesh was created by the ``.create()`` method contains this information. The dictionary key is the marker and the value is a list of DOFs defined by that marker. For example, to get the DOFs defined by the hole we can use the following code:
 
 .. code-block:: python
 

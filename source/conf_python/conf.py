@@ -76,6 +76,8 @@ sys.path.insert(0, os.path.join(source_dir, '_ext'))
 extensions.append('only_language')
 # Inline code naming a documented function links to its page (see _ext/autolink_functions.py).
 extensions.append('autolink_functions')
+# Each function page lists the examples that call it (see _ext/used_in_examples.py).
+extensions.append('used_in_examples')
 
 templates_path = [os.path.join(source_dir, '_templates')]
 
@@ -329,13 +331,12 @@ latex_elements = {
 % Define custom page style
 \fancypagestyle{normal}{
     \fancyhf{}
-    % Headers: Chapter on left even, Section on right odd
-    \fancyhead[LE]{\small\nouppercase{\leftmark}}
-    \fancyhead[RO]{\small\nouppercase{\rightmark}}
+    % One-sided document (extraclassoptions oneside): chapter name on the right
+    \fancyhead[R]{\small\nouppercase{\leftmark}}
     
     % Footers: Page numbers on outer edges
-    \fancyfoot[LE,RO]{\thepage}
-    \fancyfoot[LO,RE]{\sffamily \tiny \copyright\ Structural Mechanics and Solid Mechanics}
+    \fancyfoot[R]{\thepage}
+    \fancyfoot[L]{\sffamily \tiny \copyright\ Structural Mechanics and Solid Mechanics}
     
     \renewcommand{\headrulewidth}{0.4pt}
     \renewcommand{\footrulewidth}{0pt}
@@ -347,8 +348,8 @@ latex_elements = {
 % Override the plain style used by chapter pages
 \fancypagestyle{plain}{
     \fancyhf{}
-    \fancyfoot[LE,RO]{\thepage}
-    \fancyfoot[LO,RE]{\sffamily \tiny \copyright\ Structural Mechanics and Solid Mechanics}
+    \fancyfoot[R]{\thepage}
+    \fancyfoot[L]{\sffamily \tiny \copyright\ Structural Mechanics and Solid Mechanics}
     \renewcommand{\headrulewidth}{0pt}
     \renewcommand{\footrulewidth}{0pt}
 }
