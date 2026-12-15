@@ -156,3 +156,37 @@ Still open: **B5** (author lists).
 * **M1/X2:** fixed.
 
 `style_check.py` reports 0 hits on all rules. Both HTML builds have 0 warnings (also with `-n`), and the PDFs build at 270 (Python) and 246→247 (MATLAB) pages.
+
+---
+
+## Step 4: API against the code
+
+Reference code: calfem-python @ `03bfb42` (local), calfem-matlab @ `d408aad` (2023-01-09, `D:\Users\Jonas\Development\calfem-matlab`).
+Tool: `review/scripts/signature_check.py` (`-v` for every hit). It checks 147 Python and 183 MATLAB syntax lines:
+
+* **Python:** the function exists, the argument count fits the signature, the output count matches the function's `return` statements, and argument names match.
+* **MATLAB:** the `.m` file exists, and the inputs and outputs fit the `function` line.
+
+### Fixed (`cd1c11a`)
+
+| ID | Sev | Where | Finding |
+|---|---|---|---|
+| A1 | H | 22 pages: `flw2i4e/s flw2i8e/s flw2qe/s flw2te/s flw3i8e/s gfunc plani4e/s planqe/s plante/f/s platre soli8e/s step1 step2` | The function exists in calfem-python, but the page showed only MATLAB syntax, so the Python manual displayed MATLAB code. Python syntax added. Every new line was **executed** with sample inputs (40 lines, 0 failures), and single-output lines were checked to return an array, not a tuple. |
+| A2 | H | `plani4e`, `plani4s`, `soli8s`, `step1`, `step2` | The Python API differs from MATLAB. Python-only notes now explain it: `plani4e` always returns `(Ke, fe)`; `plani4s` has no `eci`; `soli8s` returns `(et, es, eci)` (intentional according to its docstring); `step1`/`step2` require `times`/`dofs` and return two dicts. |
+| A3 | H | `bar2gs`, `beam2gs`, `beam2gxs` | The Python lines `es, Qx, edi = …(…, n)` cannot work, because the code returns 2 or 4 values. Removed. |
+| A4 | H | `eigen` | `L = cfc.eigen(K, M)` binds a tuple: Python always returns `(L, X)`. Only the `L, X = …` forms are kept, plus a note. |
+| A5 | H | `red` | `[B, b] = red(A, b)` / `B, b = cfc.red(A, b)`: both implementations return only `B`. Removed. |
+| A6 | H | `freqresp` | The MATLAB code returns `[Resp, Freq]`; the page said `[Freq, Resp]`. |
+| A7 | M | `sweep` | The optional 6th argument `b` (prescribed DOFs) was undocumented. Syntax and description added. |
+| A8 | M | `scalfact2`, `beam2ds`, `flw2i4s`, `flw2i8s` | Empty MATLAB syntax block / a stray empty block / syntax written inline with no language split. |
+
+### Open
+
+| ID | Sev | Where | Finding | Status |
+|---|---|---|---|---|
+| E1 | H | `exd_beam2_b`, `exd_beam2_t`, `exd_beam2_tr` (Python) | The examples call `a, da, d2a, ahist, dahist, d2ahist = cfc.step2(…)`, which is the MATLAB form; Python returns `modelhist, dofhist`. Their printed output ("Time integration completed successfully") cannot come from a real run. The tests have exactly these lines commented out, so they pass anyway. Fix in **Step 6** by chaining `K`/`M` from `exd_beam2_m` and running the examples. | open |
+| A9 | L | 68 Python lines | Argument names differ from the code: `n` vs `nep`, `Qx` vs `QX`, `Ex/Ey/Ed/Es` vs `ex/ey/ed/es` (graphics), `plotpar` vs `plotcolor` (`elflux2`), `arr` vs `a` (`disp_array`), `Edof/Coord/Dof` vs `edof/coords/dofs` (`coordxtr`). This only matters for keyword calls. The Description text, shared by both manuals, uses the documented names, so renaming them would need per-language wording. | question |
+| A10 | L | MATLAB: `statcon` (`b` vs `cd`), `dyna2` (`X` vs `Y`), `solveq` (`a, r` vs `d, Q`) | Name-only differences, consistent within each page. | wontfix |
+| A11 | L | `elflux2` | The Python `ax` parameter (target axes) is not documented. It probably applies to all `vis_mpl` functions; to check in Step 3. | open |
+| A12 | M | calfem-matlab | `.m` files with no page: `beam2w`, `flw2tt`, `soli8d`, `dispbar2`, `eldisp3`, `eldraw3`, `assem_ns`, `sparse_assem`, `insert`, `aco2i4d` `aco2i8d` `aco2td` `aco3i8d` (acoustics), `cp2s2f` `cp2s3f` `cp4s4f`, `fsi_*`, `geomb2`, `getmesh`, `lan`, `pltscalb2`, `pltstyle`, `arrow2`, `beam2crd`. Which of them belong in the manual? | question |
+| L2 | M | calfem-python | *(Library.)* Several functions `return None` (or `(None, None)`) on invalid input instead of raising: `flw2i4e`, `flw2i8e`, `flw2i8s`, `flw3i8e`, `flw3i8s`, `plante`, `plantf`, `beam2gs`, `beam2gxs`. `flw2te` and `platre` return a `MatrixCompat` object, where the other element functions return an `ndarray`. | open |
