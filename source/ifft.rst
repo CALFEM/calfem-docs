@@ -53,6 +53,49 @@ ifft
 
         This is a MATLAB built-in function.
 
+:Example:
+
+    Transforming the Fourier coefficients of the sine signal from the ``fft`` example back gives the original signal, apart from rounding errors.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+
+            dt = 0.1
+            t = np.arange(0.0, 2.0, dt)
+            g = np.sin(2 * np.pi * 2.0 * t)
+
+            p = np.fft.fft(g)
+            x = np.fft.ifft(p)
+            print(np.max(np.abs(x.real - g)))
+
+        Output:
+
+        .. code-block:: none
+
+            2.220446049250313e-16
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            dt = 0.1;
+            t = 0:dt:1.9;
+            g = sin(2*pi*2.0*t);
+
+            p = fft(g);
+            x = ifft(p);
+            err = max(abs(real(x) - g))
+
+        Output:
+
+        .. code-block:: none
+
+            err =
+               3.3307e-16
+
 :See also:
 
     :ref:`fft`

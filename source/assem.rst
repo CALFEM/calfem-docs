@@ -94,3 +94,58 @@ assem
         \right] \right\} \text{one row for each element}`
 
     If :math:`\mathbf{fe}` and :math:`\mathbf{f}` are given in the function, the element load vector :math:`\mathbf{f}^e` is also added to the global load vector :math:`\mathbf{f}`.
+
+:Example:
+
+    Two springs with the stiffnesses 1500 and 1000 are connected in series between the degrees of freedom 1, 2 and 3. Each element stiffness matrix is added to the global stiffness matrix at the degrees of freedom given by its row in the topology matrix.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+            import calfem.core as cfc
+
+            edof = np.array([
+                [1, 2],
+                [2, 3]
+            ])
+
+            K = np.zeros((3, 3))
+            Ke1 = cfc.spring1e(1500.0)
+            Ke2 = cfc.spring1e(1000.0)
+
+            K = cfc.assem(edof[0, :], K, Ke1)
+            K = cfc.assem(edof[1, :], K, Ke2)
+            print(K)
+
+        Output:
+
+        .. code-block:: none
+
+            [[ 1500. -1500.     0.]
+             [-1500.  2500. -1000.]
+             [    0. -1000.  1000.]]
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            Edof = [1 1 2;
+                    2 2 3];
+
+            K = zeros(3);
+            Ke1 = spring1e(1500);
+            Ke2 = spring1e(1000);
+
+            K = assem(Edof(1,:), K, Ke1);
+            K = assem(Edof(2,:), K, Ke2)
+
+        Output:
+
+        .. code-block:: none
+
+            K =
+                    1500       -1500           0
+                   -1500        2500       -1000
+                       0       -1000        1000

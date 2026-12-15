@@ -415,6 +415,25 @@ Every step passes locally on `develop`.
 | ID | Sev | Where | Finding | Status |
 |----|-----|-------|---------|--------|
 | R10 | L | PDF | The 12 × 12 matrices on `beam3e` run into the right margin. A field heading can end up alone at the bottom of a page (`flw2i8e` Syntax, p. 37). | open |
-| S7b | L | 12 system pages | No `:Example:` section: `assem`, `coordxtr`, `eigen`, `solveq`, `statcon`, `dyna2`, `fft`, `gfunc`, `ifft`, `ritz`, `step1`, `step2`. | open |
+| S7b | L | 12 system pages | No `:Example:` section: `assem`, `coordxtr`, `eigen`, `solveq`, `statcon`, `dyna2`, `fft`, `gfunc`, `ifft`, `ritz`, `step1`, `step2`. **Resolution:** each page now has a small runnable example with its printed output. The shared pages have a Python and a MATLAB version, `dyna2`/`ritz` are MATLAB only, and `fft`/`ifft` use `numpy.fft` in the Python manual. The outputs come from running the code with calfem-python and calfem-matlab (R2022b). `run_examples.py` now also runs the Python code of `:Example:` fields, so CI checks the 10 Python examples. | fixed |
+
+### Library findings from the S7b examples (reported, not fixed here)
+
+* MATLAB `step1.m` line 111: `da0=C\(tf(1)-K*a0)` uses only the first
+  element of the load; it should be `tf(:,1)`. When the loads at t = 0 differ
+  between DOFs, every step is wrong. Example: a load of 1 at DOF 2 from t = 0
+  gives half the Python result, and Python agrees with a hand calculation. The
+  `step1` example switches the load on after t = 0, so both libraries give the
+  same numbers.
+* MATLAB `dyna2.m`:
+  * it never uses `f`; the result is the response to g(t) with f_i = 1;
+  * it needs `g` as a column vector, but `gfunc` returns a row, which silently
+    gives a zero result;
+  * it prints `np` and `nr`.
+
+  The example uses unit forces and `g'`.
+* `step1`/`step2` in both libraries truncate T/dt (`int(tottime/dt)` in Python,
+  `1:ns` in MATLAB). With dt = 0.05 and T = 0.3 they take 5 steps, not 6. The
+  examples use step sizes that divide T exactly.
 
 Library findings L1–L3 and the Step 5 library list, and the S6 question about undocumented calfem-python functions, are for the calfem-python maintainers.

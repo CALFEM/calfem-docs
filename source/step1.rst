@@ -120,3 +120,67 @@ step1
 
     .. note::
         Reference: Bathe, K.J.: *Finite Element Procedures in Engineering Analysis*, Prentice-Hall, Englewood Cliffs, New Jersey, pp. 511-514, 1982.
+
+:Example:
+
+    A system with two degrees of freedom, for example two temperatures, starts from zero. From the first time step a constant load of 1 acts at degree of freedom 2 (the load is zero at :math:`t = 0`). The trapezoidal rule (Crank–Nicolson, :math:`\alpha = 0.5`) is used with :math:`dt = 0.5` up to :math:`T = 2`. Each column of :code:`a` holds the solution at one time.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+            import calfem.core as cfc
+
+            K = np.array([
+                [ 2.0, -1.0],
+                [-1.0,  1.0]
+            ])
+            C = np.array([
+                [1.0, 0.0],
+                [0.0, 1.0]
+            ])
+            a0 = np.array([[0.0], [0.0]])
+
+            dt, T = 0.5, 2.0
+            nsteps = int(T / dt)
+            f = np.zeros((2, nsteps + 1))
+            f[1, 1:] = 1.0
+
+            ip = np.array([dt, T, 0.5])
+            modelhist, dofhist = cfc.step1(K, C, f, a0, [], ip, [], [])
+            print(modelhist['a'])
+
+        Output:
+
+        .. code-block:: none
+
+            [[0.         0.03448276 0.1391201  0.27590307 0.39936178]
+             [0.         0.20689655 0.5588585  0.81831973 1.02604481]]
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            K = [ 2 -1;
+                 -1  1];
+            C = [1 0;
+                 0 1];
+            a0 = [0; 0];
+
+            dt = 0.5; T = 2.0;
+            nsteps = T/dt;
+            f = zeros(2, nsteps+1);
+            f(2,2:end) = 1;
+
+            ip = [dt T 0.5];
+            [a, da] = step1(K, C, f, a0, [], ip);
+            a
+
+        Output:
+
+        .. code-block:: none
+
+            a =
+                     0    0.0345    0.1391    0.2759    0.3994
+                     0    0.2069    0.5589    0.8183    1.0260

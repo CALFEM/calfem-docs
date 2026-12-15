@@ -56,3 +56,53 @@ fft
     .. note::
 
         This is a MATLAB built-in function.
+
+:Example:
+
+    A sine signal with the frequency 2 Hz is sampled at :math:`dt = 0.1` during 2 seconds (20 points). The largest Fourier coefficient in the first half of ``p`` belongs to the frequency 2 Hz; the frequency of coefficient :math:`k` is :math:`(k-1)/(N\,dt)`.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+
+            dt = 0.1
+            t = np.arange(0.0, 2.0, dt)
+            g = np.sin(2 * np.pi * 2.0 * t)
+
+            p = np.fft.fft(g)
+            freq = np.arange(len(g)) / (len(g) * dt)
+            k = np.argmax(np.abs(p[:len(g) // 2]))
+            print(len(p))
+            print(freq[k])
+
+        Output:
+
+        .. code-block:: none
+
+            20
+            2.0
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            dt = 0.1;
+            t = 0:dt:1.9;
+            g = sin(2*pi*2.0*t);
+
+            p = fft(g);
+            freq = (0:length(g)-1) / (length(g)*dt);
+            [~, k] = max(abs(p(1:length(g)/2)));
+            n = length(p)
+            fpeak = freq(k)
+
+        Output:
+
+        .. code-block:: none
+
+            n =
+                20
+            fpeak =
+                 2

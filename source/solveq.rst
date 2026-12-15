@@ -95,3 +95,61 @@ solveq
 
     :code:`r`:math:`= \mathbf{K}\;\mathbf{a} - \mathbf{f}`
 
+:Example:
+
+    The spring system from the :code:`assem` example is fixed at degree of freedom 1 and loaded by a force of 100 at degree of freedom 3. :code:`solveq` returns the displacements :code:`a` and the support reactions :code:`r`; the reaction at the fixed degree of freedom balances the applied load.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+            import calfem.core as cfc
+
+            K = np.array([
+                [ 1500.0, -1500.0,     0.0],
+                [-1500.0,  2500.0, -1000.0],
+                [    0.0, -1000.0,  1000.0]
+            ])
+            f = np.array([[0.0], [0.0], [100.0]])
+
+            bc = np.array([1])
+            a, r = cfc.solveq(K, f, bc)
+            print(a)
+            print(r)
+
+        Output:
+
+        .. code-block:: none
+
+            [[0.        ]
+             [0.06666667]
+             [0.16666667]]
+            [[-100.]
+             [   0.]
+             [   0.]]
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            K = [ 1500 -1500     0;
+                 -1500  2500 -1000;
+                     0 -1000  1000];
+            f = [0; 0; 100];
+
+            bc = [1 0];
+            [a, r] = solveq(K, f, bc)
+
+        Output:
+
+        .. code-block:: none
+
+            a =
+                     0
+                0.0667
+                0.1667
+            r =
+             -100.0000
+                     0
+               -0.0000

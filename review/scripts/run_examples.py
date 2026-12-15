@@ -7,6 +7,9 @@ inline output lines collected as expected output; script-style blocks take the
 Printed output is compared after whitespace normalization; numbers are compared
 with a relative tolerance.
 
+Function pages with Python code in their ``:Example:`` field are run too; only
+the blocks after ``:Example:`` are executed there.
+
 Usage (from the repository root, with calfem-python importable):
 
     python review/scripts/run_examples.py [--figs DIR] [page ...]
@@ -102,9 +105,29 @@ def same(got, want, rtol=1e-3, atol=1e-9):
     return True
 
 
+def example_start(path):
+    """Line number of the :Example: field of a function page (0 for example pages)."""
+    if re.match(r"ex[sdn]_", path.stem):
+        return 0
+    lines = path.read_text(encoding="utf-8").split("\n")
+    return next((i + 1 for i, l in enumerate(lines) if l.startswith(":Example:")), None)
+
+
+def function_pages():
+    """Function pages with Python code in their :Example: field."""
+    out = []
+    for p in sorted(SOURCE.glob("*.rst")):
+        start = example_start(p)
+        if start and any(lang == "python" and line > start for line, lang, _ in blocks(p)):
+            out.append(p.stem)
+    return out
+
+
 def run_page(name, ns, report):
     path = SOURCE / f"{name}.rst"
-    items = list(blocks(path))
+    start = example_start(path) or 0
+    # function pages: only the :Example: field runs (the Syntax blocks are not code)
+    items = [b for b in blocks(path) if b[0] > start]
     ok = True
     for k, (line, lang, text) in enumerate(items):
         if lang != "python":
@@ -160,7 +183,7 @@ def main(argv):
     plt.show = lambda *a, **k: None
     names = argv or sorted(
         p.stem for p in SOURCE.glob("ex[sdn]_*.rst") if not p.stem.endswith("_ml")
-    )
+    ) + function_pages()
     failed = 0
     for name in names:
         ns = {"__name__": "__main__"}

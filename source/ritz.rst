@@ -53,3 +53,41 @@ ritz
         \mathbf{X}^T \mathbf{M} \mathbf{X} = \mathbf{I}
 
     where :math:`\mathbf{I}` is the identity matrix.
+
+:Example:
+
+    For a chain of four springs and unit masses, ``ritz`` with :math:`m = 4` vectors gives the same eigenvalues as ``eigen``. With :math:`m = 2` the lowest eigenvalue is still exact, while the second one is only an approximation.
+
+    .. code-block:: matlab
+
+        K = [ 2 -1  0  0;
+             -1  2 -1  0;
+              0 -1  2 -1;
+              0  0 -1  1] * 1000;
+        M = eye(4);
+        f = [0; 0; 0; 1];
+
+        L = ritz(K, M, f, 4)
+        Le = eigen(K, M)
+        L2 = ritz(K, M, f, 2)
+
+    Output:
+
+    .. code-block:: none
+
+        L =
+           1.0e+03 *
+            0.1206
+            1.0000
+            2.3473
+            3.5321
+        Le =
+           1.0e+03 *
+            0.1206
+            1.0000
+            2.3473
+            3.5321
+        L2 =
+           1.0e+03 *
+            0.1206
+            1.0736

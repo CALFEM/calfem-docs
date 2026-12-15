@@ -99,3 +99,67 @@ coordxtr
         u_1 & u_2 & u_3 & u_4 & u_5 & u_6
         \end{bmatrix}`
 
+:Example:
+
+    Two bar elements connect three nodes in a plane. :code:`coordxtr` collects the coordinates of the nodes of each element; each row of the output belongs to one element.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+            import calfem.core as cfc
+
+            coords = np.array([
+                [0.0, 0.0],
+                [2.0, 0.0],
+                [2.0, 1.5]
+            ])
+            dofs = np.array([
+                [1, 2],
+                [3, 4],
+                [5, 6]
+            ])
+            edof = np.array([
+                [1, 2, 3, 4],
+                [3, 4, 5, 6]
+            ])
+
+            ex, ey = cfc.coordxtr(edof, coords, dofs)
+            print(ex)
+            print(ey)
+
+        Output:
+
+        .. code-block:: none
+
+            [[0. 2.]
+             [2. 2.]]
+            [[0.  0. ]
+             [0.  1.5]]
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            Coord = [0.0 0.0;
+                     2.0 0.0;
+                     2.0 1.5];
+            Dof = [1 2;
+                   3 4;
+                   5 6];
+            Edof = [1 1 2 3 4;
+                    2 3 4 5 6];
+
+            [Ex, Ey] = coordxtr(Edof, Coord, Dof, 2)
+
+        Output:
+
+        .. code-block:: none
+
+            Ex =
+                 0     2
+                 2     2
+            Ey =
+                     0         0
+                     0    1.5000

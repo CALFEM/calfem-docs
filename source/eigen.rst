@@ -65,3 +65,64 @@ eigen
         \mathbf{X}^T \mathbf{M} \mathbf{X} = \mathbf{I}
 
     where :math:`\mathbf{I}` is the identity matrix.
+
+:Example:
+
+    Two masses, :math:`m_1 = 2` and :math:`m_2 = 1`, are connected by springs. The eigenvalues are the squared circular frequencies :math:`\omega^2`, and the natural frequencies in Hz follow as :math:`\sqrt{\lambda}/2\pi`. The eigenvectors are normalized so that :math:`\mathbf{X}^T\mathbf{M}\mathbf{X} = \mathbf{I}`; their signs are arbitrary.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+            import calfem.core as cfc
+
+            K = np.array([
+                [ 2000.0, -1000.0],
+                [-1000.0,  1000.0]
+            ])
+            M = np.array([
+                [2.0, 0.0],
+                [0.0, 1.0]
+            ])
+
+            L, X = cfc.eigen(K, M)
+            print(L)
+            print(X)
+            print(np.sqrt(L) / (2 * np.pi))
+
+        Output:
+
+        .. code-block:: none
+
+            [ 292.89321881 1707.10678119]
+            [[ 0.5        -0.5       ]
+             [ 0.70710678  0.70710678]]
+            [2.72379733 6.57582846]
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            K = [ 2000 -1000;
+                 -1000  1000];
+            M = [2 0;
+                 0 1];
+
+            [L, X] = eigen(K, M)
+            freq = sqrt(L) / (2*pi)
+
+        Output:
+
+        .. code-block:: none
+
+            L =
+               1.0e+03 *
+                0.2929
+                1.7071
+            X =
+               -0.5000   -0.5000
+               -0.7071    0.7071
+            freq =
+                2.7238
+                6.5758

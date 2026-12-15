@@ -130,3 +130,59 @@ step2
 
         In most cases only a few degrees-of-freedom are affected by the exterior load, and hence the matrix contains only few non-zero entries. In such cases it is possible to save space by defining ``f`` as sparse (a MATLAB built-in function).
 
+:Example:
+
+    An undamped oscillator with :math:`m = 1` and :math:`k = 4\pi^2` (period 1) is released from :math:`a_0 = 1`. The trapezoidal rule (:math:`\alpha = 0.25`, :math:`\delta = 0.5`) is used with :math:`dt = 0.125` up to :math:`T = 1`. The exact solution is :math:`\cos 2\pi t`; the numerical solution keeps the amplitude, but its period is slightly longer.
+
+    .. only:: python
+
+        .. code-block:: python
+
+            import numpy as np
+            import calfem.core as cfc
+
+            K = np.array([[4.0 * np.pi**2]])
+            C = np.array([[0.0]])
+            M = np.array([[1.0]])
+            a0 = np.array([[1.0]])
+            da0 = np.array([[0.0]])
+
+            dt, T = 0.125, 1.0
+            nsteps = int(T / dt)
+            f = np.zeros((1, nsteps + 1))
+
+            ip = np.array([dt, T, 0.25, 0.5])
+            modelhist, dofhist = cfc.step2(K, C, M, f, a0, da0, [], ip, [], [])
+            print(modelhist['a'])
+
+        Output:
+
+        .. code-block:: none
+
+            [[ 1.          0.73278307  0.07394206 -0.62441609 -0.98906514 -0.8251243
+              -0.22020909  0.50239331  0.95649972]]
+
+    .. only:: matlab
+
+        .. code-block:: matlab
+
+            K = 4*pi^2;
+            C = 0;
+            M = 1;
+            a0 = 1;
+            da0 = 0;
+
+            dt = 0.125; T = 1.0;
+            nsteps = T/dt;
+            f = zeros(1, nsteps+1);
+
+            ip = [dt T 0.25 0.5];
+            [a, da, d2a] = step2(K, C, M, f, a0, da0, [], ip);
+            a
+
+        Output:
+
+        .. code-block:: none
+
+            a =
+                1.0000    0.7328    0.0739   -0.6244   -0.9891   -0.8251   -0.2202    0.5024    0.9565
