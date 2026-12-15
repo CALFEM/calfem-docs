@@ -183,7 +183,7 @@ beam3s
 
     .. math::
 
-        V_{\bar{y}}(\bar{x}) = -D_{EI_{\bar{z}}} \frac{d\mathbf{B}_{\text{beam}}}{dx} \bar{\mathbf{a}}^e_{\text{beam},\bar{z}} + V_{\bar{y},p}(\bar{x})
+        V_{\bar{y}}(\bar{x}) = -D_{EI_{\bar{z}}} \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} \bar{\mathbf{a}}^e_{\text{beam},\bar{z}} + V_{\bar{y},p}(\bar{x})
 
     where
 
@@ -197,7 +197,7 @@ beam3s
 
     .. math::
 
-        \frac{d\mathbf{B}_{\text{beam}}}{dx} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
+        \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
 
     .. math::
 
@@ -235,7 +235,7 @@ beam3s
 
     .. math::
 
-        V_{\bar{z}}(\bar{x}) = -D_{EI_{\bar{y}}} \frac{d\mathbf{B}_{\text{beam}}}{dx} \bar{\mathbf{a}}^e_{\text{beam},\bar{y}} + V_{\bar{z},p}(\bar{x})
+        V_{\bar{z}}(\bar{x}) = -D_{EI_{\bar{y}}} \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} \bar{\mathbf{a}}^e_{\text{beam},\bar{y}} + V_{\bar{z},p}(\bar{x})
 
     where
 
@@ -251,7 +251,7 @@ beam3s
 
         V_{\bar{z},p}(\bar{x}) = -q_{\bar{z}}\left(\bar{x}-\frac{L}{2}\right)
 
-    in which :math:`D_{EI_{\bar{y}}}`, :math:`L`, and :math:`q_{\bar{z}}` are defined in :code:`beam3e` and :math:`\mathbf{N}_{\text{beam}}`, :math:`\mathbf{B}_{\text{beam}}`, and :math:`\frac{d\mathbf{B}_{\text{beam}}}{dx}` are given above.
+    in which :math:`D_{EI_{\bar{y}}}`, :math:`L`, and :math:`q_{\bar{z}}` are defined in :code:`beam3e` and :math:`\mathbf{N}_{\text{beam}}`, :math:`\mathbf{B}_{\text{beam}}`, and :math:`\frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}}` are given above.
 
     The displacement :math:`\varphi(\bar{x})` and the torque :math:`T(\bar{x})` are computed from
 

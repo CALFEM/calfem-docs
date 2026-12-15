@@ -3,13 +3,13 @@
     General purpose functions
     =========================
 
-    The following are general purpose functions for managing variables, workspace, and output in IPython or Python interactive sessions. These are analogous to MATLAB's general functions.
+    The following are general purpose commands for managing variables, workspace, and output in Python and IPython sessions. They correspond to the general purpose functions of the MATLAB version of CALFEM; the corresponding MATLAB command is given in parentheses in each heading. Commands that start with :code:`%` are IPython magic commands and are not available in a plain Python session.
 
     General functions
     -----------------
 
-    help
-    ^^^^
+    help, ?, ?? (help)
+    ^^^^^^^^^^^^^^^^^^
 
     .. index:: help
 
@@ -47,56 +47,34 @@
 
         In IPython, :code:`?` and :code:`??` are convenient shortcuts.
 
-    type
-    ^^^^
+    inspect.getsource, %pycat (type)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: type
 
     :Purpose:
 
-        Show the type of an object.
+        List the source code of a function or the contents of a file.
 
     :Syntax:
 
         .. code-block:: python
 
-            type(obj)
+            import inspect
+            print(inspect.getsource(cfc.spring1e))
+            %pycat filename.py
 
     :Description:
 
-        :code:`type(obj)` returns the type of the object.
+        :code:`inspect.getsource(function)` returns the source code of a Python function as a string.
+        :code:`%pycat filename.py` (IPython) displays the contents of a file with syntax highlighting. In IPython, :code:`function_name??` also shows the source.
 
     :Note:
 
-        To display the source code of a function in IPython, use :code:`function_name??`.
+        The Python built-in :code:`type(obj)` is different: it returns the type of an object, for example :code:`numpy.ndarray`.
 
-    what
-    ^^^^
-
-    .. index:: what
-
-    :Purpose:
-
-        List variables in the current namespace.
-
-    :Syntax:
-
-        .. code-block:: python
-
-            %who
-            %whos
-
-    :Description:
-
-        :code:`%who` lists variable names in the interactive namespace.
-        :code:`%whos` gives a detailed list with type and info.
-
-    :Note:
-
-        These are IPython magic commands.
-
-    \\
-    ^^
+    Line continuation (...)
+    ^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: line continuation
 
@@ -124,8 +102,8 @@
 
         In IPython, multi-line statements are handled automatically.
 
-    #
-    ^
+    # (%)
+    ^^^^^
 
     :Purpose:
 
@@ -148,8 +126,8 @@
     Variables and workspace
     -----------------------
 
-    clear
-    ^^^^^
+    del, %reset (clear)
+    ^^^^^^^^^^^^^^^^^^^
 
     .. index:: clear
 
@@ -173,8 +151,8 @@
 
         Use with caution; :code:`%reset` cannot be undone.
 
-    disp
-    ^^^^
+    print, display (disp)
+    ^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: disp
 
@@ -194,8 +172,8 @@
         :code:`print(A)` prints the value of :code:`A`.
         :code:`display(A)` (from :code:`IPython.display`) can be used for rich display in Jupyter.
 
-    load
-    ^^^^
+    np.load, np.loadtxt (load)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: load
 
@@ -219,8 +197,8 @@
 
         There is no direct equivalent to MATLAB's :code:`load` for .mat files, but :code:`scipy.io.loadmat` can be used for MATLAB files.
 
-    save
-    ^^^^
+    np.save, np.savetxt (save)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: save
 
@@ -239,8 +217,8 @@
 
         Use :code:`np.save` for binary, :code:`np.savetxt` for text files. For multiple variables, consider using :code:`np.savez` or :code:`pickle`.
 
-    who, whos
-    ^^^^^^^^^
+    %who, %whos (who, whos)
+    ^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: who
     .. index:: whos
@@ -268,8 +246,8 @@
     Files and command window
     ------------------------
 
-    diary
-    ^^^^^
+    %logstart, %logstop (diary)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: diary
 
@@ -293,21 +271,8 @@
 
         These are IPython magic commands.
 
-    echo
-    ^^^^
-
-    .. index:: echo
-
-    :Purpose:
-
-        Not directly applicable in Python. For script debugging, use print statements or logging.
-
-    :Note:
-
-        No direct equivalent. Use :code:`print` or the :code:`logging` module.
-
-    format
-    ^^^^^^
+    np.set_printoptions (format)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     .. index:: format
 
@@ -331,8 +296,8 @@
 
         For pandas DataFrames, use :code:`pd.set_option`.
 
-    quit
-    ^^^^
+    exit, quit (quit)
+    ^^^^^^^^^^^^^^^^^
 
     .. index:: quit
 

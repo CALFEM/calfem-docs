@@ -40,18 +40,18 @@ planre
 
 :Description:
 
-    planre provides an element stiffness matrix Ke and an element load vector fe for a rectangular (Melosh) element in plane strain or plane stress. This element can only be used if the element edges are parallel to the coordinate axis.
+    ``planre`` provides an element stiffness matrix ``Ke`` and an element load vector ``fe`` for a rectangular (Melosh) element in plane strain or plane stress. This element can only be used if the element edges are parallel to the coordinate axes.
 
-    The element nodal coordinates :math:`(x_1, y_1)` and :math:`(x_3, y_3)` are supplied to the function by ex and ey. The type of analysis ptype and the element thickness t are supplied by ep,
+    The element nodal coordinates :math:`(x_1, y_1)` and :math:`(x_3, y_3)` are supplied to the function by ``ex`` and ``ey``. The type of analysis ``ptype`` and the element thickness ``t`` are supplied by ``ep``,
 
     .. math::
 
         \begin{array}{lll}
-        ptype=1 \quad \mbox{plane stress} \\
-        ptype=2 \quad \mbox{plane strain}
+        ptype=1 \quad \text{plane stress} \\
+        ptype=2 \quad \text{plane strain}
         \end{array}
 
-    and the material properties are supplied by the constitutive matrix D. Any arbitrary D-matrix with dimensions from :math:`3 \times 3` to :math:`6 \times 6` may be given. For an isotropic elastic material the constitutive matrix can be formed by the function hooke, see Section Material.
+    and the material properties are supplied by the constitutive matrix ``D``. Any arbitrary :math:`\mathbf{D}`-matrix with dimensions from :math:`3 \times 3` to :math:`6 \times 6` may be given. For an isotropic elastic material the constitutive matrix can be formed by the function ``hooke``, see Section :ref:`material_functions`.
 
     .. math::
 
@@ -79,7 +79,7 @@ planre
         [D_{61}] & [D_{62}] & [D_{63}] & [D_{64}] & [D_{65}] & [D_{66}]
         \end{bmatrix}
 
-    If uniformly distributed loads are applied on the element, the element load vector fe is computed. The input variable
+    If uniformly distributed loads are applied on the element, the element load vector ``fe`` is computed. The input variable
 
     .. math::
 
@@ -92,7 +92,7 @@ planre
 
 :Theory:
 
-    The element stiffness matrix :math:`\mathbf{K}^e` and the element load vector :math:`\mathbf{f}_l^e`, stored in Ke and fe, respectively, are computed according to
+    The element stiffness matrix :math:`\mathbf{K}^e` and the element load vector :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``, respectively, are computed according to
 
     .. math::
 
@@ -102,7 +102,7 @@ planre
 
         \mathbf{f}_l^e = \int_A \mathbf{N}^{eT} \mathbf{b} t\, dA
 
-    with the constitutive matrix :math:`\mathbf{D}` defined by D, and the body force vector :math:`\mathbf{b}` defined by eq.
+    with the constitutive matrix :math:`\mathbf{D}` defined by ``D``, and the body force vector :math:`\mathbf{b}` defined by ``eq``.
 
     The evaluation of the integrals for the rectangular element is based on a bilinear displacement approximation :math:`\mathbf{u}(x,y)` and is expressed in terms of the nodal variables :math:`u_1, u_2, \dots, u_8` as
 

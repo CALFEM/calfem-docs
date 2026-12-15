@@ -20,6 +20,18 @@ Introduction
 
     The finite element analysis can be carried out either interactively or in a batch-oriented fashion. In the interactive mode, the functions are evaluated one by one in an interactive Python session. In the batch-oriented mode, a sequence of functions is written in a file with the extension :code:`.py` and evaluated by running the Python interpreter with the file name as an argument. The batch-oriented mode is a more flexible way of performing finite element analysis because the :code:`.py` file can be written in an ordinary editor. This way of using CALFEM is recommended because it gives a structured organization of the functions. Changes and reruns are also easily executed in the batch-oriented mode.
 
+    CALFEM for Python is installed from the Python Package Index with
+
+    .. code-block:: none
+
+        pip install calfem-python
+
+    which also installs NumPy, SciPy, Matplotlib and Gmsh (used by the mesh functions). Python 3.9 or later is required. Vectors and matrices in CALFEM are NumPy arrays, so most programs also import NumPy:
+
+    .. code-block:: python
+
+        import numpy as np
+
     To use the CALFEM package, it must first be imported. This is done by the command:
 
 .. only:: python
@@ -28,7 +40,7 @@ Introduction
 
         import calfem.core as cfc
 
-    The function of this package is then available with the prefix :code:`cfc`. So the function :code:`spring1e` is called as :code:`cfc.spring1e`.
+    The functions of this package are then available with the prefix :code:`cfc`. So the function :code:`spring1e` is called as :code:`cfc.spring1e`.
 
     Plot functions are available in the :code:`calfem.vis_mpl` package. To use these functions, this package must also be imported:
 
@@ -60,7 +72,7 @@ A command line typically consists of functions for vector and matrix operations,
 
         C = A + B.T
 
-    where the two-by-two matrices :code:`A` and :code:`B` are added together, and the result is stored in matrix :code:`C`. The matrix :code:`B.T` is the transpose of :code:`B`. In Python, the transpose of a NumPy array is given by its attribute :code:`.T`.
+    where the two-by-two matrices :code:`A` and :code:`B`, created for example as :code:`A = np.array([[1, 2], [3, 4]])`, are added together, and the result is stored in matrix :code:`C`. The matrix :code:`B.T` is the transpose of :code:`B`. In Python, the transpose of a NumPy array is given by its attribute :code:`.T`.
 
 An example of a call to the element library is:
 
@@ -159,3 +171,22 @@ The available functions are organized in groups as follows. Each group is descri
           - For algorithm definitions
         * - Matrix functions
           - For matrix handling
+
+A typical analysis
+==================
+
+A finite element analysis with CALFEM follows the same steps whatever the type of problem:
+
+1. Describe the model: the topology matrix :code:`edof`, which connects the degrees of freedom of each element to the global ones, the element coordinates and the element properties.
+2. Compute the element matrices with an element function, for example :code:`bar2e`, and assemble them into the global system with :code:`assem`.
+3. Apply the loads and boundary conditions and solve the system with :code:`solveq`.
+4. Extract the nodal values of each element with :code:`extract_ed` and compute section forces, stresses or flows with the corresponding element function, for example :code:`bar2s`.
+5. Present the results with the graphics functions.
+
+.. only:: python
+
+    The examples chapter shows these steps for a range of problems. The first example, :ref:`exs_spring`, is a small spring system that can be followed by hand.
+
+.. only:: matlab
+
+    The examples chapter shows these steps for a range of problems. The first example, :ref:`exs_spring_ml`, is a small spring system that can be followed by hand.

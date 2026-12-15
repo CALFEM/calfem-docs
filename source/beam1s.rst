@@ -114,7 +114,7 @@ beam1s
 
     .. math::
 
-        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}}{dx} \bar{\mathbf{a}}^e + V_p(\bar{x})
+        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}}{d\bar{x}} \bar{\mathbf{a}}^e + V_p(\bar{x})
 
     where
 
@@ -128,7 +128,7 @@ beam1s
 
     .. math::
 
-        \frac{d\mathbf{B}}{dx} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}
+        \frac{d\mathbf{B}}{d\bar{x}} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}
 
     .. math::
 

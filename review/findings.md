@@ -328,7 +328,7 @@ Run with:
 | ID | Sev | Where | Finding | Status |
 |----|-----|-------|---------|--------|
 | TH10 | H | `platrs` (MATLAB only) | The page disagreed with `platrs.m`. The code returns et = −κ (`et=-inv(D)*M`), where the page said κ. Its shear forces are V = −[∂Mxx/∂x, ∂Myy/∂y] (Mxy does not contribute), not ∇̃M; this was confirmed by porting the code and fitting it on random displacements, including anisotropic D. It uses only D11, D12, D22 and D33, so D13 = D23 = 0 is required. Decision: correct the page to match the code. The page now gives et = −κᵀ and the code's V, adds the D restriction, and replaces `\mathtt` with `:code:`. | fixed |
-| TH17 | L | several pages | Notation: dB/dx versus dB/dx̄ differs between pages; `platrs` uses `\mathtt`; `planre` has unformatted code names, `\mbox`, and "see Section Material". | open (step 7) |
+| TH17 | L | several pages | Notation: dB/dx versus dB/dx̄ differed between beam pages (now d/dx̄ throughout, as the functions depend on x̄; `\mathrm{beam}` → `\text{beam}` in beam2gs); `platrs` used `\mathtt` (fixed with TH10); `planre` had unformatted code names, `\mbox`, "coordinate axis" and "see Section Material" (now code formatting, `\text`, axes and a link). | fixed (step 7) |
 
 ### Library findings (reported, not fixed here)
 
@@ -344,3 +344,36 @@ Run with:
 * Python `flw2te` with eq = 0 returns only `Ke`.
 * MATLAB `soli8f.m` declares the function name `soli8e`; MATLAB `soli8s` and
   `flw3i8e` print debug output (Python `beam2de` too, L1).
+
+---
+
+## Step 7: Readability
+
+### How it was checked
+
+* Read the introduction, the chapter introductions, the general-purpose
+  chapter and the examples chapter in reading order, as a new Python user.
+  The example pages themselves were not changed (see the Python-focus
+  decision under Step 3).
+* Figures: rendered the SVGs on a dark background, and screenshotted a
+  test page that uses the built site's stylesheets in dark mode (headless Chrome).
+* Navigation: counted the cross-references between function pages.
+
+### Fixed
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| R1 | H | all figures, dark theme | Most figures are black line art on a transparent background (88 of 186 SVGs have black strokes; 99 of 156 PNGs are mostly transparent) and were almost invisible in the dark theme. `custom.css` now gives content images a white card in dark mode; the logos (light-only/dark-only) are left alone. | fixed |
+| R2 | M | all function pages | No function page linked to another: names such as `bar2e`, `assem`, `extract_ed` were plain code. New extension `source/_ext/autolink_functions.py` turns inline code that exactly matches a documented function (a label whose section title is the name, optionally with a `cfc.`/`cfv.`/`cfu.` prefix) into a link, keeping the code formatting; it skips the function's own section, titles and existing links. It works in HTML and LaTeX. About 250 links per manual. | fixed |
+| R3 | M | `introduction` (Python) | No installation instructions and no mention of NumPy, although every example uses `np`. Added `pip install calfem-python`, its dependencies, the Python version and `import numpy as np`; the `C = A + B.T` example now says how A and B are created. "The function of this package" → functions. | fixed |
+| R4 | M | `introduction` | Nothing told a new user how the functions fit together; that was only in the element chapter. New section "A typical analysis" (model, element matrices and assembly, solve, element results, plots) with a pointer to the first example. | fixed |
+| R5 | L | `graphics_functions` | Said the functions are divided into two-dimensional and general graphics functions; there is only the two-dimensional group. "To use this functions" → these. | fixed |
+| R6 | M | `general_purpose_python` | Section headings were MATLAB names (`what`, `clear`, `disp`, `diary`, `echo`, `\\`), unlike the matrix chapter, which uses the Python names. Headings are now the Python commands with the MATLAB name in parentheses (`del, %reset (clear)`); the intro explains this and that `%` commands need IPython. `what` duplicated `who, whos` and `echo` had no equivalent: removed. `type` described Python's `type()`, which is not MATLAB's `type` (list a file): now `inspect.getsource` and `%pycat`. | fixed |
+| R7 | L | `examples` | The chapter had no text: now an intro that explains the `exs_`/`exd_`/`exn_` naming and where to start. | fixed |
+
+### Open
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| R8 | L | function pages | No function page points to an example that uses it. A short "Used in" line, generated from the example code, would close the loop (step 8). | open |
+| R9 | L | PDF | Figures were not checked in the PDF in this step. | open |

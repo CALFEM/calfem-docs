@@ -73,6 +73,8 @@ sys.path.insert(0, source_dir)
 # index entries of the other language are not registered (see _ext/only_language.py).
 sys.path.insert(0, os.path.join(source_dir, '_ext'))
 extensions.append('only_language')
+# Inline code naming a documented function links to its page (see _ext/autolink_functions.py).
+extensions.append('autolink_functions')
 
 templates_path = [os.path.join(source_dir, '_templates')]
 

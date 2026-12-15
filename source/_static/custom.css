@@ -107,3 +107,12 @@ img.index-logo.align-center {
     margin-top: 1rem;
     margin-bottom: 2.5rem !important;
 }
+
+/* Dark theme: most figures are black line art on a transparent background
+   and disappear on the dark page. Give content images a light card.
+   Logos with light-only/dark-only variants are left alone. */
+html.dark article.yue img:not(.light-only):not(.dark-only) {
+    background-color: #ffffff;
+    padding: 6px;
+    border-radius: 4px;
+}

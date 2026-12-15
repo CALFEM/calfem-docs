@@ -181,7 +181,7 @@ beam2ws
 
     .. math::
 
-        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\text{beam}}}{dx} \bar{\mathbf{a}}^e_{\text{beam}} + V_p(\bar{x})
+        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} \bar{\mathbf{a}}^e_{\text{beam}} + V_p(\bar{x})
 
     where
 
@@ -195,7 +195,7 @@ beam2ws
 
     .. math::
 
-        \frac{d\mathbf{B}_{\text{beam}}}{dx} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
+        \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
 
     .. math::
 

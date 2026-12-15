@@ -2,13 +2,12 @@ Graphics functions
 ==================
 
 The group of graphics functions comprises functions
-for element based graphics. Mesh plots, displacements, section forces, flows, iso lines and
-principal stresses can be displayed. The functions are divided into two-dimensional,
-and general graphics functions.
+for element-based graphics. Mesh plots, displacements, section forces, flows, iso lines and
+principal stresses can be displayed for two-dimensional models.
 
 .. only:: python
 
-    To use this functions in Python the visualization module needs to be imported, which can be done with the following statement:
+    To use these functions in Python, the visualization module must be imported:
 
     .. code-block:: python
 

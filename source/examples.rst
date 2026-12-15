@@ -2,6 +2,23 @@
 Examples
 ********
 
+The examples show how the CALFEM functions are combined into complete analyses. They are ordered from simple to more advanced, and each one builds on the steps described in the introduction. The names tell the type of analysis:
+
+.. only:: python
+
+    * :code:`exs_`: static analyses of springs, heat flow, bars, beams and frames,
+    * :code:`exd_`: dynamic analyses of a frame: modal analysis, time stepping, a reduced system and time-varying boundary conditions,
+    * :code:`exn_`: nonlinear analyses of bars and beams with geometric nonlinearity.
+
+    New users are advised to start with :ref:`exs_spring` and :ref:`exs_bar2`.
+
+.. only:: matlab
+
+    * :code:`exs_`: static analyses of springs, heat flow, bars, beams and frames,
+    * :code:`exd_`: dynamic analyses of a frame: modal analysis, time stepping, a reduced system and time-varying boundary conditions.
+
+    New users are advised to start with :ref:`exs_spring_ml` and :ref:`exs_bar2_ml`.
+
 .. only:: python
 
     .. include:: exs_spring.rst

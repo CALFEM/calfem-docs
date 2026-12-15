@@ -161,7 +161,7 @@ beam2gxs
 
     .. math::
 
-        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\text{beam}}}{dx} \bar{\mathbf{a}}^e_{\text{beam}} + V_p(\bar{x})
+        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} \bar{\mathbf{a}}^e_{\text{beam}} + V_p(\bar{x})
 
     For an axial compressive force (:math:`Q_{\bar{x}} < 0`) we have
 
@@ -191,7 +191,7 @@ beam2gxs
 
     .. math::
 
-        \frac{d\mathbf{B}_{\text{beam}}}{dx} =
+        \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} =
         \begin{bmatrix}
         0 & 0 & k^3 \sin k \bar{x} & -k^3 \cos k \bar{x}
         \end{bmatrix}
@@ -277,7 +277,7 @@ beam2gxs
 
     .. math::
 
-        \frac{d\mathbf{B}_{\text{beam}}}{dx} =
+        \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} =
         \begin{bmatrix}
         0 & 0 & k^3 \sinh k \bar{x} & k^3 \cosh k \bar{x}
         \end{bmatrix}

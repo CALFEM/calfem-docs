@@ -109,7 +109,7 @@ beam2gs
         \bar{u}_4
         \end{bmatrix}
         \qquad
-        \bar{\mathbf{a}}^e_{\mathrm{beam}} =
+        \bar{\mathbf{a}}^e_{\text{beam}} =
         \begin{bmatrix}
         \bar{u}_2 \\ \bar{u}_3 \\ \bar{u}_5 \\ \bar{u}_6
         \end{bmatrix}
@@ -140,37 +140,37 @@ beam2gs
 
     .. math::
 
-        v(\bar{x}) = \mathbf{N}_{\mathrm{beam}} \bar{\mathbf{a}}^e_{\mathrm{beam}} + v_p(\bar{x})
+        v(\bar{x}) = \mathbf{N}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}} + v_p(\bar{x})
 
     .. math::
 
-        \theta(\bar{x}) = \frac{d\mathbf{N}_{\mathrm{beam}}}{dx} \bar{\mathbf{a}}^e_{\mathrm{beam}} + \theta_p(\bar{x})
+        \theta(\bar{x}) = \frac{d\mathbf{N}_{\text{beam}}}{dx} \bar{\mathbf{a}}^e_{\text{beam}} + \theta_p(\bar{x})
 
     .. math::
 
-        M(\bar{x}) = D_{EI} \mathbf{B}_{\mathrm{beam}} \bar{\mathbf{a}}^e_{\mathrm{beam}} + M_p(\bar{x})
+        M(\bar{x}) = D_{EI} \mathbf{B}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}} + M_p(\bar{x})
 
     .. math::
 
-        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\mathrm{beam}}}{dx} \bar{\mathbf{a}}^e_{\mathrm{beam}} + V_p(\bar{x})
+        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} \bar{\mathbf{a}}^e_{\text{beam}} + V_p(\bar{x})
 
     where
 
     .. math::
 
-        \mathbf{N}_{\mathrm{beam}} = \begin{bmatrix} 1 & \bar{x} & \bar{x}^2 & \bar{x}^3 \end{bmatrix} \mathbf{C}^{-1}_{\mathrm{beam}}
+        \mathbf{N}_{\text{beam}} = \begin{bmatrix} 1 & \bar{x} & \bar{x}^2 & \bar{x}^3 \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
 
     .. math::
 
-        \frac{d\mathbf{N}_{\mathrm{beam}}}{dx} = \begin{bmatrix} 0 & 1 & 2\bar{x} & 3\bar{x}^2 \end{bmatrix} \mathbf{C}^{-1}_{\mathrm{beam}}
+        \frac{d\mathbf{N}_{\text{beam}}}{dx} = \begin{bmatrix} 0 & 1 & 2\bar{x} & 3\bar{x}^2 \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
 
     .. math::
 
-        \mathbf{B}_{\mathrm{beam}} = \begin{bmatrix} 0 & 0 & 2 & 6\bar{x} \end{bmatrix} \mathbf{C}^{-1}_{\mathrm{beam}}
+        \mathbf{B}_{\text{beam}} = \begin{bmatrix} 0 & 0 & 2 & 6\bar{x} \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
 
     .. math::
 
-        \frac{d\mathbf{B}_{\mathrm{beam}}}{dx} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}_{\mathrm{beam}}
+        \frac{d\mathbf{B}_{\text{beam}}}{d\bar{x}} = \begin{bmatrix} 0 & 0 & 0 & 6 \end{bmatrix} \mathbf{C}^{-1}_{\text{beam}}
 
     .. math::
 
@@ -182,7 +182,7 @@ beam2gs
         \frac{\bar{x}^4}{12}-\frac{L \bar{x}^3}{6}+\frac{L^2 \bar{x}^2}{12} \\
         \frac{\bar{x}^5}{20}-\frac{3L^2 \bar{x}^3}{20}+\frac{L^3 \bar{x}^2}{10}
         \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\mathrm{beam}} \bar{\mathbf{a}}^e_{\mathrm{beam}}
+        \mathbf{C}^{-1}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}}
         + \frac{q_{\bar{y}}}{D_{EI}}\left(\frac{\bar{x}^4}{24}-\frac{L \bar{x}^3}{12}+\frac{L^2 \bar{x}^2}{24}\right)
 
     .. math::
@@ -195,7 +195,7 @@ beam2gs
         \frac{\bar{x}^3}{3}-\frac{L \bar{x}^2}{2}+\frac{L^2 \bar{x}}{6} \\
         \frac{\bar{x}^4}{4}-\frac{9L^2 \bar{x}^2}{20}+\frac{L^3 \bar{x}}{5}
         \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\mathrm{beam}} \bar{\mathbf{a}}^e_{\mathrm{beam}}
+        \mathbf{C}^{-1}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}}
         + \frac{q_{\bar{y}}}{D_{EI}}\left(\frac{\bar{x}^3}{6}-\frac{L \bar{x}^2}{4}+\frac{L^2 \bar{x}}{12}\right)
 
     .. math::
@@ -208,7 +208,7 @@ beam2gs
         \bar{x}^2 - L\bar{x} + \frac{L^2}{6} \\
         \bar{x}^3 - \frac{9L^2 \bar{x}}{10} + \frac{L^3}{5}
         \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\mathrm{beam}} \bar{\mathbf{a}}^e_{\mathrm{beam}}
+        \mathbf{C}^{-1}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}}
         + q_{\bar{y}}\left(\frac{\bar{x}^2}{2}-\frac{L \bar{x}}{2}+\frac{L^2}{12}\right)
 
     .. math::
@@ -221,14 +221,14 @@ beam2gs
         2\bar{x} - L \\
         3\bar{x}^2 - \frac{9L^2}{10}
         \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\mathrm{beam}} \bar{\mathbf{a}}^e_{\mathrm{beam}}
+        \mathbf{C}^{-1}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}}
         - q_{\bar{y}}\left(\bar{x} - \frac{L}{2}\right)
 
     in which :math:`D_{EI}`, :math:`L`, and :math:`q_{\bar{y}}` are defined in :code:`beam2ge` and
 
     .. math::
 
-        \mathbf{C}^{-1}_{\mathrm{beam}} =
+        \mathbf{C}^{-1}_{\text{beam}} =
         \begin{bmatrix}
         1 & 0 & 0 & 0 \\
         0 & 1 & 0 & 0 \\
