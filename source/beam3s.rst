@@ -69,7 +69,7 @@ beam3s
     N(\bar{x}_{2}) & V_{\bar{y}}(\bar{x}_{2}) & V_{\bar{z}}(\bar{x}_{2}) & T(\bar{x}_{2}) & M_{\bar{y}}(\bar{x}_{2}) & M_{\bar{z}}(\bar{x}_{2}) \\
     \vdots & \vdots & \vdots & \vdots \\
     N(\bar{x}_{n-1}) & V_{\bar{y}}(\bar{x}_{n-1}) & V_{\bar{z}}(\bar{x}_{n-1}) & T(\bar{x}_{n-1}) & M_{\bar{y}}(\bar{x}_{n-1}) & M_{\bar{z}}(\bar{x}_{n-1}) \\
-    N(L) & V_{\bar{y}}(L) & V_{\bar{z}}(L) & T(\bar{x}_{n-1}) & M_{\bar{y}}(L) & M_{\bar{z}}(L)
+    N(L) & V_{\bar{y}}(L) & V_{\bar{z}}(L) & T(L) & M_{\bar{y}}(L) & M_{\bar{z}}(L)
     \end{bmatrix}`
 
     :code:`edi`:math:`= \begin{bmatrix}
@@ -275,10 +275,10 @@ beam3s
 
     .. math::
 
-        \varphi_p(\bar{x}) = -\frac{q_{\omega}}{D_{GK}}\left(\frac{\bar{x}^2}{2}-\frac{L\bar{x}}{2}\right)
+        \varphi_p(\bar{x}) = -\frac{q_{\bar{\omega}}}{D_{GK}}\left(\frac{\bar{x}^2}{2}-\frac{L\bar{x}}{2}\right)
 
     .. math::
 
-        T_p(\bar{x}) = -q_{\omega}\left(\bar{x}-\frac{L}{2}\right)
+        T_p(\bar{x}) = -q_{\bar{\omega}}\left(\bar{x}-\frac{L}{2}\right)
 
-    in which :math:`D_{GK}`, :math:`L`, and :math:`q_{\omega}` are defined in :code:`beam3e`.
+    in which :math:`D_{GK}`, :math:`L`, and :math:`q_{\bar{\omega}}` are defined in :code:`beam3e`.

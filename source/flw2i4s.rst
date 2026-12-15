@@ -38,7 +38,7 @@ flw2i4s
 
     ``flw2i4s`` computes the heat flux vector ``es`` and the temperature gradient ``et`` (or corresponding quantities) in a 4 node isoparametric heat flow element.
 
-    The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and the matrix :math:`\mathbf{D}` are defined in ``flw2i4e``. The vector :math:`\mathbf{ed}` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by ``extract`` as
+    The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and the matrix :math:`\mathbf{D}` are defined in ``flw2i4e``. The vector :math:`\mathbf{ed}` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by ``extract_ed`` as
 
     .. math::
 

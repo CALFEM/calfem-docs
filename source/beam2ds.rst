@@ -56,11 +56,10 @@ beam2ds
     The output variable
 
     :code:`es`:math:`= \begin{bmatrix}
-    N_1 & V_1 & M_1 \\
-    N_2 & V_2 & M_2
+    -N_1 & -V_1 & -M_1 & N_2 & V_2 & M_2
     \end{bmatrix}`
 
-    contains the section forces at the ends of the beam.
+    contains the element nodal forces, i.e. the section forces at the ends of the beam, where the forces at end 1 are given with opposite sign. If :code:`ed`, :code:`ev` and :code:`ea` contain several rows (one per time step), :code:`es` contains one row per time step.
 
 :Theory:
 
@@ -82,7 +81,7 @@ beam2ds
         + \bar{\mathbf{C}}^e \mathbf{G} \dot{\mathbf{a}}^e
         + \bar{\mathbf{M}}^e \mathbf{G} \ddot{\mathbf{a}}^e
 
-    The matrices :math:`\bar{\mathbf{K}}^e` and :math:`\mathbf{G}` are described in :code:`beam2e`, and the matrices :math:`\bar{\mathbf{M}}^e` and :math:`\bar{\mathbf{C}}^e` are described in :code:`beam2d`.
+    The matrices :math:`\bar{\mathbf{K}}^e` and :math:`\mathbf{G}` are described in :code:`beam2e`, and the matrices :math:`\bar{\mathbf{M}}^e` and :math:`\bar{\mathbf{C}}^e` are described in :code:`beam2de`.
 
     The nodal displacements
 

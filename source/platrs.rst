@@ -42,7 +42,7 @@ platrs
     The section forces and the curvatures are computed at the center of the element.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and :math:`\mathbf{D}` are defined in :math:`\mathtt{platre}`.
-    The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function :math:`\mathtt{extract}` as
+    The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function :code:`extract_ed` as
 
     .. math::
 

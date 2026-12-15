@@ -40,7 +40,7 @@ planrs
 
     ``planrs`` computes the stresses ``es`` and the strains ``et`` in a rectangular (Melosh) element in plane strain or plane stress. The stress and strain components are computed at the center of the element.
 
-    The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and :math:`\mathbf{D}` are defined in ``planre``. The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
+    The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and :math:`\mathbf{D}` are defined in ``planre``. The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract_ed`` as
 
     .. math::
 

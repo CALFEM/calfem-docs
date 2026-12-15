@@ -40,7 +40,7 @@ eliso2
     Note that only the iso lines are displayed. To display the element mesh, use :code:`eldraw2`.
 
     Input variables are the coordinate matrices |arg-Ex| and |arg-Ey| formed by the function :code:`coordxtr`,
-    and the element nodal quantities (e.g., displacement or energy potential) matrix |arg-Ed| defined in :code:`extract`.
+    and the element nodal quantities (e.g., displacement or energy potential) matrix |arg-Ed| defined in :code:`extract_ed`.
 
     If :code:`isov` is a scalar, it determines the number of iso lines to be displayed.
     If :code:`isov` is a vector, it determines the values of the iso lines to be displayed

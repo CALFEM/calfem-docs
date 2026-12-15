@@ -42,7 +42,7 @@ flw3i8s
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ez}`, :math:`\mathbf{ep}` and
     the matrix :math:`\mathbf{D}` are defined in ``flw3i8e``.
     The vector :math:`\mathbf{ed}` contains the nodal temperatures :math:`\mathbf{a}^e`
-    of the element and is obtained by the function ``extract`` as
+    of the element and is obtained by the function ``extract_ed`` as
 
     .. math::
 

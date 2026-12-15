@@ -52,6 +52,10 @@ spring1e
 
     supplies the spring stiffness :math:`k` or the analog quantity defined in Table :ref:`tanalog`.
 
+    .. only:: python
+
+        In Python, give :code:`ep` as the scalar :code:`k`: :code:`spring1e` also accepts :code:`[k]`, but :code:`spring1s` does not.
+
 :Theory:
 
     The element stiffness matrix :math:`\mathbf{K}^e`, stored in :code:`Ke`, is computed according to

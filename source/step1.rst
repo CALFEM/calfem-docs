@@ -96,7 +96,7 @@ step1
         * - 0
           - Forward difference; forward Euler
         * - 0.5
-          - Trapezoidal rule; Crank-Nicholson
+          - Trapezoidal rule; Crank–Nicolson
         * - 1
           - Backward difference; backward Euler
 
@@ -106,7 +106,7 @@ step1
 
     If the values are to be stored only for specific times, the parameter ``times`` specifies at which times the solution will be stored. The values are stored in ``a`` and ``da``, one column for each requested time according to ``times``. The dimension is then:
 
-        (number of degrees-of-freedom) × (number of requested times + 1)
+        (number of degrees-of-freedom) × (number of requested times)
 
     If the history is to be stored in ``ahist`` and ``dahist`` for some degrees of freedom, the parameter ``dofs`` specifies for which degrees of freedom the history is to be stored. The computed time histories are stored in ``ahist`` and ``dahist``, respectively, with one row for each requested degree of freedom. The dimension is:
 

@@ -41,7 +41,7 @@ plants
     ``plants`` computes the stresses ``es`` and the strains ``et`` in a triangular element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and :math:`\mathbf{D}` are defined in ``plante``.
-    The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
+    The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract_ed`` as
 
     .. math::
 

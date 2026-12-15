@@ -53,7 +53,7 @@ flw3i8e
 
     The element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`z_1`, :math:`x_2` etc,
     are supplied to the function by ``ex``, ``ey`` and ``ez``.
-    The number of Gauss points :math:`n` (:math:`n \times n \times n` integration points, :math:`n=1,2,3`)
+    The number of Gauss points :math:`n` (:math:`n \times n \times n` integration points, :math:`n=2` or :math:`3`)
     are supplied to the function by ``ep`` and the thermal conductivities (or corresponding quantities)
     :math:`k_{xx}`, :math:`k_{xy}` etc are supplied by ``D``.
 

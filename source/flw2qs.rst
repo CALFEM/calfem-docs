@@ -37,7 +37,7 @@ flw2qs
     ``flw2qs`` computes the heat flux vector ``es`` and the temperature gradient ``et`` (or corresponding quantities) in a quadrilateral heat flow element.
 
     The input variables ``ex``, ``ey``, ``eq`` and the matrix ``D`` are defined in ``flw2qe``.
-    The vector ``ed`` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
+    The vector ``ed`` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract_ed`` as
 
     .. math::
 
@@ -61,11 +61,11 @@ flw2qs
 
     By assembling four triangular elements as described in ``flw2te`` a system of equations containing 5 degrees of freedom is obtained. From this system of equations the unknown temperature at the center of the element is computed.
     Then according to the description in ``flw2ts`` the temperature gradient and the heat flux in each of the four triangular elements are produced.
-    Finally the temperature gradient and the heat flux of the quadrilateral element are computed as area weighted mean values from the values of the four triangular elements. If heat is supplied to the element, the element load vector ``eq`` is needed for the calculations.
+    Finally the temperature gradient and the heat flux of the quadrilateral element are computed as mean values of the values of the four triangular elements. If heat is supplied to the element, the element load vector ``eq`` is needed for the calculations.
 
     .. note::
 
-        If the input variables are given for a number of identical (``nie``) elements, i.e. ``Ex``, ``Ey``, and ``Ed`` are matrices, then the output variables are defined as
+        If the input variables are given for a number of identical (``nie``) elements, i.e. ``Ed`` contains one row per element, then the output variables are defined as
 
         .. math::
 
@@ -88,4 +88,4 @@ flw2qs
             \end{array}
             \right]
 
-        where :math:`\mathbf{q}^i` and :math:`\nabla T^i` are computed from the nodal values located in column ``i`` of ``Ed``.
+        where :math:`\mathbf{q}^i` and :math:`\nabla T^i` are computed from the nodal values located in row ``i`` of ``Ed``.

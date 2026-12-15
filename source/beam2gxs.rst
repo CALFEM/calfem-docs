@@ -203,7 +203,7 @@ beam2gxs
         \frac{q_{\bar{y}}L^4}{2D_{EI}}
         \left[
             \frac{1 + \cos kL}{(kL)^3 \sin kL}(-1 + \cos k \bar{x})
-            -\frac{1}{(kL)^3} \sin k \bar{x}
+            +\frac{1}{(kL)^3} \sin k \bar{x}
             + \frac{1}{(kL)^2} \left(\frac{\bar{x}^2}{L^2}-\frac{\bar{x}}{L}\right)
         \right]
 
@@ -213,7 +213,7 @@ beam2gxs
         \frac{q_{\bar{y}}L^3}{2D_{EI}}
         \left[
             -\frac{1 + \cos kL}{(kL)^2 \sin kL} \sin k \bar{x}
-            -\frac{1}{(kL)^2} \cos k \bar{x}
+            +\frac{1}{(kL)^2} \cos k \bar{x}
             + \frac{1}{(kL)^2} \left(\frac{2\bar{x}}{L}-1\right)
         \right]
 
@@ -223,34 +223,119 @@ beam2gxs
         \frac{q_{\bar{y}}L^2}{2}
         \left[
             -\frac{1 + \cos kL}{(kL) \sin kL} \cos k \bar{x}
-            +\frac{1}{(kL)} \sin k \bar{x}
+            -\frac{1}{(kL)} \sin k \bar{x}
             + \frac{2}{(kL)^2}
         \right]
 
     .. math::
 
-        V_p(\bar{x}) = Q_{\bar{x}}
-        \begin{bmatrix}
-        0 \\
-        0 \\
-        2\bar{x} - L \\
-        3\bar{x}^2 - \frac{9L^2}{10}
-        \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\text{beam}}
-        \bar{\mathbf{a}}^e_{\text{beam}}
-        - q_{\bar{y}}\left(\bar{x} - \frac{L}{2}\right)
+        V_p(\bar{x}) =
+        -\frac{q_{\bar{y}}L}{2}
+        \left[
+            \frac{1 + \cos kL}{\sin kL} \sin k \bar{x}
+            - \cos k \bar{x}
+        \right]
 
-    in which :math:`D_{EI}`, :math:`L`, and :math:`q_{\bar{y}}` are defined in :code:`beam2gxe` and
+    in which :math:`D_{EI}`, :math:`L`, :math:`k`, and :math:`q_{\bar{y}}` are defined in :code:`beam2gxe` and
 
     .. math::
 
         \mathbf{C}^{-1}_{\text{beam}} =
+        \frac{1}{k\,(kL \sin kL - 2(1-\cos kL))}
         \begin{bmatrix}
         k (kL \sin kL+\cos kL-1) & -kL \cos kL+\sin kL & -k (1-\cos kL) & -\sin kL+kL \\
         - k^2  \sin kL & -k (1-\cos kL) &  k^2  \sin kL & -k (1-\cos kL) \\
         -k(1-\cos kL) & kL \cos kL-\sin kL & k (1-\cos kL) & \sin kL-kL \\
         k\sin kL & kL \sin kL+\cos kL-1 & -k \sin kL & 1-\cos kL
         \end{bmatrix}
+
+    For an axial tensile force (:math:`Q_{\bar{x}} > 0`) we have
+
+    .. math::
+
+        \mathbf{N}_{\text{beam}} =
+        \begin{bmatrix}
+        1 & \bar{x} & \cosh k \bar{x} & \sinh k \bar{x}
+        \end{bmatrix}
+        \mathbf{C}^{-1}_{\text{beam}}
+
+    .. math::
+
+        \frac{d\mathbf{N}_{\text{beam}}}{dx} =
+        \begin{bmatrix}
+        0 & 1 & k \sinh k \bar{x} & k \cosh k \bar{x}
+        \end{bmatrix}
+        \mathbf{C}^{-1}_{\text{beam}}
+
+    .. math::
+
+        \mathbf{B}_{\text{beam}} =
+        \begin{bmatrix}
+        0 & 0 & k^2 \cosh k \bar{x} & k^2 \sinh k \bar{x}
+        \end{bmatrix}
+        \mathbf{C}^{-1}_{\text{beam}}
+
+    .. math::
+
+        \frac{d\mathbf{B}_{\text{beam}}}{dx} =
+        \begin{bmatrix}
+        0 & 0 & k^3 \sinh k \bar{x} & k^3 \cosh k \bar{x}
+        \end{bmatrix}
+        \mathbf{C}^{-1}_{\text{beam}}
+
+    .. math::
+
+        v_p(\bar{x}) =
+        \frac{q_{\bar{y}}L^4}{2D_{EI}}
+        \left[
+            \frac{1 + \cosh kL}{(kL)^3 \sinh kL}(-1 + \cosh k \bar{x})
+            -\frac{1}{(kL)^3} \sinh k \bar{x}
+            - \frac{1}{(kL)^2} \left(\frac{\bar{x}^2}{L^2}-\frac{\bar{x}}{L}\right)
+        \right]
+
+    .. math::
+
+        \theta_p(\bar{x}) =
+        \frac{q_{\bar{y}}L^3}{2D_{EI}}
+        \left[
+            \frac{1 + \cosh kL}{(kL)^2 \sinh kL} \sinh k \bar{x}
+            -\frac{1}{(kL)^2} \cosh k \bar{x}
+            - \frac{1}{(kL)^2} \left(\frac{2\bar{x}}{L}-1\right)
+        \right]
+
+    .. math::
+
+        M_p(\bar{x}) =
+        \frac{q_{\bar{y}}L^2}{2}
+        \left[
+            \frac{1 + \cosh kL}{(kL) \sinh kL} \cosh k \bar{x}
+            -\frac{1}{(kL)} \sinh k \bar{x}
+            - \frac{2}{(kL)^2}
+        \right]
+
+    .. math::
+
+        V_p(\bar{x}) =
+        -\frac{q_{\bar{y}}L}{2}
+        \left[
+            \frac{1 + \cosh kL}{\sinh kL} \sinh k \bar{x}
+            - \cosh k \bar{x}
+        \right]
+
+    with
+
+    .. math::
+
+        \mathbf{C}^{-1}_{\text{beam}} =
+        \frac{1}{k\,(2(\cosh kL - 1) - kL \sinh kL)}
+        \begin{bmatrix}
+        k (-kL \sinh kL+\cosh kL-1) & -kL \cosh kL+\sinh kL & k (\cosh kL-1) & -\sinh kL+kL \\
+        k^2 \sinh kL & k (\cosh kL-1) & -k^2 \sinh kL & k (\cosh kL-1) \\
+        k (\cosh kL-1) & kL \cosh kL-\sinh kL & -k (\cosh kL-1) & \sinh kL-kL \\
+        -k \sinh kL & -kL \sinh kL+\cosh kL-1 & k \sinh kL & 1-\cosh kL
+        \end{bmatrix}
+
+    If :math:`Q_{\bar{x}}` is zero, the displacement, the rotation, and the section forces are computed as in :code:`beam2s`.
 
     An updated value of the axial force is computed as
 

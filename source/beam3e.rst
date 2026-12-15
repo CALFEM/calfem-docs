@@ -61,7 +61,7 @@ beam3e
     :math:`\qquad`
     :code:`eo`:math:`= [x_{\bar{z}} \;\; y_{\bar{z}} \;\; z_{\bar{z}}]`
 
-    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, etc. as well as the direction of the local beam coordinate system :math:`(\bar{x}, \bar{y}, \bar{z})`. By giving a global vector :math:`(x_{\bar{z}}, y_{\bar{z}}, z_{\bar{z}})` parallel with the positive local :math:`\bar{z}` axis of the beam, the local beam coordinate system is defined.
+    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, etc. as well as the direction of the local beam coordinate system :math:`(\bar{x}, \bar{y}, \bar{z})`. By giving a global vector :math:`(x_{\bar{z}}, y_{\bar{z}}, z_{\bar{z}})` parallel with the positive local :math:`\bar{z}` axis of the beam, the local beam coordinate system is defined. The vector need not be perpendicular to the beam axis: only its component perpendicular to the :math:`\bar{x}` axis is used.
 
     The variable
 

@@ -49,7 +49,7 @@ planqs
     ``planqs`` computes the stresses ``es`` and the strains ``et`` in a quadrilateral element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}`, :math:`\mathbf{D}` and :math:`\mathbf{eq}` are defined in ``planqe``.
-    The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
+    The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract_ed`` as
 
     .. math::
 

@@ -120,7 +120,7 @@ step2
 
     If the values are to be stored only for specific times, the parameter ``times`` specifies at which times the solution will be stored. The values are stored in ``a``, ``da`` and ``d2a``, one column for each requested time according to ``times``. The dimension is then:
 
-        (number of degrees-of-freedom) × (number of requested times + 1)
+        (number of degrees-of-freedom) × (number of requested times)
 
     If the history is to be stored in ``ahist``, ``dahist`` and ``d2ahist`` for some degrees of freedom, the parameter ``dofs`` specifies for which degrees of freedom the history is to be stored. The computed time histories are stored in ``ahist``, ``dahist`` and ``d2ahist``, one row for each requested degree of freedom according to ``dofs``. The dimension is:
 

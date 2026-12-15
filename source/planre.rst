@@ -150,11 +150,11 @@ planre
         \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial x}
         \end{bmatrix}
 
-    If a larger D-matrix than :math:`3 \\times 3` is used for plane stress (:math:`ptype=1`), the D-matrix is reduced to a :math:`3 \\times 3` matrix by static condensation using :math:`\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0`. These stress components are connected with the rows 3, 5 and 6 in the D-matrix respectively.
+    If a larger D-matrix than :math:`3 \times 3` is used for plane stress (:math:`ptype=1`), the D-matrix is reduced to a :math:`3 \times 3` matrix by static condensation using :math:`\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0`. These stress components are connected with the rows 3, 5 and 6 in the D-matrix respectively.
 
-    If a larger D-matrix than :math:`3 \\times 3` is used for plane strain (:math:`ptype=2`), the D-matrix is reduced to a :math:`3 \\times 3` matrix using :math:`\varepsilon_{zz} = \gamma_{xz} = \gamma_{yz} = 0`. This implies that a :math:`3 \\times 3` D-matrix is created by the rows and the columns 1, 2 and 4 from the original D-matrix.
+    If a larger D-matrix than :math:`3 \times 3` is used for plane strain (:math:`ptype=2`), the D-matrix is reduced to a :math:`3 \times 3` matrix using :math:`\varepsilon_{zz} = \gamma_{xz} = \gamma_{yz} = 0`. This implies that a :math:`3 \times 3` D-matrix is created by the rows and the columns 1, 2 and 4 from the original D-matrix.
 
-    Evaluation of the integrals for the rectangular element can be done either analytically or numerically by use of a :math:`2 \\times 2` point Gauss integration. The element load vector :math:`\mathbf{f}_l^e` yields
+    Evaluation of the integrals for the rectangular element can be done either analytically or numerically by use of a :math:`2 \times 2` point Gauss integration. The element load vector :math:`\mathbf{f}_l^e` yields
 
     .. math::
 

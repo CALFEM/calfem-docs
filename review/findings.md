@@ -281,3 +281,66 @@ Run with:
 |----|-----|-------|---------|--------|
 | P7 | L | `exn_beam2g`, `exn_beam2g_b` (Python) | They print no results (the legacy MATLAB pages give the iteration count, the axial forces and the linear and nonlinear displacements), and `es1 = cfc.beam2gs(...)` followed by `QX1 = es1[1]` names the returned tuple `es1`. | wontfix (examples left as they are) |
 | P8 | M | MATLAB manual | No nonlinear examples (S10). Porting `exn_bar2g`, `exn_beam2g`, `exn_beam2g_b` from the legacy manual needs more than conversion: the legacy code plots `edi1`, `edi10` and others that it never computes. Each port would be verified with `run_examples_ml.py` and `compare_examples.py`. `exn_bar2m` would need a Python version as well. | wontfix (focus is the Python manual; nothing is ported) |
+
+---
+
+## Step 5: Theory and equations
+
+### How it was checked
+
+* `review/scripts/theory_check.py` rebuilds each quantity from the formulas
+  printed on a page (stiffness and mass matrices, load vectors, section forces,
+  B and N matrices, Gauss point order, the system functions) and compares it
+  with calfem-python. MATLAB-only functions (`planre`, `plantce`, `plani8`,
+  `plani4f`, `soli8f`, `platrs`) are compared with results from calfem-matlab
+  R2022b, read from a `.mat` file (`CALFEM_ML_MAT`). `step1`/`step2` are
+  compared with reference trapezoidal and Newmark integrators.
+* `review/scripts/math_diff.py` diffs the math on each page against the legacy
+  LaTeX manual (`calfem-manual/*.tex`), to find transcription errors. Its
+  output is noisy; it is a reading aid.
+* Sign errors found by the check were confirmed by hand derivation (beam2gs)
+  or by the boundary conditions (beam2gxs) before the page was changed.
+* Result after the fixes: **251/258 agree**. The 7 failures are library bugs
+  (below) and TH10.
+
+### Fixed
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| TH1 | H | `beam2gs` | The Q terms in v_p, θ_p, M_p and V_p had the wrong sign (as in the legacy manual). Both codes and a hand derivation use +Q. | fixed |
+| TH2 | H | `beam2gxs` | The C⁻¹ prefactor 1/(k(kL sin kL − 2(1 − cos kL))) was missing; v_p, θ_p and M_p each had a sign error; V_p was copied from `beam2gs`; the tension case (cosh/sinh) was not documented. All as in the legacy manual. Rewritten and checked against the code for compression, tension and Q = 0. | fixed |
+| TH3 | H | `beam2ts` | v_p: `L²x̄²/2` should be `L²x̄²/24` (legacy typo). | fixed |
+| TH4 | M | `beam2ds` | `es` is one row per time step, `[-N1 -V1 -M1 N2 V2 M2]`, not a 2 × 3 matrix; "described in `beam2d`" → `beam2de`. | fixed |
+| TH5 | M | `beam3s` | Last row of `es` had T(x̄ₙ₋₁) for T(L); `q_ω` → `q_ω̄`, as in `beam3e`. | fixed |
+| TH6 | M | `flw2qs` | The code takes the plain mean of the four triangles, not an area-weighted mean (`planqs` is area-weighted and the page is right there). The note said Ex, Ey and Ed are matrices (only Ed has one row per element), and "column i" of Ed should be row i. | fixed |
+| TH7 | M | `step1`, `step2` | With `times`, `a` has one column per requested time, not "+1" (checked in both libraries). "Crank-Nicholson" → Crank–Nicolson. | fixed |
+| TH8 | M | `flw3i8e` | Only n = 2 and 3 are supported (both libraries); the page said n = 1, 2, 3. | fixed |
+| TH9 | M | `plantcs` | `es`/`et` always have four components [xx yy zz xy]; the page said "follows the size of D", but `plantcs` takes no D. | fixed |
+| TH11 | L | `planre` | `3 \\times 3` (six times) rendered as a line break: `\times`. | fixed |
+| TH12 | M | 13 `*s` pages, `platrs` | "obtained by the function `extract`": no such function in either library; `extract_ed`. Example pages left as they are. | fixed |
+| TH13 | L | `beam3e` | Added: `eo` need not be perpendicular to the beam axis; only its perpendicular part is used. | fixed |
+| TH14 | L | `platre` | Added: x and y in N̄ are measured from the element centre. | fixed |
+| TH15 | M | `spring1e` (Python) | `cfc.spring1s([k], ed)` fails; a Python note says to give `ep` as the scalar k. | fixed |
+| TH16 | M | `platre` (Python) | `eq` as a list fails; a Python note says to give the scalar q_z or an array. | fixed |
+
+### Open
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| TH10 | H | `platrs` (MATLAB only) | The code returns et = −κ (`et=-inv(D)*M`), the page says κ; and the code's shear forces V do not equal ∇̃M from the page (test: page V = [8.71, −2.99], code V = [−4.59, 1.53]). Either the page or `platrs.m` is wrong. | question |
+| TH17 | L | several pages | Notation: dB/dx versus dB/dx̄ differs between pages; `platrs` uses `\mathtt`; `planre` has unformatted code names, `\mbox`, and "see Section Material". | open (step 7) |
+
+### Library findings (reported, not fixed here)
+
+* Section functions (`bar1s` and every `*s` function with `n`) build the
+  evaluation points with `np.arange`, which sometimes gives n + 1 points:
+  `bar1s` failed in 319 of 3,600 tested L/n pairs (e.g. L = 0.05, n = 3).
+* Python `flw3i8e`/`flw3i8s` are wrong for n = 3 (wrong Gauss points) and
+  return None for n = 1. MATLAB agrees with the page.
+* Lists are rejected where the pages show them: `spring1s([k], ed)`, `platre`
+  with `eq=[qz]`, `beam3e` with a list `eo`, `step1`/`step2` with list
+  `dofs`/`times`.
+* Python `plantf` accepts only 3 or 4 stress components; MATLAB accepts more.
+* Python `flw2te` with eq = 0 returns only `Ke`.
+* MATLAB `soli8f.m` declares the function name `soli8e`; MATLAB `soli8s` and
+  `flw3i8e` print debug output (Python `beam2de` too, L1).

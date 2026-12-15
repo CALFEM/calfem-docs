@@ -175,7 +175,7 @@ beam2gs
     .. math::
 
         v_p(\bar{x}) =
-        -\frac{Q_{\bar{x}}}{D_{EI}}
+        \frac{Q_{\bar{x}}}{D_{EI}}
         \begin{bmatrix}
         0 \\
         0 \\
@@ -188,7 +188,7 @@ beam2gs
     .. math::
 
         \theta_p(\bar{x}) =
-        -\frac{Q_{\bar{x}}}{D_{EI}}
+        \frac{Q_{\bar{x}}}{D_{EI}}
         \begin{bmatrix}
         0 \\
         0 \\
@@ -201,7 +201,7 @@ beam2gs
     .. math::
 
         M_p(\bar{x}) =
-        -Q_{\bar{x}}
+        Q_{\bar{x}}
         \begin{bmatrix}
         0 \\
         0 \\
@@ -214,7 +214,7 @@ beam2gs
     .. math::
 
         V_p(\bar{x}) =
-        Q_{\bar{x}}
+        -Q_{\bar{x}}
         \begin{bmatrix}
         0 \\
         0 \\

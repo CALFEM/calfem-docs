@@ -40,7 +40,7 @@ plantcs
 
     ``plantcs`` computes the stresses ``es`` and the strains ``et`` in a rectangular Turner-Clough element in plane strain or plane stress. The stress and strain components are computed at the center of the element.
 
-    The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, and :math:`\mathbf{ep}` are defined in ``plantce``. The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
+    The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, and :math:`\mathbf{ep}` are defined in ``plantce``. The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract_ed`` as
 
     .. math::
 
@@ -56,7 +56,7 @@ plantcs
 
         \mathrm{et} = \boldsymbol{\varepsilon}^T = [\, \varepsilon_{xx}\; \varepsilon_{yy}\; [\varepsilon_{zz}]\; \gamma_{xy}\; [\gamma_{xz}]\; [\gamma_{yz}]\,]
 
-    contain the stress and strain components. The size of ``es`` and ``et`` follows the size of ``D``. Note that for plane stress :math:`\varepsilon_{zz} \neq 0`, and for plane strain :math:`\sigma_{zz} \neq 0`.
+    contain the stress and strain components. For ``plantcs`` both ``es`` and ``et`` always contain four components, :math:`[\,\sigma_{xx}\; \sigma_{yy}\; \sigma_{zz}\; \sigma_{xy}\,]` and :math:`[\,\varepsilon_{xx}\; \varepsilon_{yy}\; \varepsilon_{zz}\; \gamma_{xy}\,]`. Note that for plane stress :math:`\varepsilon_{zz} \neq 0`, and for plane strain :math:`\sigma_{zz} \neq 0`.
 
 :Theory:
 

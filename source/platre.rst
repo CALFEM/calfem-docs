@@ -82,6 +82,10 @@ platre
 
     then contains the load :math:`q_z` per unit area in the :math:`z`-direction.
 
+    .. only:: python
+
+        In Python, give :code:`eq` as the scalar :math:`q_z` (or a NumPy array); a list is not accepted.
+
 :Theory:
 
     The element stiffness matrix :math:`\mathbf{K}^e` and the
@@ -118,6 +122,8 @@ platre
     .. math::
 
         \bar{\mathbf{N}} = [\, 1 \;\; x \;\; y \;\; x^2 \;\; x y \;\; y^2 \;\; x^3 \;\; x^2 y \;\; x y^2 \;\; y^3 \;\; x^3 y \;\; x y^3 \,]
+
+    with :math:`x` and :math:`y` measured from the centre of the element
 
     .. math::
 

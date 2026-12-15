@@ -39,7 +39,7 @@ flw2i8s
 
     ``flw2i8s`` computes the heat flux vector ``es`` and the temperature gradient ``et`` (or corresponding quantities) in an 8 node isoparametric heat flow element.
 
-    The input variables ``ex``, ``ey``, ``ep`` and the matrix ``D`` are defined in ``flw2i8e``. The vector ``ed`` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
+    The input variables ``ex``, ``ey``, ``ep`` and the matrix ``D`` are defined in ``flw2i8e``. The vector ``ed`` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract_ed`` as
 
     .. math::
 
