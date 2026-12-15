@@ -156,7 +156,7 @@ exs_beam2
         K = cfc.assem(edof[1, :], K, Ke2)
         K, f = cfc.assem(edof[2, :], K, Ke3, f, fe3)
 
-    The system of equations is solved by specifying boundary conditions and using :func:`solveq`:
+    The system of equations is solved by specifying boundary conditions and using :ref:`solveq`:
 
     .. tabs::
 

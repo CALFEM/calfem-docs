@@ -39,8 +39,8 @@ exd_beam2_t
 
         Time history of the impact load
 
-    The load is generated using the :func:`gfunc` function.
-    The time integration is performed by the :func:`step2` function.
+    The load is generated using the :ref:`gfunc` function.
+    The time integration is performed by the :ref:`step2` function.
     Because there is no damping present, the **C**-matrix is entered as **None**.
 
 :Example:

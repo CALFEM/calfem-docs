@@ -119,7 +119,7 @@ exs_bar2_l
             cfc.assem(eltopo, K, Ke)
 
 
-    The system of equations is solved by specifying boundary conditions and using :func:`solveq`:
+    The system of equations is solved by specifying boundary conditions and using :ref:`solveq`:
 
     .. tabs::
 
@@ -174,7 +174,7 @@ exs_bar2_l
 
     The displacement at the point of loading is :math:`-1.7 \times 10^{-3}` m in the x-direction and :math:`-11.3 \times 10^{-3}` m in the y-direction. At the upper support the horizontal force is :math:`-0.866` MN and the vertical :math:`0.240` MN. At the lower support the forces are :math:`0.616` MN and :math:`0.193` MN, respectively.
 
-    Normal forces are evaluated from element displacements. These are obtained from the global displacements using :func:`extract_ed` and the forces are calculated using :func:`bar2s`:
+    Normal forces are evaluated from element displacements. These are obtained from the global displacements using :ref:`extract_ed` and the forces are calculated using :ref:`bar2s`:
 
     .. tabs::
 
@@ -213,7 +213,7 @@ exs_bar2_l
 
     The largest normal force :math:`N=0.626` MN is obtained in element 1 and is equivalent to a normal stress :math:`\sigma=250` MPa.
 
-    To reduce the quantity of input data, the element coordinate matrices :code:`ex` and :code:`ey` can alternatively be created from a global coordinate matrix :code:`coord` and a global topology matrix :code:`dof` using :func:`coord_extract`:
+    To reduce the quantity of input data, the element coordinate matrices :code:`ex` and :code:`ey` can alternatively be created from a global coordinate matrix :code:`coord` and a global topology matrix :code:`dof` using :ref:`coord_extract <coordxtr>`:
 
     .. code-block:: python
 

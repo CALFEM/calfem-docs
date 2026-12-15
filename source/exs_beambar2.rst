@@ -87,7 +87,7 @@ exs_beambar2
         ey4 = np.array([0, 2])
         ey5 = np.array([0, 2])
 
-    The element stiffness matrices are computed using :func:`beam2e` for beam elements and :func:`bar2e` for bar elements. Element load vectors from distributed loads are also computed:
+    The element stiffness matrices are computed using :ref:`beam2e` for beam elements and :ref:`bar2e` for bar elements. Element load vectors from distributed loads are also computed:
 
     .. code-block:: python
 
@@ -98,7 +98,7 @@ exs_beambar2
         Ke4 = cfc.bar2e(ex4, ey4, ep4)
         Ke5 = cfc.bar2e(ex5, ey5, ep4)
 
-    The global stiffness matrix and load vector are assembled using :func:`assem`:
+    The global stiffness matrix and load vector are assembled using :ref:`assem`:
 
     .. code-block:: python
 
@@ -108,7 +108,7 @@ exs_beambar2
         K = cfc.assem(edof2[0, :], K, Ke4)
         K = cfc.assem(edof2[1, :], K, Ke5)
 
-    The system of equations is solved by specifying boundary conditions and using :func:`solveq`. The vertical displacement at the end of the beam is 13.0 mm:
+    The system of equations is solved by specifying boundary conditions and using :ref:`solveq`. The vertical displacement at the end of the beam is 13.0 mm:
 
     .. tabs::
 
@@ -170,7 +170,7 @@ exs_beambar2
 
     Maximum vertical displacement: 0.009 m = 9.5 mm
 
-    The section forces are calculated using :func:`beam2s` and :func:`bar2s` from element displacements. This yields normal forces of -35.4 kN and -152.5 kN in the bars and maximum moment of 20.0 kNm in the beam:
+    The section forces are calculated using :ref:`beam2s` and :ref:`bar2s` from element displacements. This yields normal forces of -35.4 kN and -152.5 kN in the bars and maximum moment of 20.0 kNm in the beam:
 
     .. tabs::
 

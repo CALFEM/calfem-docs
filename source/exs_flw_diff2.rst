@@ -161,7 +161,7 @@ exs_flw_diff2
                 |  2.5420e-04 |
                 +-------------+
 
-    The element flux vectors are calculated from element concentrations using :func:`flw2qs`:
+    The element flux vectors are calculated from element concentrations using :ref:`flw2qs`:
 
     .. code-block:: python
 
