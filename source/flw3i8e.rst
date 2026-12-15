@@ -1,4 +1,15 @@
 .. _flw3i8e:
+.. index::
+   single: flw3i8e
+   single: 8 node heat flow element
+   single: isoparametric element
+   single: heat flow
+   single: 3D flow
+   pair: finite element; thermal
+   pair: isoparametric; element
+   pair: heat; flow
+   pair: 3D; flow
+   pair: hexahedral; element
 
 flw3i8e
 ^^^^^^^

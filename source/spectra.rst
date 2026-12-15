@@ -1,4 +1,11 @@
 .. _spectra:
+.. index::
+   single: spectra
+   single: response spectrum
+   single: seismic analysis
+   single: dynamic analysis
+   pair: earthquake; response spectrum
+   pair: dynamics; design
 
 spectra
 ^^^^^^^

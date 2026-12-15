@@ -1,4 +1,13 @@
 .. _planqs:
+.. index::
+   single: planqs
+   single: quadrilateral element
+   single: plane stress
+   single: plane strain
+   pair: finite element; stress
+   pair: plane; stress
+   pair: post-processing; stress
+   pair: quadrilateral; stress
 
 planqs
 ^^^^^^

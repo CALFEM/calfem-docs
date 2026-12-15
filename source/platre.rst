@@ -1,4 +1,13 @@
 .. _platre:
+.. index::
+   single: platre
+   single: plate element
+   single: rectangular plate
+   single: Kirchhoff plate
+   pair: finite element; plate
+   pair: stiffness; matrix
+   pair: plate; bending
+   pair: rectangular; element
 
 platre
 ^^^^^^

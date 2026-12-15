@@ -1,4 +1,14 @@
 .. _plantf:
+.. index::
+   single: plantf
+   single: internal force vector
+   single: triangular element
+   single: plane strain
+   single: plane stress
+   pair: finite element; internal forces
+   pair: triangular; element
+   pair: nonlinear; analysis
+   pair: 2D; element
 
 plantf
 ^^^^^^

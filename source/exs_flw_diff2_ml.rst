@@ -3,6 +3,8 @@
 exs_flw_diff2
 ^^^^^^^^^^^^^
 
+.. index:: exs_flw_diff2
+
 :Purpose:
 
     Show how to solve a two-dimensional diffusion problem.

@@ -1,12 +1,20 @@
 .. _dyna2:
-.. index:: dyna2, dynamic analysis, differential equations
+.. index::
+   single: dyna2
+   single: dynamic analysis
+   single: differential equations
+   single: time integration
+   pair: dynamics; uncoupled equations
+   pair: modal analysis; time stepping
 
 dyna2
 ^^^^^
 
 .. include:: _snippets/matlab_only.rst
 
-Compute the dynamic solution to a set of uncoupled second-order differential equations.
+:Purpose:
+
+    Compute the dynamic solution to a set of uncoupled second-order differential equations.
 
 :Syntax:
 

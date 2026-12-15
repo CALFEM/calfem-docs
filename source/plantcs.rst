@@ -1,4 +1,13 @@
 .. _plantcs:
+.. index::
+   single: plantcs
+   single: Turner-Clough element
+   single: rectangular element
+   single: plane stress
+   single: plane strain
+   pair: finite element; stress
+   pair: post-processing; stress
+   pair: rectangular; stress
 
 plantcs
 ^^^^^^^

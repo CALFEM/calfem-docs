@@ -1,4 +1,14 @@
 .. _planre:
+.. index::
+   single: planre
+   single: Melosh element
+   single: rectangular element
+   single: plane stress
+   single: plane strain
+   pair: finite element; plane
+   pair: stiffness; matrix
+   pair: rectangular; element
+   pair: 2D; element
 
 planre
 ^^^^^^

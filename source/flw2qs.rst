@@ -1,4 +1,13 @@
 .. _flw2qs:
+.. index::
+   single: flw2qs
+   single: quadrilateral flow element
+   single: heat flux
+   single: temperature gradient
+   pair: finite element; thermal
+   pair: heat; flux
+   pair: 2D; flow
+   pair: post-processing; flux
 
 flw2qs
 ^^^^^^

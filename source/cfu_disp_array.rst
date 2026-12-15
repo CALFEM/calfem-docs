@@ -1,4 +1,9 @@
 .. _cfu_disp_array:
+.. index::
+   single: disp_array
+   single: calfem.utils.disp_array
+   pair: output; table
+   pair: display; array
 
 disp_array
 ^^^^^^^^^^

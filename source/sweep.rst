@@ -1,4 +1,11 @@
 .. _sweep:
+.. index::
+   single: sweep
+   single: frequency response
+   single: complex frequency response
+   single: dynamic analysis
+   pair: dynamics; frequency domain
+   pair: frequency; response function
 
 sweep
 ^^^^^

@@ -1,5 +1,11 @@
 .. _gfunc:
-.. index:: gfunc, dynamic analysis, time functions, interpolation
+.. index::
+   single: gfunc
+   single: time function
+   single: linear interpolation
+   single: dynamic analysis
+   pair: load; time history
+   pair: dynamics; time function
 
 gfunc
 ^^^^^

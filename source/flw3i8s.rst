@@ -1,4 +1,15 @@
 .. _flw3i8s:
+.. index::
+   single: flw3i8s
+   single: 8 node heat flow element
+   single: heat flux
+   single: temperature gradient
+   single: 3D flow
+   pair: finite element; thermal
+   pair: heat; flux
+   pair: 3D; flow
+   pair: post-processing; flux
+   pair: isoparametric; element
 
 flw3i8s
 ^^^^^^^

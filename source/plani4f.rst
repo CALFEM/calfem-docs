@@ -1,4 +1,14 @@
 .. _plani4f:
+.. index::
+   single: plani4f
+   single: internal force vector
+   single: 4 node element
+   single: plane strain
+   single: plane stress
+   pair: finite element; internal forces
+   pair: isoparametric; element
+   pair: nonlinear; analysis
+   pair: 2D; element
 
 plani4f
 ^^^^^^^

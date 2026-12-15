@@ -1,4 +1,13 @@
 .. _soli8f:
+.. index::
+   single: soli8f
+   single: internal force vector
+   single: 8 node solid element
+   single: 3D solid
+   pair: finite element; internal forces
+   pair: isoparametric; element
+   pair: nonlinear; analysis
+   pair: 3D; element
 
 soli8f
 ^^^^^^

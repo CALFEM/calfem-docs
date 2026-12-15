@@ -3,6 +3,8 @@
 exd_beam2_m
 ^^^^^^^^^^^
 
+.. index:: exd_beam2_m
+
 :Purpose:
 
     Set up the finite element model and perform eigenvalue analysis for a simple frame structure.

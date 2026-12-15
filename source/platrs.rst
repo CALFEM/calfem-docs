@@ -1,4 +1,13 @@
 .. _platrs:
+.. index::
+   single: platrs
+   single: plate element
+   single: rectangular plate
+   single: section forces
+   pair: finite element; plate
+   pair: plate; moments
+   pair: post-processing; section forces
+   pair: rectangular; element
 
 platrs
 ^^^^^^

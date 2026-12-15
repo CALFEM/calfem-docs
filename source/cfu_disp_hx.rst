@@ -1,4 +1,11 @@
 .. _cfu_disp_hx:
+.. index::
+   single: disp_h1
+   single: disp_h2
+   single: disp_h3
+   single: calfem.utils.disp_h1
+   pair: output; heading
+   pair: Jupyter; output
 
 disp_h[1-3]
 ^^^^^^^^^^^

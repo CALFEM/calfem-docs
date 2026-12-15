@@ -1,4 +1,13 @@
 .. _planrs:
+.. index::
+   single: planrs
+   single: Melosh element
+   single: rectangular element
+   single: plane stress
+   single: plane strain
+   pair: finite element; stress
+   pair: post-processing; stress
+   pair: rectangular; stress
 
 planrs
 ^^^^^^

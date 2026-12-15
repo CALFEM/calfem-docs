@@ -1,5 +1,11 @@
 .. _fft:
-.. index:: fft, fast fourier transform, fft, frequency domain, time domain
+.. index::
+   single: fft
+   single: fast Fourier transform
+   single: frequency domain
+   single: time domain
+   pair: Fourier; transform
+   pair: dynamics; frequency domain
 
 fft
 ^^^

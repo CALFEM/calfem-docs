@@ -141,7 +141,7 @@ for p in sorted(Path(args.src).glob("*.rst")):
     if kind == "function":
         required = ["Purpose", "Syntax", "Description"]
         if re.search(r"(e|s|f)$", name) and re.match(r"(bar|beam|flw|plan|plat|soli|spring)", name) \
-                or name in ("hooke", "mises", "dmises"):
+                or name == "hooke":  # mises/dmises have no theory, as in the original manual
             required.append("Theory")
         missing = [f for f in required if f not in seen]
         order_ok = [f for f in ORDER if f in seen] == seen
