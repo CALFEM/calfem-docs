@@ -1,7 +1,7 @@
 .. _exd_beam2_b_ml:
 
 exd_beam2_b
-^^^^^^^^^^^^
+^^^^^^^^^^^
 
 .. index:: exd_beam2_b
 

@@ -1,7 +1,7 @@
 .. _soli8f:
 
 soli8f
-^^^^^^^
+^^^^^^
 
 .. include:: _snippets/matlab_only.rst
 
