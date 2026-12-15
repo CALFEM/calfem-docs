@@ -178,7 +178,7 @@ def fix_M2(name, lines):
     n = 0
     for i, l in enumerate(lines):
         new = re.sub(r"\{(\\mathbf\{[^{}]+\})\}", r"\1", l)
-        new = re.sub(r"\\boldsymbol\{", r"\\mathbf{", new)
+        new = re.sub(r"\\boldsymbol\{([A-Za-z]+)\}", r"\\mathbf{\1}", new)  # Greek keeps \boldsymbol
         new = re.sub(r"\{\\bf\s+([^{}]+?)\}", r"\\mathbf{\1}", new)
         if new != l:
             lines[i] = new

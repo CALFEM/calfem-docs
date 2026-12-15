@@ -59,11 +59,11 @@ plants
 
     .. math::
 
-        \boldsymbol{\varepsilon} = \bar{\mathbf{B}}\, \mathbf{C}^{-1}\, \mathbf{a}^e
+        \boldsymbol{\varepsilon} = \bar\mathbf{B}\, \mathbf{C}^{-1}\, \mathbf{a}^e
 
     .. math::
 
         \boldsymbol{\sigma} = \mathbf{D}\, \boldsymbol{\varepsilon}
 
-    where the matrices :math:`\mathbf{D}`, :math:`\bar{\mathbf{B}}`, :math:`\mathbf{C}` and :math:`\mathbf{a}^e` are described in ``plante``.
+    where the matrices :math:`\mathbf{D}`, :math:`\bar\mathbf{B}`, :math:`\mathbf{C}` and :math:`\mathbf{a}^e` are described in ``plante``.
     Note that both the strains and the stresses are constant in the element.

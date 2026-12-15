@@ -42,11 +42,11 @@ step2
 
     .. math::
 
-        \mathbf{M} \ddot{\mathbf{a}} + \mathbf{C} \dot{\mathbf{a}} + \mathbf{K} \mathbf{a} = \mathbf{f}(x, t), \\
+        \mathbf{M} \ddot\mathbf{a} + \mathbf{C} \dot\mathbf{a} + \mathbf{K} \mathbf{a} = \mathbf{f}(x, t), \\
         \mathbf{a}(0) = \mathbf{a}_0, \\
-        \dot{\mathbf{a}}(0) = \mathbf{v}_0.
+        \dot\mathbf{a}(0) = \mathbf{v}_0.
 
-    In structural mechanics problems, ``K``, ``C`` and ``M`` represent the :math:`n \times n` stiffness, damping and mass matrices, respectively. ``a`` is the displacement, ``da`` ( = :math:`\dot{\mathbf{a}}` ) is the velocity and ``d2a`` ( = :math:`\ddot{\mathbf{a}}` ) is the acceleration.
+    In structural mechanics problems, ``K``, ``C`` and ``M`` represent the :math:`n \times n` stiffness, damping and mass matrices, respectively. ``a`` is the displacement, ``da`` ( = :math:`\dot\mathbf{a}` ) is the velocity and ``d2a`` ( = :math:`\ddot\mathbf{a}` ) is the acceleration.
 
     The matrix ``f`` contains the time-dependent load vectors. If no external loads are active, use ``[]`` for ``f``. The matrix ``f`` is organized as:
 
@@ -100,7 +100,7 @@ step2
     | 0                   | :math:`\frac{1}{2}` | Central difference                            |
     +---------------------+---------------------+-----------------------------------------------+
 
-    The computed values of :math:`\mathbf{a}`, :math:`\dot{\mathbf{a}}` and :math:`\ddot{\mathbf{a}}` are stored in ``a``, ``da`` and ``d2a``, respectively. The first column contains the initial values and the following columns contain the values for each time step.
+    The computed values of :math:`\mathbf{a}`, :math:`\dot\mathbf{a}` and :math:`\ddot\mathbf{a}` are stored in ``a``, ``da`` and ``d2a``, respectively. The first column contains the initial values and the following columns contain the values for each time step.
 
     The dimension of ``a``, ``da`` and ``d2a`` is:
 

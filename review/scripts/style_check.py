@@ -34,7 +34,7 @@ RULES = {
     "C1": "'.. code::' instead of '.. code-block::'",
     "C2": "code block without a language",
     "M1": "LaTeX inside :code:",
-    "M2": "bold matrix written {\\mathbf{X}} or with \\bf / \\boldsymbol",
+    "M2": "bold matrix written {\\mathbf{X}}, \\bf, or \\boldsymbol on a Latin letter",
     "R1": ":func: role (resolves to nothing; use :ref:)",
     "T1": "terminology (see style.md section 9)",
 }
@@ -170,7 +170,7 @@ for p in sorted(Path(args.src).glob("*.rst")):
         for mm in re.finditer(r":code:`([^`]*)`", l):
             if "\\" in mm.group(1):
                 hit("M1", rel, i, mm.group(0))
-        for mm in re.finditer(r"\{\\mathbf\{\w+\}\}|\\bf\b|\\boldsymbol", l):
+        for mm in re.finditer(r"\{\\mathbf\{\w+\}\}|\\bf\b|\\boldsymbol\{[A-Za-z]+\}", l):
             hit("M2", rel, i, mm.group(0))
         for mm in re.finditer(r":func:`[^`]+`", l):
             hit("R1", rel, i, mm.group(0))

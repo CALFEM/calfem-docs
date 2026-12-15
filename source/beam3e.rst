@@ -49,7 +49,7 @@ beam3e
 
 :Description:
 
-    :code:`beam3e` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a three dimensional beam element.
+    :code:`beam3e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a three dimensional beam element.
 
     The input variables
 
@@ -81,13 +81,13 @@ beam3e
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G}
 
     where
 
     .. math::
 
-        \bar{\mathbf{K}}^e = \left[
+        \bar\mathbf{K}^e = \left[
         \begin{array}{cccccccccccc}
         \frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 \\
         0 & \frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & \frac{6D_{EI_{\bar z}}}{L^2} & 0 & -\frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & \frac{6D_{EI_{\bar z}}}{L^2} \\
@@ -159,13 +159,13 @@ beam3e
 
     .. math::
 
-        \mathbf{f}_l^e = \mathbf{G}^T \bar{\mathbf{f}}_l^e
+        \mathbf{f}_l^e = \mathbf{G}^T \bar\mathbf{f}_l^e
 
     where
 
     .. math::
 
-        \bar{\mathbf{f}}_l^e =
+        \bar\mathbf{f}_l^e =
         \begin{bmatrix}
         \dfrac{q_{\bar{x}}L}{2} \\
         \dfrac{q_{\bar{y}}L}{2} \\

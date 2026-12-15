@@ -72,18 +72,18 @@ platre
 
     .. math::
 
-        \mathbf{K}^e = (\mathbf{C}^{-1})^T \int_A \bar{\mathbf{B}}^T
-        \tilde{\mathbf{D}} \, \bar{\mathbf{B}} \, dA \, \mathbf{C}^{-1}
+        \mathbf{K}^e = (\mathbf{C}^{-1})^T \int_A \bar\mathbf{B}^T
+        \tilde\mathbf{D} \, \bar\mathbf{B} \, dA \, \mathbf{C}^{-1}
 
     .. math::
 
-        \mathbf{f}_l^e = (\mathbf{C}^{-1})^T \int_A \bar{\mathbf{N}}^T q_z \, dA
+        \mathbf{f}_l^e = (\mathbf{C}^{-1})^T \int_A \bar\mathbf{N}^T q_z \, dA
 
     where the constitutive matrix
 
     .. math::
 
-        \tilde{\mathbf{D}} = \frac{t^3}{12} \mathbf{D}
+        \tilde\mathbf{D} = \frac{t^3}{12} \mathbf{D}
 
     and where :math:`\mathbf{D}` is defined by :math:`D`.
 
@@ -93,13 +93,13 @@ platre
 
     .. math::
 
-        w(x, y) = \mathbf{N}^e \mathbf{a}^e = \bar{\mathbf{N}} \mathbf{C}^{-1} \mathbf{a}^e
+        w(x, y) = \mathbf{N}^e \mathbf{a}^e = \bar\mathbf{N} \mathbf{C}^{-1} \mathbf{a}^e
 
     where
 
     .. math::
 
-        \bar{\mathbf{N}} = [\, 1 \;\; x \;\; y \;\; x^2 \;\; x y \;\; y^2 \;\; x^3 \;\; x^2 y \;\; x y^2 \;\; y^3 \;\; x^3 y \;\; x y^3 \,]
+        \bar\mathbf{N} = [\, 1 \;\; x \;\; y \;\; x^2 \;\; x y \;\; y^2 \;\; x^3 \;\; x^2 y \;\; x y^2 \;\; y^3 \;\; x^3 y \;\; x y^3 \,]
 
     .. math::
 
@@ -130,11 +130,11 @@ platre
 
         a = \frac{1}{2}(x_3 - x_1) \qquad b = \frac{1}{2}(y_3 - y_1)
 
-    The matrix :math:`\bar{\mathbf{B}}` is obtained as
+    The matrix :math:`\bar\mathbf{B}` is obtained as
 
     .. math::
 
-        \bar{\mathbf{B}} = \stackrel{*}{\nabla} \bar{\mathbf{N}} =
+        \bar\mathbf{B} = \stackrel{*}{\nabla} \bar\mathbf{N} =
         \left[
         \begin{array}{cccccccccccc}
         0 & 0 & 0 & 2 & 0 & 0 & 6x & 2y & 0 & 0 & 6xy & 0 \\

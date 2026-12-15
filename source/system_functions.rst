@@ -29,13 +29,13 @@ dynamic systems of coupled ordinary differential equations according to
 
 .. math::
 
-    \mathbf{C} \dot{\mathbf{a}} + \mathbf{K} \mathbf{a} = \mathbf{f}
+    \mathbf{C} \dot\mathbf{a} + \mathbf{K} \mathbf{a} = \mathbf{f}
 
 for first-order systems and
 
 .. math::
 
-    \mathbf{M} \ddot{\mathbf{a}} + \mathbf{C} \dot{\mathbf{a}} + \mathbf{K} \mathbf{a} = \mathbf{f}
+    \mathbf{M} \ddot\mathbf{a} + \mathbf{C} \dot\mathbf{a} + \mathbf{K} \mathbf{a} = \mathbf{f}
 
 for second-order systems. First-order systems occur typically in transient
 heat conduction and second-order systems occur in structural dynamics.

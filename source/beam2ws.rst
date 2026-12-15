@@ -98,7 +98,7 @@ beam2ws
 
     .. math::
 
-        \bar{\mathbf{a}}^e =
+        \bar\mathbf{a}^e =
         \begin{bmatrix}
         \bar{u}_1 \\ \bar{u}_2 \\ \bar{u}_3 \\ \bar{u}_4 \\ \bar{u}_5 \\ \bar{u}_6
         \end{bmatrix}
@@ -109,13 +109,13 @@ beam2ws
 
     .. math::
 
-        \bar{\mathbf{a}}^e_{\text{bar}} =
+        \bar\mathbf{a}^e_{\text{bar}} =
         \begin{bmatrix}
         \bar{u}_1 \\
         \bar{u}_4
         \end{bmatrix}
         \qquad
-        \bar{\mathbf{a}}^e_{\text{beam}} =
+        \bar\mathbf{a}^e_{\text{beam}} =
         \begin{bmatrix}
         \bar{u}_2 \\ \bar{u}_3 \\ \bar{u}_5 \\ \bar{u}_6
         \end{bmatrix}
@@ -124,11 +124,11 @@ beam2ws
 
     .. math::
 
-        u(\bar{x}) = \mathbf{N}_{\text{bar}} \bar{\mathbf{a}}^e_{\text{bar}} + u_p(\bar{x})
+        u(\bar{x}) = \mathbf{N}_{\text{bar}} \bar\mathbf{a}^e_{\text{bar}} + u_p(\bar{x})
 
     .. math::
 
-        N(\bar{x}) = D_{EA} \mathbf{B}_{\text{bar}} \bar{\mathbf{a}}^e_{\text{bar}} + N_p(\bar{x})
+        N(\bar{x}) = D_{EA} \mathbf{B}_{\text{bar}} \bar\mathbf{a}^e_{\text{bar}} + N_p(\bar{x})
 
     where
 
@@ -146,7 +146,7 @@ beam2ws
         \begin{bmatrix}
         \frac{\bar{x}^2-L\bar{x}}{2} & \frac{\bar{x}^3-L^2\bar{x}}{6}
         \end{bmatrix}
-        \mathbf{C}^{-1}_{\text{bar}} \bar{\mathbf{a}}^e_{\text{bar}}
+        \mathbf{C}^{-1}_{\text{bar}} \bar\mathbf{a}^e_{\text{bar}}
         - \frac{q_{\bar{x}}}{D_{EA}}\left(\frac{\bar{x}^2}{2}-\frac{L\bar{x}}{2}\right)
 
     .. math::
@@ -155,7 +155,7 @@ beam2ws
         \begin{bmatrix}
         \frac{2\bar{x}-L}{2} & \frac{3\bar{x}^2-L^2}{6}
         \end{bmatrix}
-        \mathbf{C}^{-1}_{\text{bar}} \bar{\mathbf{a}}^e_{\text{bar}}
+        \mathbf{C}^{-1}_{\text{bar}} \bar\mathbf{a}^e_{\text{bar}}
         - q_{\bar{x}}\left(\bar{x}-\frac{L}{2}\right)
 
     in which :math:`D_{EA}`, :math:`k_{\bar{x}}`, :math:`L`, and :math:`q_{\bar{x}}`
@@ -173,15 +173,15 @@ beam2ws
 
     .. math::
 
-        v(\bar{x}) = \mathbf{N}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}} + v_p(\bar{x})
+        v(\bar{x}) = \mathbf{N}_{\text{beam}} \bar\mathbf{a}^e_{\text{beam}} + v_p(\bar{x})
 
     .. math::
 
-        M(\bar{x}) = D_{EI} \mathbf{B}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}} + M_p(\bar{x})
+        M(\bar{x}) = D_{EI} \mathbf{B}_{\text{beam}} \bar\mathbf{a}^e_{\text{beam}} + M_p(\bar{x})
 
     .. math::
 
-        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\text{beam}}}{dx} \bar{\mathbf{a}}^e_{\text{beam}} + V_p(\bar{x})
+        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}_{\text{beam}}}{dx} \bar\mathbf{a}^e_{\text{beam}} + V_p(\bar{x})
 
     where
 
@@ -206,7 +206,7 @@ beam2ws
         \frac{\bar{x}^6-4L^3\bar{x}^3+3L^4\bar{x}^2}{360} \\
         \frac{\bar{x}^7-5L^4\bar{x}^3+4L^5\bar{x}^2}{840}
         \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}}
+        \mathbf{C}^{-1}_{\text{beam}} \bar\mathbf{a}^e_{\text{beam}}
         + \frac{q_{\bar{y}}}{D_{EI}}\left(\frac{\bar{x}^4}{24}-\frac{L\bar{x}^3}{12}+\frac{L^2\bar{x}^2}{24}\right)
 
     .. math::
@@ -218,7 +218,7 @@ beam2ws
         \frac{5\bar{x}^4-4L^3\bar{x}+L^4}{60} \\
         \frac{21\bar{x}^5-15L^4\bar{x}+4L^5}{420}
         \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}}
+        \mathbf{C}^{-1}_{\text{beam}} \bar\mathbf{a}^e_{\text{beam}}
         + q_{\bar{y}}\left(\frac{\bar{x}^2}{2}-\frac{L\bar{x}}{2}+\frac{L^2}{12}\right)
 
     .. math::
@@ -230,7 +230,7 @@ beam2ws
         \frac{5\bar{x}^3-L^3}{15} \\
         \frac{7\bar{x}^4-L^4}{28}
         \end{bmatrix}^T
-        \mathbf{C}^{-1}_{\text{beam}} \bar{\mathbf{a}}^e_{\text{beam}}
+        \mathbf{C}^{-1}_{\text{beam}} \bar\mathbf{a}^e_{\text{beam}}
         - q_{\bar{y}}\left(\bar{x}-\frac{L}{2}\right)
 
     in which :math:`D_{EI}`, :math:`k_{\bar{y}}`, :math:`L`, and :math:`q_{\bar{y}}`

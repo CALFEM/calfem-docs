@@ -64,7 +64,7 @@ platrs
         \kappa_{xy}
         \end{array}
         \right] =
-        \bar{\mathbf{B}}\,\mathbf{C}^{-1}\,\mathbf{a}^e
+        \bar\mathbf{B}\,\mathbf{C}^{-1}\,\mathbf{a}^e
 
     .. math::
 
@@ -76,7 +76,7 @@ platrs
         M_{xy}
         \end{array}
         \right] =
-        \tilde{\mathbf{D}}\,\boldsymbol{\kappa}
+        \tilde\mathbf{D}\,\boldsymbol{\kappa}
 
     .. math::
 
@@ -89,7 +89,7 @@ platrs
         \right] =
         \tilde{\nabla}\,\mathbf{M}
 
-    where the matrices :math:`\tilde{\mathbf{D}}`, :math:`\bar{\mathbf{B}}`, :math:`\mathbf{C}` and :math:`\mathbf{a}^e` are described in :math:`\mathtt{platre}`, and where
+    where the matrices :math:`\tilde\mathbf{D}`, :math:`\bar\mathbf{B}`, :math:`\mathbf{C}` and :math:`\mathbf{a}^e` are described in :math:`\mathtt{platre}`, and where
 
     .. math::
 

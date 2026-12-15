@@ -153,7 +153,7 @@ exs_bar2
                 0.0000e+00  0.0000e+00   0.0000e+00   0.0000e+00   0.0000e+00   0.0000e+00  0.0000e+00   0.0000e+00
                 0.0000e+00  0.0000e+00   0.0000e+00   0.0000e+00   0.0000e+00  -5.0000e+07  0.0000e+00   5.0000e+07
 
-    The system of equations :math:`\boldsymbol{Ka}=\boldsymbol{f}` is solved by specifying the boundary conditions and using :func:`solveq`:
+    The system of equations :math:`\mathbf{Ka}=\mathbf{f}` is solved by specifying the boundary conditions and using :func:`solveq`:
 
     .. tabs::
 

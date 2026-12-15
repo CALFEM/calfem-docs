@@ -50,7 +50,7 @@ beam2gxe
 
 :Description:
 
-    :code:`beam2gxe` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional beam element with geometric nonlinearity considering exact solution.
+    :code:`beam2gxe` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional beam element with geometric nonlinearity considering exact solution.
 
     The input variables:
 
@@ -80,14 +80,14 @@ beam2gxe
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G}
 
     where :math:`\mathbf{G}` is described in :code:`beam2e`
-    and :math:`\bar{\mathbf{K}}^e` is given by
+    and :math:`\bar\mathbf{K}^e` is given by
 
     .. math::
 
-        \bar{\mathbf{K}}^e = \begin{bmatrix}
+        \bar\mathbf{K}^e = \begin{bmatrix}
         \frac{D_{EA}}{L} & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 \\
         0 & \frac{12 D_{EI}}{L^3} \phi_5 & \frac{6 D_{EI}}{L^2} \phi_2 & 0 & -\frac{12 D_{EI}}{L^3} \phi_5 & \frac{6 D_{EI}}{L^2} \phi_2 \\
         0 & \frac{6 D_{EI}}{L^2} \phi_2 & \frac{4 D_{EI}}{L} \phi_3 & 0 & -\frac{6 D_{EI}}{L^2} \phi_2 & \frac{2 D_{EI}}{L} \phi_4 \\
@@ -142,13 +142,13 @@ beam2gxe
 
     .. math::
 
-        \mathbf{f}^e_l = \mathbf{G}^T \bar{\mathbf{f}}^e_l
+        \mathbf{f}^e_l = \mathbf{G}^T \bar\mathbf{f}^e_l
 
     where
 
     .. math::
 
-        \bar{\mathbf{f}}^e_l = q_{\bar{y}} L \begin{bmatrix} 0 \\ \frac{1}{2} \\ \frac{L}{12} \psi \\ 0 \\ \frac{1}{2} \\ -\frac{L}{12} \psi \end{bmatrix}
+        \bar\mathbf{f}^e_l = q_{\bar{y}} L \begin{bmatrix} 0 \\ \frac{1}{2} \\ \frac{L}{12} \psi \\ 0 \\ \frac{1}{2} \\ -\frac{L}{12} \psi \end{bmatrix}
 
     For an axial compressive force (:math:`Q_{\bar{x}} < 0`):
 

@@ -49,7 +49,7 @@ beam2e
 
 :Description:
 
-    :code:`beam2e` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional beam element.
+    :code:`beam2e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional beam element.
 
     The input variables
 
@@ -61,7 +61,7 @@ beam2e
 
     supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross-section area :math:`A`, and the moment of inertia :math:`I`.
 
-    The element load vector :math:`{\mathbf{f}}_l^e` can also be computed if a uniformly distributed transverse load is applied to the element. The optional input variable
+    The element load vector :math:`\mathbf{f}_l^e` can also be computed if a uniformly distributed transverse load is applied to the element. The optional input variable
 
     :code:`eq`:math:`= [q_{\bar{x}} \; q_{\bar{y}}]`
 
@@ -85,13 +85,13 @@ beam2e
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G}
 
     where
 
     .. math::
 
-        \bar{\mathbf{K}}^e =
+        \bar\mathbf{K}^e =
         \begin{bmatrix}
         \frac{D_{EA}}{L} & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 \\
         0 & \frac{12D_{EI}}{L^3} & \frac{6D_{EI}}{L^2} & 0 & -\frac{12D_{EI}}{L^3} & \frac{6D_{EI}}{L^2} \\
@@ -132,13 +132,13 @@ beam2e
 
     .. math::
 
-        \mathbf{f}^e_l = \mathbf{G}^T \bar{\mathbf{f}}^e_l
+        \mathbf{f}^e_l = \mathbf{G}^T \bar\mathbf{f}^e_l
 
     where
 
     .. math::
 
-        \bar{\mathbf{f}}^e_l =
+        \bar\mathbf{f}^e_l =
         \begin{bmatrix}
         \frac{q_{\bar{x}}L}{2} \\
         \frac{q_{\bar{y}}L}{2} \\

@@ -64,7 +64,7 @@ An example of a call to the element library is:
 
         Ke = cfc.spring1e(ep)
 
-where the two-by-two element stiffness matrix :math:`{\mathbf{K}}^e` for a spring element is computed and stored in the variable :code:`Ke`. The input argument is given within parentheses :code:`( )` after the name of the function and is in this case :code:`ep`, containing the spring stiffness :math:`k`. Some functions have multiple input arguments and/or multiple output arguments. For example:
+where the two-by-two element stiffness matrix :math:`\mathbf{K}^e` for a spring element is computed and stored in the variable :code:`Ke`. The input argument is given within parentheses :code:`( )` after the name of the function and is in this case :code:`ep`, containing the spring stiffness :math:`k`. Some functions have multiple input arguments and/or multiple output arguments. For example:
 
 .. only:: matlab
 

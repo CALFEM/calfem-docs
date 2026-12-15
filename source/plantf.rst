@@ -33,13 +33,13 @@ plantf
 
     .. math::
 
-        \mathbf{f}_i^e = (\mathbf{C}^{-1})^T \int_A \bar{\mathbf{B}}^T \boldsymbol{\sigma}\; t\; dA
+        \mathbf{f}_i^e = (\mathbf{C}^{-1})^T \int_A \bar\mathbf{B}^T \boldsymbol{\sigma}\; t\; dA
 
-    where the matrices :math:`\bar{\mathbf{B}}` and :math:`\mathbf{C}` are defined in ``plante`` and :math:`\boldsymbol{\sigma}` is defined in ``plants``.
+    where the matrices :math:`\bar\mathbf{B}` and :math:`\mathbf{C}` are defined in ``plante`` and :math:`\boldsymbol{\sigma}` is defined in ``plants``.
 
     Evaluation of the integral for the triangular element yields
 
     .. math::
 
-        \mathbf{f}_i^e = (\mathbf{C}^{-1})^T \bar{\mathbf{B}}^T\,\boldsymbol{\sigma}\; t\; A
+        \mathbf{f}_i^e = (\mathbf{C}^{-1})^T \bar\mathbf{B}^T\,\boldsymbol{\sigma}\; t\; A
 

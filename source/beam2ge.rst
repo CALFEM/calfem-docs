@@ -50,7 +50,7 @@ beam2ge
 
 :Description:
 
-    :code:`beam2ge` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional beam element with geometric nonlinearity considering approximate solution.
+    :code:`beam2ge` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional beam element with geometric nonlinearity considering approximate solution.
 
     The input variables:
 
@@ -68,7 +68,7 @@ beam2ge
 
     contains the value of the predefined axial force :math:`Q_{\bar{x}}`, which is positive in tension.
 
-    The element load vector :math:`{\mathbf{f}}_l^e` can also be computed if a uniformly distributed transverse load is applied to the element. The optional input
+    The element load vector :math:`\mathbf{f}_l^e` can also be computed if a uniformly distributed transverse load is applied to the element. The optional input
 
     :code:`eq`:math:`= [q_{\bar{y}}]`
 
@@ -80,20 +80,20 @@ beam2ge
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G}
 
     where :math:`\mathbf{G}` is described in :code:`beam2e`
-    and :math:`\bar{\mathbf{K}}^e` is given by
+    and :math:`\bar\mathbf{K}^e` is given by
 
     .. math::
 
-        \bar{\mathbf{K}}^e = \bar{\mathbf{K}}^e_0 + \bar{\mathbf{K}}^e_{\sigma}
+        \bar\mathbf{K}^e = \bar\mathbf{K}^e_0 + \bar\mathbf{K}^e_{\sigma}
 
     with
 
     .. math::
 
-        \bar{\mathbf{K}}^e_0 = \begin{bmatrix}
+        \bar\mathbf{K}^e_0 = \begin{bmatrix}
         \frac{D_{EA}}{L} & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 \\
         0 & \frac{12 D_{EI}}{L^3} & \frac{6 D_{EI}}{L^2} & 0 & -\frac{12 D_{EI}}{L^3} & \frac{6 D_{EI}}{L^2} \\
         0 & \frac{6 D_{EI}}{L^2} & \frac{4 D_{EI}}{L} & 0 & -\frac{6 D_{EI}}{L^2} & \frac{2 D_{EI}}{L} \\
@@ -106,7 +106,7 @@ beam2ge
 
     .. math::
 
-        \bar{\mathbf{K}}^e_{\sigma} = Q_{\bar{x}} \begin{bmatrix}
+        \bar\mathbf{K}^e_{\sigma} = Q_{\bar{x}} \begin{bmatrix}
         0 & 0 & 0 & 0 & 0 & 0 \\
         0 & \frac{6}{5L} & \frac{1}{10} & 0 & -\frac{6}{5L} & \frac{1}{10} \\
         0 & \frac{1}{10} & \frac{2L}{15} & 0 & -\frac{1}{10} & -\frac{L}{30} \\
@@ -125,10 +125,10 @@ beam2ge
 
     .. math::
 
-        \mathbf{f}^e_l = \mathbf{G}^T \bar{\mathbf{f}}^e_l
+        \mathbf{f}^e_l = \mathbf{G}^T \bar\mathbf{f}^e_l
 
     where
 
     .. math::
 
-        \bar{\mathbf{f}}^e_l = q_{\bar{y}} \begin{bmatrix} 0 \\ \frac{L}{2} \\ \frac{L^2}{12} \\ 0 \\ \frac{L}{2} \\ -\frac{L^2}{12} \end{bmatrix}
+        \bar\mathbf{f}^e_l = q_{\bar{y}} \begin{bmatrix} 0 \\ \frac{L}{2} \\ \frac{L^2}{12} \\ 0 \\ \frac{L}{2} \\ -\frac{L^2}{12} \end{bmatrix}

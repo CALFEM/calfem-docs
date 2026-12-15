@@ -49,7 +49,7 @@ beam1e
 
 :Description:
 
-    :code:`beam1e` provides the element stiffness matrix :math:`\bar{\mathbf{K}}^e` for a one dimensional beam element.
+    :code:`beam1e` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one dimensional beam element.
 
     The input variables
 
@@ -59,7 +59,7 @@ beam1e
 
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E` and the moment of inertia :math:`I`.
 
-    The element load vector :math:`{\mathbf{f}}_l^e` can also be computed if a uniformly distributed load is applied to the element.
+    The element load vector :math:`\mathbf{f}_l^e` can also be computed if a uniformly distributed load is applied to the element.
     The optional input variable
 
     :code:`eq`:math:`= [q_{\bar{y}}]`
@@ -80,11 +80,11 @@ beam1e
 
 :Theory:
 
-    The element stiffness matrix :math:`\bar{\mathbf{K}}^e`, stored in :code:`Ke`, is computed according to
+    The element stiffness matrix :math:`\bar\mathbf{K}^e`, stored in :code:`Ke`, is computed according to
 
     .. math::
 
-        \bar{\mathbf{K}}^e = \frac{D_{EI}}{L^3}
+        \bar\mathbf{K}^e = \frac{D_{EI}}{L^3}
         \begin{bmatrix}
         12 & 6L & -12 & 6L \\
         6L & 4L^2 & -6L & 2L^2 \\
@@ -98,11 +98,11 @@ beam1e
 
         D_{EI} = EI \qquad L = x_2 - x_1
 
-    The element loads :math:`\bar{\mathbf{f}}_l^e`, stored in the variable :code:`fe`, are computed according to
+    The element loads :math:`\bar\mathbf{f}_l^e`, stored in the variable :code:`fe`, are computed according to
 
     .. math::
 
-        \bar{\mathbf{f}}_l^e = q_{\bar{y}}
+        \bar\mathbf{f}_l^e = q_{\bar{y}}
         \begin{bmatrix}
         \dfrac{L}{2} \\
         \dfrac{L^2}{12} \\

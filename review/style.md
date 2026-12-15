@@ -97,7 +97,7 @@ bar2e
 
 ## 7. Mathematics
 
-* Matrices and vectors are bold: `\mathbf{K}`, without extra braces (1050 uses against 292 `{\mathbf{K}}`). Do not use `\bf` or `\boldsymbol` for matrices (46 uses).
+* Matrices and vectors are bold: `\mathbf{K}`, without extra braces (1050 uses against 292 `{\mathbf{K}}`). Do not use `\bf` for matrices. Bold Greek symbols use `\boldsymbol{\sigma}`, because `\mathbf` does not bold Greek letters.
 * Element quantities take a superscript `e`: `\mathbf{K}^e`, `\mathbf{f}_l^e`. Local-coordinate quantities take a bar: `\bar{\mathbf{K}}^e`, `q_{\bar{x}}`.
 * Displayed equations go in `.. math::` blocks; inline math uses `:math:`.
 * Units in prose are upright and outside math: `:math:`E = 200` GPa`.

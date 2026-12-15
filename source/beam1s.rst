@@ -98,23 +98,23 @@ beam1s
 
     .. math::
 
-        \bar{\mathbf{a}}^e = \begin{bmatrix} \bar{u}_1 \\ \bar{u}_2 \\ \bar{u}_3 \\ \bar{u}_4 \end{bmatrix}
+        \bar\mathbf{a}^e = \begin{bmatrix} \bar{u}_1 \\ \bar{u}_2 \\ \bar{u}_3 \\ \bar{u}_4 \end{bmatrix}
 
-    where the transpose of :math:`\bar{\mathbf{a}}^e` is stored in :code:`ed`.
+    where the transpose of :math:`\bar\mathbf{a}^e` is stored in :code:`ed`.
 
     The displacement :math:`v(\bar{x})`, the bending moment :math:`M(\bar{x})` and the shear force :math:`V(\bar{x})` are computed from
 
     .. math::
 
-        v(\bar{x}) = \mathbf{N} \bar{\mathbf{a}}^e + v_p(\bar{x})
+        v(\bar{x}) = \mathbf{N} \bar\mathbf{a}^e + v_p(\bar{x})
 
     .. math::
 
-        M(\bar{x}) = D_{EI} \mathbf{B} \bar{\mathbf{a}}^e + M_p(\bar{x})
+        M(\bar{x}) = D_{EI} \mathbf{B} \bar\mathbf{a}^e + M_p(\bar{x})
 
     .. math::
 
-        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}}{dx} \bar{\mathbf{a}}^e + V_p(\bar{x})
+        V(\bar{x}) = -D_{EI} \frac{d\mathbf{B}}{dx} \bar\mathbf{a}^e + V_p(\bar{x})
 
     where
 

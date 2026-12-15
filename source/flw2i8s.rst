@@ -39,7 +39,7 @@ flw2i8s
 
     .. math::
 
-        \mathbf{es} = \bar{\mathbf{q}}^T = \left[
+        \mathbf{es} = \bar\mathbf{q}^T = \left[
         \begin{array}{cc}
         q^1_x & q^1_y  \\
         q^2_x & q^2_y  \\

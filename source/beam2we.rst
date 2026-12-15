@@ -51,7 +51,7 @@ beam2we
 
 :Description:
 
-    :code:`beam2we` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional beam element with elastic support.
+    :code:`beam2we` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional beam element with elastic support.
 
     The input variables
 
@@ -63,7 +63,7 @@ beam2we
 
     supply the element nodal coordinates :math:`x_1`, :math:`x_2`, :math:`y_1`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross section area :math:`A`, the moment of inertia :math:`I`, the spring stiffness per unit length in the axial direction :math:`k_{\bar{x}}`, and the spring stiffness per unit length in the transverse direction :math:`k_{\bar{y}}`.
 
-    The element load vector :math:`{\mathbf{f}}_l^e` can also be computed if uniformly distributed loads are applied to the element. The optional input variable
+    The element load vector :math:`\mathbf{f}_l^e` can also be computed if uniformly distributed loads are applied to the element. The optional input variable
 
     .. math::
 
@@ -77,20 +77,20 @@ beam2we
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G}
 
     where :math:`\mathbf{G}` is described in :code:`beam2e`
-    and :math:`\bar{\mathbf{K}}^e` is given by
+    and :math:`\bar\mathbf{K}^e` is given by
 
     .. math::
 
-        \bar{\mathbf{K}}^e = \bar{\mathbf{K}}^e_0 + \bar{\mathbf{K}}^e_s
+        \bar\mathbf{K}^e = \bar\mathbf{K}^e_0 + \bar\mathbf{K}^e_s
 
     with
 
     .. math::
 
-        \bar{\mathbf{K}}^e_0 =
+        \bar\mathbf{K}^e_0 =
         \begin{bmatrix}
         \frac{D_{EA}}{L} & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 \\
         0 & \frac{12 D_{EI}}{L^3} & \frac{6 D_{EI}}{L^2} & 0 & -\frac{12 D_{EI}}{L^3} & \frac{6 D_{EI}}{L^2} \\
@@ -104,7 +104,7 @@ beam2we
 
     .. math::
 
-        \bar{\mathbf{K}}^e_s = \frac{L}{420}
+        \bar\mathbf{K}^e_s = \frac{L}{420}
         \begin{bmatrix}
         140k_{\bar{x}} & 0 & 0 & 70k_{\bar{x}} & 0 & 0 \\
         0 & 156k_{\bar{y}} & 22k_{\bar{y}}L & 0 & 54k_{\bar{y}} & -13k_{\bar{y}}L \\
@@ -124,13 +124,13 @@ beam2we
 
     .. math::
 
-        \mathbf{f}^e_l = \mathbf{G}^T \bar{\mathbf{f}}^e_l
+        \mathbf{f}^e_l = \mathbf{G}^T \bar\mathbf{f}^e_l
 
     where
 
     .. math::
 
-        \bar{\mathbf{f}}^e_l =
+        \bar\mathbf{f}^e_l =
         \begin{bmatrix}
         \dfrac{q_{\bar{x}}L}{2} \\
         \dfrac{q_{\bar{y}}L}{2} \\
