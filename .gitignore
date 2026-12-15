@@ -1,3 +1,5 @@
 /build
 /source/.vscode
 /.vscode
+
+__pycache__/
