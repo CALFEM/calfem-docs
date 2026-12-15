@@ -27,7 +27,7 @@ exn_bar2g
 
 :Example:
 
-    The computation is initialized by defining the topology matrix :code:`Edof`, containing element numbers and global element degrees of freedom. The element property vectors :code:`ep1` and :code:`ep2` and the element coordinate vectors :code:`ex1`, :code:`ex2`, :code:`ey1`, and :code:`ey2` are also defined:
+    The computation is initialized by defining the topology matrix :code:`edof`, containing the global degrees of freedom of each element. The element property vectors :code:`ep1` and :code:`ep2` and the element coordinate vectors :code:`ex1`, :code:`ex2`, :code:`ey1`, and :code:`ey2` are also defined:
 
     .. code-block:: python
 

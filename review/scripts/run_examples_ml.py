@@ -19,7 +19,8 @@ Usage (from the repository root; needs MATLAB on PATH):
 
     python review/scripts/run_examples_ml.py CALFEM_MATLAB_FEM_DIR WORKDIR [page ...]
 
-Exit status 1 if any page raises or any output differs.
+Each page's final workspace is saved as WORKDIR/<page>.mat (used by
+compare_examples.py). Exit status 1 if any page raises or any output differs.
 """
 import re
 import subprocess
@@ -196,7 +197,7 @@ def main(argv):
         run = (f"evalc('{pre}'); " if pre else "") + n
         runner.append(
             f"clearvars; close all; fprintf('@@{n}@@start@@\\n'); "
-            f"try, {run}; catch e, fprintf('@@{n}@@error@@%s (line %d)\\n', "
+            f"try, {run}; save('{n}.mat', '-v7'); catch e, fprintf('@@{n}@@error@@%s (line %d)\\n', "
             f"strrep(e.message, newline, ' '), e.stack(1).line); end"
         )
     (work / "run_all.m").write_text("\n".join(runner) + "\n", encoding="utf-8")

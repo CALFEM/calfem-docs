@@ -12,7 +12,7 @@ import shutil
 # Shown as the title in the site header.
 project = 'CALFEM - A Finite Element Toolbox (MATLAB)'
 copyright = '2025, ...'
-author = 'Per-Erik Austrell, Ola Dahlblom, Henrik Danielsson, Jonas Lindemann, Anders Olsson, Karl-Gunnar Olsson, Kent Persson, Hans Petersson, Matti Ristinmaa, Göran Sandberg, Per-Anders Wernberg'
+author = 'Per-Erik Austrell, Håkan Carlsson, Ola Dahlblom, Henrik Danielsson, Susanne Heyden, Jonas Lindemann, Anders Olsson, Karl-Gunnar Olsson, Kent Persson, Anders Peterson, Hans Petersson, Matti Ristinmaa, Göran Sandberg, Erik Serrano, Per-Anders Wernberg'
 author_names = [name.strip() for name in author.split(',')]
 latex_author = r'\\'.join(
     ', '.join(author_names[i:i + 2])
@@ -69,6 +69,11 @@ conf_dir = os.path.dirname(__file__)
 source_dir = os.path.abspath(os.path.join(conf_dir, '..'))
 sys.path.insert(0, source_dir)
 
+# Resolve 'only:: python' / 'only:: matlab' while reading, so that labels and
+# index entries of the other language are not registered (see _ext/only_language.py).
+sys.path.insert(0, os.path.join(source_dir, '_ext'))
+extensions.append('only_language')
+
 templates_path = [os.path.join(source_dir, '_templates')]
 
 
@@ -95,7 +100,8 @@ exclude_patterns = _included_files(source_dir)
 
 # Pages that only have content for the other language. index.rst lists both
 # variants in its toctree; the excluded one is skipped (see suppress_warnings).
-exclude_patterns += ['general_purpose_python.rst', 'utility_functions.rst']
+# mesh_functions documents the Python-only GMSH library (calfem.mesh, calfem.geometry).
+exclude_patterns += ['general_purpose_python.rst', 'utility_functions.rst', 'mesh_functions.rst']
 
 # Argument names that differ between the MATLAB and Python implementations.
 # Shared description text writes |arg-n| etc.; each manual shows its own name.
@@ -114,8 +120,8 @@ rst_prolog = """
 .. |arg-eqp| replace:: :code:`eq`
 """
 
-# Suppress duplicate label warnings
-suppress_warnings = ['ref.duplicate', 'toc.excluded']
+# index.rst lists pages that are excluded from one of the manuals.
+suppress_warnings = ['toc.excluded']
 
 rsvg_converter_bin = ""
 

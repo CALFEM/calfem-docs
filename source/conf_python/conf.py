@@ -70,6 +70,11 @@ conf_dir = os.path.dirname(__file__)
 source_dir = os.path.abspath(os.path.join(conf_dir, '..'))
 sys.path.insert(0, source_dir)
 
+# Resolve 'only:: python' / 'only:: matlab' while reading, so that labels and
+# index entries of the other language are not registered (see _ext/only_language.py).
+sys.path.insert(0, os.path.join(source_dir, '_ext'))
+extensions.append('only_language')
+
 templates_path = [os.path.join(source_dir, '_templates')]
 
 
@@ -115,8 +120,8 @@ rst_prolog = """
 .. |arg-eqp| replace:: :code:`eqp`
 """
 
-# Suppress duplicate label warnings
-suppress_warnings = ['ref.duplicate', 'toc.excluded']
+# index.rst lists pages that are excluded from one of the manuals.
+suppress_warnings = ['toc.excluded']
 
 
 # -- Options for HTML output -------------------------------------------------

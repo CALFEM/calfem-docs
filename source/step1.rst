@@ -50,14 +50,14 @@ step1
 
     The matrix ``f`` contains the time-dependent load vectors. If no external loads are active, use ``[]`` for ``f``. The matrix ``f`` is organized as follows:
 
-    .. code-block:: matlab
+    .. math::
 
-        f = [
-        time history of the load at dof_1
-        time history of the load at dof_2
-        ...
-        time history of the load at dof_n
-        ]
+        f = \begin{bmatrix}
+        \text{time history of the load at } dof_1 \\
+        \text{time history of the load at } dof_2 \\
+        \vdots \\
+        \text{time history of the load at } dof_n
+        \end{bmatrix}
 
     The dimension of ``f`` is:
 
@@ -67,14 +67,14 @@ step1
 
     The matrix ``bc`` contains the time-dependent prescribed values of the field variable ``a``. If no field variables are prescribed, use ``[]`` for ``bc``. The matrix ``bc`` is organized as follows:
 
-    .. code-block:: matlab
+    .. math::
 
-        bc = [
-        dof_1   time history of the field variable
-        dof_2   time history of the field variable
-        ...
-        dof_m2  time history of the field variable
-        ]
+        bc = \begin{bmatrix}
+        dof_1 & \text{time history of the field variable} \\
+        dof_2 & \text{time history of the field variable} \\
+        \vdots & \vdots \\
+        dof_{m_2} & \text{time history of the field variable}
+        \end{bmatrix}
 
     The dimension of ``bc`` is:
 
@@ -82,9 +82,9 @@ step1
 
     The time integration procedure is governed by the parameters given in the vector ``ip`` defined as:
 
-    .. code-block:: matlab
+    .. math::
 
-        ip = [dt, T, alpha]
+        ip = [dt, T, \alpha]
 
     where ``dt`` specifies the length of the time increment, ``T`` is the total time, and ``alpha`` is the time integration constant. Frequently used values of ``alpha`` are:
 
@@ -114,7 +114,9 @@ step1
 
     The time history functions can be generated using the command ``gfunc``. If all the values of the time histories of ``f`` or ``bc`` are kept constant, these values need to be stated only once. In this case, the number of columns in ``f`` is one and in ``bc`` two.
 
-    In most cases, only a few degrees-of-freedom are affected by the exterior load, and hence the matrix contains only a few non-zero entries. In such cases, it is possible to save space by defining ``f`` as ``sparse`` (a MATLAB built-in function).
+    .. only:: matlab
+
+        In most cases, only a few degrees-of-freedom are affected by the exterior load, and hence the matrix contains only a few non-zero entries. In such cases, it is possible to save space by defining ``f`` as ``sparse`` (a MATLAB built-in function).
 
     .. note::
         Reference: Bathe, K.J.: *Finite Element Procedures in Engineering Analysis*, Prentice-Hall, Englewood Cliffs, New Jersey, pp. 511-514, 1982.

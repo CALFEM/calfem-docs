@@ -126,5 +126,7 @@ step2
 
         (number of specified degrees of freedom) × (number of timesteps + 1)
 
-    In most cases only a few degrees-of-freedom are affected by the exterior load, and hence the matrix contains only few non-zero entries. In such cases it is possible to save space by defining ``f`` as sparse (a MATLAB built-in function).
+    .. only:: matlab
+
+        In most cases only a few degrees-of-freedom are affected by the exterior load, and hence the matrix contains only few non-zero entries. In such cases it is possible to save space by defining ``f`` as sparse (a MATLAB built-in function).
 

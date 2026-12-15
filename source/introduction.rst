@@ -6,13 +6,19 @@ Introduction
 
     CALFEM is a MATLAB toolbox for finite element applications. This manual concerns mainly the finite element functions, but it also contains descriptions of some often-used MATLAB functions.
 
-    The finite element analysis can be carried out either interactively or in a batch-oriented fashion. In the interactive mode, the functions are evaluated one by one in the MATLAB command window. In the batch-oriented mode, a sequence of functions is written in a file named :code:`.m` file and evaluated by writing the file name in the command window. The batch-oriented mode is a more flexible way of performing finite element analysis because the :code:`.m` file can be written in an ordinary editor. This way of using CALFEM is recommended because it gives a structured organization of the functions. Changes and reruns are also easily executed in the batch-oriented mode.
+    The finite element analysis can be carried out either interactively or in a batch-oriented fashion. In the interactive mode, the functions are evaluated one by one in the MATLAB command window. In the batch-oriented mode, a sequence of functions is written in a file with the extension :code:`.m` (an m-file) and evaluated by writing the file name in the command window. The batch-oriented mode is a more flexible way of performing finite element analysis because the :code:`.m` file can be written in an ordinary editor. This way of using CALFEM is recommended because it gives a structured organization of the functions. Changes and reruns are also easily executed in the batch-oriented mode.
+
+    The CALFEM functions are m-files in the :code:`fem` directory of the CALFEM distribution. To use them, this directory must be on the MATLAB search path, for example:
+
+    .. code-block:: matlab
+
+        addpath('path/to/calfem/fem')
 
 .. only:: python
 
     CALFEM is a Python package for finite element applications. This manual concerns mainly the finite element functions, but it also contains descriptions of some often-used Python functions.
 
-    The finite element analysis can be carried out either interactively or in a batch-oriented fashion. In the interactive mode, the functions are evaluated one by one in an interactive Python session. In the batch-oriented mode, a sequence of functions is written in a file named `.py` file and evaluated by calling a python interpreter with the filename as an argument. The batch-oriented mode is a more flexible way of performing finite element analysis because the `.py` file can be written in an ordinary editor. This way of using CALFEM is recommended because it gives a structured organization of the functions. Changes and reruns are also easily executed in the batch-oriented mode.
+    The finite element analysis can be carried out either interactively or in a batch-oriented fashion. In the interactive mode, the functions are evaluated one by one in an interactive Python session. In the batch-oriented mode, a sequence of functions is written in a file with the extension :code:`.py` and evaluated by running the Python interpreter with the file name as an argument. The batch-oriented mode is a more flexible way of performing finite element analysis because the :code:`.py` file can be written in an ordinary editor. This way of using CALFEM is recommended because it gives a structured organization of the functions. Changes and reruns are also easily executed in the batch-oriented mode.
 
     To use the CALFEM package, it must first be imported. This is done by the command:
 
@@ -30,7 +36,13 @@ Introduction
 
         import calfem.vis_mpl as cfv
 
-    The these functions are then called with the prefix :code:`cfv`. So the function :code:`eldraw` is called as :code:`cfv.eldraw`.
+    These functions are then called with the prefix :code:`cfv`. So the function :code:`eldraw2` is called as :code:`cfv.eldraw2`.
+
+    Functions for printing arrays and text, used in the examples, are in the :code:`calfem.utils` package:
+
+    .. code-block:: python
+
+        import calfem.utils as cfu
 
 A command line typically consists of functions for vector and matrix operations, calls to functions in the CALFEM finite element library, or commands for workspace operations. An example of a command line for a matrix operation is:
 
@@ -40,7 +52,7 @@ A command line typically consists of functions for vector and matrix operations,
 
         C = A + B'
 
-    where the two-by-two matrices :code:`A` and :code:`B` are added together, and the result is stored in matrix :code:`C`. The matrix :code:`B'` is the transpose of  :code:`B`. In MATLAB, the transpose operator is denoted by a single quote :code:`'`.
+    where the two-by-two matrices :code:`A` and :code:`B` are added together, and the result is stored in matrix :code:`C`. The matrix :code:`B'` is the transpose of :code:`B`. In MATLAB, the transpose operator is denoted by a single quote :code:`'`.
 
 .. only:: python
 
@@ -48,7 +60,7 @@ A command line typically consists of functions for vector and matrix operations,
 
         C = A + B.T
 
-    where the two-by-two matrices :code:`A` and :code:`B` are added together, and the result is stored in matrix :code:`C`. The matrix :code:`B.T` is the transpose of  :code:`B`. In Python, the transpose operator is denoted by a  :code:`T`.
+    where the two-by-two matrices :code:`A` and :code:`B` are added together, and the result is stored in matrix :code:`C`. The matrix :code:`B.T` is the transpose of :code:`B`. In Python, the transpose of a NumPy array is given by its attribute :code:`.T`.
 
 An example of a call to the element library is:
 
@@ -100,47 +112,50 @@ The statement:
 
 provides information about the purpose and syntax for the specified function.
 
-The available functions are organized in groups as follows.  Each group is described in a separate chapter.
+The available functions are organized in groups as follows. Each group is described in a separate chapter.
 
-.. list-table:: Groups of functions
-    :widths: 40 100
-    :header-rows: 0
+.. only:: matlab
 
-    * - General purpose commands
-      - For managing variables, workspace, output etc.
-    * - Matrix functions
-      - For matrix handling
-    * - Material functions
-      - For computing material matrices
-    * - Element functions
-      - For computing element matrices and element forces
-    * - System functions
-      - For setting up and solving systems of equations
-    * - Statement functions
-      - For algorithm definitions
-    * - Graphics functions
-      - For plotting
+    .. list-table:: Groups of functions
+        :widths: 40 100
+        :header-rows: 0
 
+        * - Material functions
+          - For computing material matrices
+        * - Element functions
+          - For computing element matrices and element forces
+        * - System functions
+          - For setting up and solving systems of equations
+        * - Graphics functions
+          - For plotting
+        * - General purpose commands
+          - For managing variables, workspace, output etc.
+        * - Statements and macros
+          - For algorithm definitions
+        * - Matrix functions
+          - For matrix handling
 
-.. +--------------------------+--------------------------------------------------+
-.. | Groups of functions      |                                                  |
-.. +--------------------------+--------------------------------------------------+
-.. | General purpose commands | For managing variables, workspace,               |
-.. |                          | output, etc.                                     |
-.. +--------------------------+--------------------------------------------------+
-.. | Matrix functions         | For matrix handling                              |
-.. +--------------------------+--------------------------------------------------+
-.. | Material functions       | For computing material matrices                  |
-.. +--------------------------+--------------------------------------------------+
-.. | Element functions        | For computing element matrices and element       |
-.. |                          | forces                                           |
-.. +--------------------------+--------------------------------------------------+
-.. | System functions         | For setting up and solving systems of            |
-.. |                          | equations                                        |
-.. +--------------------------+--------------------------------------------------+
-.. | Statement functions      | For algorithm definitions                        |
-.. +--------------------------+--------------------------------------------------+
-.. | Graphics functions       | For plotting                                     |
-.. +--------------------------+--------------------------------------------------+
+.. only:: python
 
+    .. list-table:: Groups of functions
+        :widths: 40 100
+        :header-rows: 0
 
+        * - Material functions
+          - For computing material matrices
+        * - Element functions
+          - For computing element matrices and element forces
+        * - System functions
+          - For setting up and solving systems of equations
+        * - Mesh functions
+          - For generating meshes with GMSH and applying boundary conditions
+        * - Graphics functions
+          - For plotting
+        * - General purpose commands
+          - For managing variables, workspace, output etc.
+        * - Utility functions
+          - For printing arrays and text and controlling log output
+        * - Statements and macros
+          - For algorithm definitions
+        * - Matrix functions
+          - For matrix handling

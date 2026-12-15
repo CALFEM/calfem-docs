@@ -29,7 +29,7 @@ exn_beam2g
 
 :Example:
 
-    The computation is initialized by defining the topology matrix :code:`edof`, containing element numbers and global element degrees of freedom. The element property vectors :code:`ep1` and :code:`ep3`, the element load vectors :code:`eq1`, :code:`eq2` and :code:`eq3`, and the element coordinate vectors :code:`ex1`, :code:`ex2`, :code:`ex3`, :code:`ey1`, :code:`ey2`, and :code:`ey3` are also defined:
+    The computation is initialized by defining the topology matrix :code:`edof`, containing the global degrees of freedom of each element. The element property vectors :code:`ep1` and :code:`ep3`, the element load vectors :code:`eq1`, :code:`eq2` and :code:`eq3`, and the element coordinate vectors :code:`ex1`, :code:`ex2`, :code:`ex3`, :code:`ey1`, :code:`ey2`, and :code:`ey3` are also defined:
 
     .. code-block:: python
 

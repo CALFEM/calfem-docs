@@ -261,7 +261,7 @@ exs_beam1
 
     The solution shows the expected behavior for a simply supported beam with a point load:
 
-    - **Maximum deflection**: 22.8 mm at the loading point (DOF 3)
+    - **Maximum deflection**: 24.8 mm at about 1 m to the right of the load (22.8 mm at the loading point, DOF 3)
     - **Support reactions**: 6667 N at left support, 3333 N at right support
     - **Maximum shear force**: 6667 N (in element 1)
     - **Maximum moment**: 20000 Nm (at the loading point)

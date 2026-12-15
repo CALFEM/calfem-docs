@@ -38,7 +38,7 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | B2 | M | `exs_bar2.rst:154`, `exs_bar2_l.rst:120,175,214`, `exs_beam1.rst:113`, `exs_beam2.rst:157`, `exs_beambar2.rst:88,99,109,171`, `exs_flw_diff2.rst:162`, `exd_beam2_t.rst:40` | 16 `:func:` roles point at nothing, because function pages declare no `py:function` objects. They render as plain code, not links. `exs_bar2_l.rst:214` refers to `coord_extract`, but the manual documents `coordxtr` (see S6). The fix is either to change these to `:ref:` with the existing `.. _name:` labels, or to declare the functions. **Resolution:** R1: all 16 now use `:ref:`; `coord_extract` links to the `coordxtr` page. Nitpicky builds: 0 warnings. | fixed |
 | B3 | H | LaTeX preamble (`conf_python/conf.py`, `conf_matlab/conf.py`) | **The PDF build is broken while reporting success.** xelatex stops with `! TeX capacity exceeded [input stack size=10000]` at the first table (`\sphinxhline` → `\color@sphinxTableRowColor`, the "Groups of functions" table in `introduction.rst`). Output is 4 pages (Python) and 7 pages (MATLAB), and `make latexpdf` still exits 0. This is most likely a preamble macro or package interaction (`xcolor` / `tcolorbox` loaded after Sphinx's table colouring). PDF output was turned off on Read the Docs in commit `59217fd`. **Resolution:** Caused by Sphinx 8.1.3's default `colorrows` table style with LaTeX 2026-06 (it fails even with the custom preamble removed). Set `latex_table_style = ['booktabs']` in both configs. `make-python.bat`/`make-matlab.bat` now scan the LaTeX log for `!` errors after `latexpdf` and exit 1, because Sphinx's Windows `latex\make.bat` swallows latexmk's exit code. | fixed |
 | B4 | M | `conf_matlab/conf.py:159-161` | The MATLAB `latex_documents` setting still writes `calfem-python.tex`, titled **"CALFEM for Python"**. **Resolution:** Now `calfem-matlab.tex`, titled "CALFEM for MATLAB". | fixed |
-| B5 | M | `conf_python/conf.py` vs `conf_matlab/conf.py` vs `index.rst` | The author lists differ. Python and `index.rst` name 15 people. MATLAB names 11; Carlsson, Heyden, A. Olsson, Peterson and Serrano are missing. | question |
+| B5 | M | `conf_python/conf.py` vs `conf_matlab/conf.py` vs `index.rst` | The author lists differ. Python and `index.rst` name 15 people. MATLAB names 11; Carlsson, Heyden, A. Olsson, Peterson and Serrano are missing. Decision: the 15 names everywhere; `conf_matlab` now has the same list. | fixed |
 | B6 | L | LaTeX preamble | fancyhdr warning: the `E` footer option is used without the `twoside` option. | open |
 | T1 | H | `exd_beam2_m.rst:112,118`, `tests/test_exd_beam2_m.py:60` | The example runs `k, m, c = cfc.beam2de(Ex[i], Ey[i], epv)` with a 4-value `ep`, so `beam2de` returns only `Ke, Me` and the example raises `ValueError`. Fix: unpack two values, or pass a 6-value `ep` with damping `a, b`. The MATLAB `_ml` version should be checked too. Fixed in Step 6: `k, m = cfc.beam2de(...)`; MATLAB always returns `Ce`, so its page is correct. | fixed |
 | T2 | L | `tests/test_exs_flw_diff2.py` | The script prints Unicode superscripts (`⁻`, `²`) and crashes on a cp1252 Windows console. It passes with `PYTHONIOENCODING=utf-8`. | open |
@@ -68,7 +68,7 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | ID | Sev | Where | Finding | Status |
 |---|---|---|---|---|
 | S1 | M | `incoming/250925/` | A stale snapshot. All 130 files exist in `source/`; 10 are identical and every one that differs is older. `source/` has 8 files that `incoming` lacks. Nothing in it is newer. **Recommendation:** delete it, or move it to an archive branch. **Resolution:** Ignored by decision (2026-12-15). | wontfix |
-| S2 | H | `mesh_functions.rst` + 22 `mesh_api/*.rst` | The **mesh functions chapter appears in the MATLAB manual**, but it documents the Python-only GMSH library (`calfem.mesh`, `calfem.geometry`, `calfem.vis_mpl`). Its own first line says it is for Python. Wrap it in `only:: python` or exclude it in `conf_matlab`, as is already done for `utility_functions`. | open |
+| S2 | H | `mesh_functions.rst` + 22 `mesh_api/*.rst` | The **mesh functions chapter appears in the MATLAB manual**, but it documents the Python-only GMSH library (`calfem.mesh`, `calfem.geometry`, `calfem.vis_mpl`). Its own first line says it is for Python. Wrap it in `only:: python` or exclude it in `conf_matlab`, as is already done for `utility_functions`. Step 3: `mesh_functions.rst` is in the MATLAB `exclude_patterns`; the MATLAB PDF drops from 249 to 220 pages. | fixed |
 | S3 | H | `mises.rst`, `dmises.rst`, `elprinc2.rst` | The Python manual shows **Python syntax for functions that don't exist** in calfem-python (`cfc.mises`, `cfc.dmises`, `cfv.elprinc2`). **Resolution:** The Python syntax blocks are removed and the pages carry the MATLAB-only note (see S4). The Python syntax that was removed is in git history. | fixed |
 | S4 | H | 18 pages, see below | The Python manual includes pages for functions that calfem-python doesn't provide, with MATLAB syntax only and no note saying so: `planre planrs plantce plantcs plani4f plani8e plani8s plani8f soli8f platrs dyna2 dyna2f fft freqresp ifft ritz spectra sweep`. **Decision needed:** hide them in the Python manual, or keep them with a "MATLAB only" note. **Resolution:** Decision: keep the pages with a note. `source/_snippets/matlab_only.rst` (shown only with `only:: python`) is included under the heading of all 19 pages: the 18 listed here except `fft`/`ifft`, plus `mises`, `dmises`, `elprinc2`. `fft`/`ifft` get a dedicated note pointing to `numpy.fft.fft`/`ifft`. | fixed |
 | S5 | M | `fft.rst` vs `ifft.rst` | `ifft` is wrapped in `only:: matlab` but `fft` is not. The Python manual therefore shows `fft` (MATLAB syntax, not in calfem-python) without `ifft`. The S4 decision covers this. **Resolution:** `ifft` is no longer wrapped in `only:: matlab`, so it appears in both manuals. The `dyna2f` See-also list is merged into one. | fixed |
@@ -76,8 +76,8 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | S7 | M | function pages | The section order varies (see table below). `dyna2` has no `:Purpose:`. 6 system pages have an `:Example:` and the other 15 don't. `mises`/`dmises` use `:Note:`. Field headings are written inconsistently: `:Purpose:` followed by an indented body vs a body on the next line, and some pages repeat the section per language. | open |
 | S8 | M | examples | `exd_beam2_b/t/tr` (and their `_ml` versions) have no `:Example:` section, but `exd_beam2_m` does. **Resolution:** P5: an `:Example:` field was added before the example code, as in `exd_beam2_m`. | fixed |
 | S9 | L | 24 files | Mixed `.. code::` (54 files) and `.. code-block::` (95 files) directives, 24 files use both. Pick one. Note that some MATLAB-syntax blocks sit in pages that are shared by both manuals. **Resolution:** C1/C2: everything is now `.. code-block::` with a language. | fixed |
-| S10 | L | `exn_*` | The three nonlinear examples are Python-only. That is probably intentional, but `examples.rst` doesn't say so. | question |
-| S11 | L | `introduction.rst` | 6 `only:: python` blocks against 5 `only:: matlab` blocks. Check in Step 3 (parity). | open |
+| S10 | L | `exn_*` | The three nonlinear examples are Python-only. That is probably intentional, but `examples.rst` doesn't say so. Step 3: the legacy MATLAB manual (`Manual_Full.tex`) has MATLAB versions of all three, plus `exn_bar2m` (material nonlinearity, no Python version). See P8. | question |
+| S11 | L | `introduction.rst` | 6 `only:: python` blocks against 5 `only:: matlab` blocks. Check in Step 3 (parity). Step 3: the blocks pair up; the MATLAB side lacked the counterpart of the Python import section (now: CALFEM `fem` directory on the MATLAB path). See P4. | fixed |
 
 ### Section-order patterns (from `inventory.py`)
 
@@ -245,3 +245,39 @@ Run with:
 |----|-----|-------|---------|--------|
 | E16 | M | `tests/` | The test scripts are copies of the page code and had drifted from it (they kept the broken `step2` lines commented out). `run_examples.py` makes them redundant; proposal for Step 8: run `run_examples.py` in CI and remove `tests/`. | open |
 | L3 | M | calfem-python `core.py` `step2` | *(Library.)* `dofhist` is filled only when `times` is given: the `if ndofs:` block sits inside `elif sa==2`. Without `times`, the history of the DOFs in `dofs` stays zero. The examples pass `times`, so they are not affected. | open |
+
+## Step 3: Python/MATLAB parity
+
+### How it was checked
+
+* `review/scripts/parity_check.py` scans the built HTML of both manuals for
+  code blocks in the other manual's language and for prose patterns of the other
+  language (`Ed(1,:)`, `zeros(`, `.m`-file in the Python manual; `np.`, `cfc.`,
+  `Python`, `None` in the MATLAB manual). Sections with the "MATLAB only" note
+  and the pages that compare the languages on purpose are allowed. Now 0 hits.
+* `review/scripts/compare_examples.py` runs each Python example page and loads
+  the workspace of its MATLAB twin (saved by `run_examples_ml.py`), then compares
+  every variable present on both sides. **All 12 pairs agree** (eigenvectors and
+  modal quantities up to sign); the only unmatched names hold different things
+  (`k` is an element matrix in Python and `sparse(K)` in MATLAB, and so on).
+* The numbers stated in the prose of each pair were compared; the differences
+  are details mentioned on one side only, except P6.
+
+### Fixed
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| P1 | M | both manuals, index and labels | Sphinx reads the content of `only::` blocks for the other language too: its index entries appeared in the wrong manual (`np.abs`, `np.linalg.inv` and 11 more in the MATLAB index, MATLAB names in the Python index) and its labels were registered twice (hidden by `suppress_warnings = ['ref.duplicate']`). New extension `source/_ext/only_language.py` resolves `only:: python` / `only:: matlab` while reading (each manual is a separate build); blocks that also involve `html`/`latex` are left to Sphinx. Page text is unchanged (snapshot diff: only the two index pages), and `ref.duplicate` is no longer suppressed. | fixed |
+| P2 | M | `step1`, `step2` | The Python manual showed `step1`'s `f`, `bc` and `ip` layouts as MATLAB code blocks: now `.. math::` matrices, as on `step2`. The advice to define `f` as `sparse` is MATLAB-only: calfem-python's `step1`/`step2` fail on a sparse `f` (tested). | fixed |
+| P3 | L | `exd_beam2_m` (Python) | "The following `.m`-file defines the finite element model": "The following code". | fixed |
+| P4 | M | `introduction` | The MATLAB text did not say that the CALFEM `fem` directory must be on the MATLAB path (the Python text explains the imports): added. The Python text called `cfv.eldraw` (does not exist; `eldraw2`), said "The these functions" and "transpose operator is denoted by a T", and used default-role backticks; `calfem.utils as cfu` (used in every example) was not mentioned. The chapter table listed a "Statement functions" chapter that does not exist and missed Mesh and Utility functions: now one table per manual in chapter order. A commented-out copy of the old table was removed. | fixed |
+| P5 | L | `exn_bar2g`, `exn_beam2g` (Python) | "`Edof`, containing element numbers": the Python `edof` has none. | fixed |
+| P6 | M | `exs_beam1` (Python) | "Maximum deflection: 22.8 mm at the loading point": 22.8 mm is the deflection under the load; the maximum is 24.8 mm about 1 m to the right of it (checked against the closed-form solution). | fixed |
+| A11b | L | graphics pages | Rest of A11: `elflux2` is the only `vis_mpl` function with an `ax` parameter, and it is documented. | fixed |
+
+### Open
+
+| ID | Sev | Where | Finding | Status |
+|----|-----|-------|---------|--------|
+| P7 | L | `exn_beam2g`, `exn_beam2g_b` (Python) | They print no results (the legacy MATLAB pages give the iteration count, the axial forces and the linear and nonlinear displacements), and `es1 = cfc.beam2gs(...)` followed by `QX1 = es1[1]` names the returned tuple `es1`. | open |
+| P8 | M | MATLAB manual | No nonlinear examples (S10). Porting `exn_bar2g`, `exn_beam2g`, `exn_beam2g_b` from the legacy manual needs more than conversion: the legacy code plots `edi1`, `edi10` and others that it never computes. Each port would be verified with `run_examples_ml.py` and `compare_examples.py`. `exn_bar2m` would need a Python version as well. | question |

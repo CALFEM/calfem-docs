@@ -50,7 +50,7 @@ exd_beam2_m
 
     a) Frame structure                          b) Element and DOF numbering
 
-    The structure is divided into 4 elements. The numbering of elements and degrees-of-freedom are apparent from the figure. The following ``.m``-file defines the finite element model:
+    The structure is divided into 4 elements. The numbering of elements and degrees-of-freedom are apparent from the figure. The following code defines the finite element model:
 
 :Example:
 
