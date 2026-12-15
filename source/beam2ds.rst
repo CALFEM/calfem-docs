@@ -18,7 +18,7 @@ beam2ds
 
 :Purpose:
 
-    Compute section forces for a two dimensional beam element in dynamic analysis.
+    Compute section forces for a two-dimensional beam element in dynamic analysis.
 
     .. only:: html
 

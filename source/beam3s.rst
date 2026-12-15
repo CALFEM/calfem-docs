@@ -20,7 +20,7 @@ beam3s
 
 :Purpose:
 
-    Compute section forces in a three dimensional beam element.
+    Compute section forces in a three-dimensional beam element.
 
     .. only:: html
 

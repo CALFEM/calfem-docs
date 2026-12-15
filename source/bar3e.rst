@@ -15,7 +15,7 @@ bar3e
 
 :Purpose:
 
-    Compute element stiffness matrix for a three dimensional bar element.
+    Compute element stiffness matrix for a three-dimensional bar element.
 
     .. only:: html
 
@@ -47,7 +47,7 @@ bar3e
 
 :Description:
 
-    :code:`bar3e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a three dimensional bar element.
+    :code:`bar3e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a three-dimensional bar element.
 
     The input variables
 
@@ -59,7 +59,7 @@ bar3e
     :math:`\qquad`
     :code:`ep`:math:`=  [E \; A]`
 
-    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`z_1`, :math:`x_2`, :math:`y_2`, and :math:`z_2`, the modulus of elasticity :math:`E`, and the cross section area :math:`A`.
+    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`z_1`, :math:`x_2`, :math:`y_2`, and :math:`z_2`, the modulus of elasticity :math:`E`, and the cross-sectional area :math:`A`.
 
     The element load vector :code:`fe` can also be computed if a uniformly distributed axial load is applied to the element. The optional input variable
 

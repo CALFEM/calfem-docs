@@ -5,7 +5,7 @@ exs_flw_diff2
 
 :Purpose:
 
-    Show how to solve a two dimensional diffusion problem.
+    Show how to solve a two-dimensional diffusion problem.
 
 :Description:
 

@@ -1,7 +1,7 @@
 Solid elements functions
 ========================
 
-Solid elements are available for two dimensional analysis in plane stress (panels) and plane strain, and for general three dimensional analysis. In the two dimensional case there are a triangular three node element, a quadrilateral four node element, two rectangular four node elements, and quadrilateral isoparametric four and eight node elements. For three dimensional analysis there is an eight node isoparametric element.
+Solid elements are available for two-dimensional analysis in plane stress (panels) and plane strain, and for general three-dimensional analysis. In the two-dimensional case there are a triangular three node element, a quadrilateral four node element, two rectangular four node elements, and quadrilateral isoparametric four and eight node elements. For three-dimensional analysis there is an eight node isoparametric element.
 
 The elements are able to deal with both isotropic and anisotropic materials. The triangular element
 and the three isoparametric elements can also be used together with a nonlinear material model.

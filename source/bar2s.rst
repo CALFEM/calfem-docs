@@ -15,7 +15,7 @@ bar2s
 
 :Purpose:
 
-    Compute normal force in a two dimensional bar element.
+    Compute normal force in a two-dimensional bar element.
 
      .. only:: html
 
@@ -51,7 +51,7 @@ bar2s
 
 :Description:
 
-    :code:`bar2s` computes the normal force in the two dimensional bar element :code:`bar2e`.
+    :code:`bar2s` computes the normal force in the two-dimensional bar element :code:`bar2e`.
 
     The input variables :code:`ex`, :code:`ey`, and :code:`ep` are defined in :code:`bar2e` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If distributed loads are applied to the element, the variable :code:`eq` must be included.
     The number of evaluation points for section forces and displacements are determined by :code:`n`. If :code:`n` is omitted, only the ends of the bar are evaluated.

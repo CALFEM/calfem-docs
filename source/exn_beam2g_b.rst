@@ -90,7 +90,7 @@ exn_beam2g_b
                 print("The solution does not converge")
                 break
 
-    On the basis of the linear stiffness matrix :math:`\mathbf{K}_0` and geometric nonlinear stiffness matrix :math:`\mathbf{K}_a` obtained in that computation and stored in :code:`K0` and :code:`K`, the generalised eigen value problem :math:`(\mathbf{K}_a - \lambda \mathbf{K}_0)\phi = 0` is established. Considering prescribed displacements specified in :code:`bc`, the generalised eigen value problem is solved using :code:`eigen`. Thereafter the loading factors corresponding to the buckling modes are computed as :math:`\alpha_i = \frac{1}{1 - \lambda_i}`:
+    On the basis of the linear stiffness matrix :math:`\mathbf{K}_0` and geometric nonlinear stiffness matrix :math:`\mathbf{K}_a` obtained in that computation and stored in :code:`K0` and :code:`K`, the generalised eigenvalue problem :math:`(\mathbf{K}_a - \lambda \mathbf{K}_0)\phi = 0` is established. Considering prescribed displacements specified in :code:`bc`, the generalised eigenvalue problem is solved using :code:`eigen`. Thereafter the loading factors corresponding to the buckling modes are computed as :math:`\alpha_i = \frac{1}{1 - \lambda_i}`:
 
     .. code-block:: python
 

@@ -17,7 +17,7 @@ beam2ge
 
 :Purpose:
 
-    Compute element stiffness matrix for a two dimensional beam element with geometric nonlinearity considering approximate solution.
+    Compute element stiffness matrix for a two-dimensional beam element with geometric nonlinearity considering approximate solution.
 
     .. only:: html
 
@@ -30,7 +30,7 @@ beam2ge
         .. figure:: images/beam2g.svg
             :align: center
             :width: 70%
-            :alt: Two dimensional geometric nonlinear beam element
+            :alt: Two-dimensional geometric nonlinear beam element
 
 :Syntax:
 
@@ -50,7 +50,7 @@ beam2ge
 
 :Description:
 
-    :code:`beam2ge` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional beam element with geometric nonlinearity considering approximate solution.
+    :code:`beam2ge` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two-dimensional beam element with geometric nonlinearity considering approximate solution.
 
     The input variables:
 
@@ -60,7 +60,7 @@ beam2ge
     :math:`\qquad`
     :code:`ep`:math:`=  [E \; A\; I]`
 
-    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross-section area :math:`A`, and the moment of inertia :math:`I`.
+    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross-sectional area :math:`A`, and the moment of inertia :math:`I`.
 
     The input variable
 

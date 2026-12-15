@@ -15,7 +15,7 @@ dispbeam2
 
 :Purpose:
 
-    Draw the displacements for a two dimensional beam element.
+    Draw the displacements for a two-dimensional beam element.
 
 :Syntax:
 

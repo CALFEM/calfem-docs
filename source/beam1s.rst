@@ -17,7 +17,7 @@ beam1s
 
 :Purpose:
 
-    Compute section forces in a one dimensional beam element.
+    Compute section forces in a one-dimensional beam element.
 
     .. only:: html
 

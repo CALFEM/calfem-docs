@@ -16,7 +16,7 @@ eldisp2
 
 :Purpose:
 
-    Draw the deformed mesh for a two dimensional structure.
+    Draw the deformed mesh for a two-dimensional structure.
 
 
 :Syntax:
@@ -39,7 +39,7 @@ eldisp2
 
 :Description:
 
-    :code:`eldisp2` displays the deformed mesh for a two dimensional structure.
+    :code:`eldisp2` displays the deformed mesh for a two-dimensional structure.
 
     Input variables are the coordinate matrices :code:`Ex` and :code:`Ey` formed by the function :code:`coordxtr`, and the element displacements :code:`Ed` formed by the function :code:`extract_ed`.
 

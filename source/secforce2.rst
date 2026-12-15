@@ -16,7 +16,7 @@ secforce2
 
 :Purpose:
 
-    Draw the section force diagrams of a two dimensional bar or beam element in its global position.
+    Draw the section force diagrams of a two-dimensional bar or beam element in its global position.
 
 :Syntax:
 

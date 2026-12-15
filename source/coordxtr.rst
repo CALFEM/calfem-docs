@@ -44,7 +44,7 @@ coordxtr
 
 :Description:
 
-    :code:`coordxtr` extracts element nodal coordinates from the global coordinate matrix :code:`Coord` for elements with equal numbers of element nodes and dof's.
+    :code:`coordxtr` extracts element nodal coordinates from the global coordinate matrix :code:`Coord` for elements with equal numbers of element nodes and DOFs.
 
     Input variables are the element topology matrix :code:`Edof`, defined in :code:`assem`, the global coordinate matrix :code:`Coord`, the global topology matrix :code:`Dof`, and the number of element nodes :math:`nen` in each element.
 
@@ -83,7 +83,7 @@ coordxtr
 
 ..
     .. note::
-        For the two dimensional beam element, the :code:`extract_ed` function will extract six nodal displacements for each element given in the first column vector in :code:`Edof` and store them in the variable :code:`ed` as
+        For the two-dimensional beam element, the :code:`extract_ed` function will extract six nodal displacements for each element given in the first column vector in :code:`Edof` and store them in the variable :code:`ed` as
 
         :code:`ed`:math:`= \begin{bmatrix}
         u_1 & u_2 & u_3 & u_4 & u_5 & u_6 \\

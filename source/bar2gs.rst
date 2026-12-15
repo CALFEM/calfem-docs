@@ -17,7 +17,7 @@ bar2gs
 
 :Purpose:
 
-    Compute the normal force and the axial force in a two dimensional bar element with geometric nonlinearity.
+    Compute the normal force and the axial force in a two-dimensional bar element with geometric nonlinearity.
 
     .. only:: html
 
@@ -51,7 +51,7 @@ bar2gs
 
 :Description:
 
-    :code:`bar2gs` computes the normal force and the axial force in the two dimensional bar element :code:`bar2ge`.
+    :code:`bar2gs` computes the normal force and the axial force in the two-dimensional bar element :code:`bar2ge`.
 
     The input variables :code:`ex`, :code:`ey`, and :code:`ep` are defined in :code:`bar2ge` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. The number of evaluation points for section forces and displacements are determined by ``n``. If ``n`` is omitted, only the ends of the bar are evaluated.
 

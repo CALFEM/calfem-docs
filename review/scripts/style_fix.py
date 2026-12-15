@@ -18,7 +18,7 @@ TERMS = [  # unambiguous prose replacements (outside code, math and inline code)
     (r"\beigen[ -]value", "eigenvalue"),
     (r"\bvisualis", "visualiz"), (r"\binitialis", "initializ"), (r"\bnormalis", "normaliz"),
     (r"Poisson’s", "Poisson's"),
-    (r"\bdofs\b", "DOFs"), (r"\bdof\b", "DOF"),
+    (r"\bdof['’]s\b", "DOFs"), (r"\bdofs\b", "DOFs"), (r"\bdof\b", "DOF"),
 ]
 
 
@@ -202,11 +202,14 @@ def fix_T1(name, lines):
         if i in lit or re.match(r"^\s+(single|pair):", l) or re.match(r"^\s*\.\. ", l):
             continue
         # replace only outside inline code/math spans
-        parts = re.split(r"(:(?:code|math|ref):`[^`]*`|``[^`]*``)", l)
+        parts = re.split(r"(:\w+:`[^`]*`|``[^`]*``|`[^`]*`_?)", l)
         for p in range(0, len(parts), 2):
             for pat, rep in TERMS:
                 parts[p] = re.sub(pat, rep, parts[p])
         new = "".join(parts)
+        # a replacement at the start of a sentence, list item or table cell is capitalized
+        new = re.sub(r"(^\s*(?:[*-] )*(?:- )?|[.!?:]\s+)(modulus of elasticity)",
+                     lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], new)
         if new != l:
             lines[i] = new
             n += 1

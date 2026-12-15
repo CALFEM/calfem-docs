@@ -9,7 +9,7 @@ exd_beam2_m
 
 :Description:
 
-    Consider the two dimensional frame shown below. A vertical beam is fixed at its lower end, and connected to a horizontal beam at its upper end. The horizontal beam is simply supported at the right end. The length of the vertical beam is 3 m and of the horizontal beam 2 m.
+    Consider the two-dimensional frame shown below. A vertical beam is fixed at its lower end, and connected to a horizontal beam at its upper end. The horizontal beam is simply supported at the right end. The length of the vertical beam is 3 m and of the horizontal beam 2 m.
 
     The following data apply to the beams:
 
@@ -20,7 +20,7 @@ exd_beam2_m
        * -
          - vertical beam
          - horizontal beam
-       * - Young's modulus (N/m²)
+       * - Modulus of elasticity (N/m²)
          - :math:`3 \times 10^{10}`
          - :math:`3 \times 10^{10}`
        * - Cross section area (m²)

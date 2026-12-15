@@ -78,7 +78,7 @@ step2
 
     The dimension of ``bc`` is:
 
-        (number of dofs with prescribed displacement) × (number of timesteps + 2)
+        (number of DOFs with prescribed displacement) × (number of timesteps + 2)
 
     The time integration procedure is governed by the parameters given in the vector ``ip`` defined as:
 

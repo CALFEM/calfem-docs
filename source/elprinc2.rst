@@ -18,7 +18,7 @@ elprinc2
 
 :Purpose:
 
-    Draw element principal stresses as arrows for two dimensional elements.
+    Draw element principal stresses as arrows for two-dimensional elements.
 
 
 :Syntax:

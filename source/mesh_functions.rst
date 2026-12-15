@@ -10,7 +10,7 @@ To use this functions in Python the mesh modules needs to be imported, which can
     import calfem.geometry as cfg
     import calfem.mesh as cfm
 
-To visualise geometry and meshes we also optionally need the visualisation functions:
+To visualize geometry and meshes we also optionally need the visualization functions:
 
 .. code-block:: python
 
@@ -109,7 +109,7 @@ The returned data structures are:
 - `coords` - Element coordinates
 - `edof` - Element topology
 - `dofs` - Degrees of freedom per node
-- `bdofs` - Boundary degrees of freedom. Dictionary containing the dofs
+- `bdofs` - Boundary degrees of freedom. Dictionary containing the DOFs
   for each boundary marker. More on markers in the next section.
 - `elementmarkers` - List of integer markers. Row i contains the marker
   of element i. Can be used to determine what region an element is in.
@@ -145,7 +145,7 @@ Specifying boundary markers
 ---------------------------
 
 To assist in assigning boundary conditions, markers can be defined on
-the geometry, which can be used to identify which dofs are assigned to
+the geometry, which can be used to identify which DOFs are assigned to
 nodes, lines and surfaces.
 
 In this example we add a marker, 10, to line number 2. Markers are added
@@ -169,10 +169,10 @@ added to the *.point()* method of the **Geometry** object.
 
 In the same way markers can be added to surfaces as well.
 
-Extracting dofs defined by markers
+Extracting DOFs defined by markers
 ----------------------------------
 
-To extract the dofs defined by the marker we use the `bdofs`` dictionary
+To extract the DOFs defined by the marker we use the `bdofs`` dictionary
 returned when the mesh was created by the `.create()`` method. If we
 print the bdofs dictionary we get the following output:
 
@@ -181,7 +181,7 @@ print the bdofs dictionary we get the following output:
     {20: [2], 0: [1, 2, ... , 67], 10: [1, 3, 68, ... , 98]}
 
 If we examine the output we see that there is a key, 10, containing the
-dofs of the number 2 line. We also have the key 20 with a single dof 2
+DOFs of the number 2 line. We also have the key 20 with a single DOF 2
 in this case. If the `dofs_per_node` property in the mesh generator was
 set to 2 the marker 20 would have contained 2 integers.
 
@@ -249,7 +249,7 @@ Now we have all information to define the lines of the geometry. We also assign 
     g.line([2, 3], marker=MARKER_TOP)
     g.line([3, 0], marker=MARKER_LEFT)
 
-The hole is defined by circle segments. The circle is defined by the center point and three points on the circle. The points are ordered counter-clockwise. We give the circle segments a marker, so we can easily identify the dofs on the hole later.
+The hole is defined by circle segments. The circle is defined by the center point and three points on the circle. The points are ordered counter-clockwise. We give the circle segments a marker, so we can easily identify the DOFs on the hole later.
 
 .. code-block:: python
 
@@ -258,7 +258,7 @@ The hole is defined by circle segments. The circle is defined by the center poin
     g.circle([7, 4, 6], marker=MARKER_HOLE)
     g.circle([6, 4, 5], marker=MARKER_HOLE)
 
-Finally we create the surface by defining what lines make up the surface using the `.surface()` method of the **Geometry**-object. The hole is defined as a hole in the surface by giving the line segments of the hole using the keyword, `holes` in the `.surface()` method. We also give the surface a marker, so we can easily identify the dofs on the surface later.
+Finally we create the surface by defining what lines make up the surface using the `.surface()` method of the **Geometry**-object. The hole is defined as a hole in the surface by giving the line segments of the hole using the keyword, `holes` in the `.surface()` method. We also give the surface a marker, so we can easily identify the DOFs on the surface later.
 
 .. code-block:: python
 
@@ -320,7 +320,7 @@ This will produce the following mesh with triangular elements:
 
 .. image:: images/mesh_guide2.svg
 
-To apply boundary conditions and loads to a meshed model we need to know what dofs are defined by the markers we defined on the geometry. The `bdofs` dictionary returned when the mesh was created by the `.create()` method contains this information. The dictionary key is the marker and the value is a list of dofs defined by that marker. For example, to get the dofs defined by the hole we can use the following code:
+To apply boundary conditions and loads to a meshed model we need to know what DOFs are defined by the markers we defined on the geometry. The `bdofs` dictionary returned when the mesh was created by the `.create()` method contains this information. The dictionary key is the marker and the value is a list of DOFs defined by that marker. For example, to get the DOFs defined by the hole we can use the following code:
 
 .. code-block:: python
 

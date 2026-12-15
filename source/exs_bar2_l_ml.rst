@@ -42,7 +42,7 @@ exs_bar2_l
     **Material properties:**
 
     - Cross-sectional area: :math:`A=25.0 \times 10^{-4}` m²
-    - Young's modulus: :math:`E=2.10 \times 10^{5}` MPa
+    - Modulus of elasticity: :math:`E=2.10 \times 10^{5}` MPa
 
 :Example:
 

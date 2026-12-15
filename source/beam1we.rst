@@ -18,7 +18,7 @@ beam1we
 
 :Purpose:
 
-    Compute element stiffness matrix for a one dimensional beam element with elastic support.
+    Compute element stiffness matrix for a one-dimensional beam element with elastic support.
 
     .. only:: html
 
@@ -50,7 +50,7 @@ beam1we
 
 :Description:
 
-    :code:`beam1we` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one dimensional beam element with elastic support.
+    :code:`beam1we` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one-dimensional beam element with elastic support.
 
     The input variables
 

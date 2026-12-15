@@ -19,7 +19,7 @@ beam2s
 
 :Purpose:
 
-    Compute section forces in a two dimensional beam element.
+    Compute section forces in a two-dimensional beam element.
 
     .. only:: html
 

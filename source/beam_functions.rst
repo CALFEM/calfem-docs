@@ -1,8 +1,8 @@
 Beam element functions
 ======================
 
-Beam elements are available for one, two, and three dimensional linear static analysis.
-Two dimensional beam elements for nonlinear geometric and dynamic analysis are also available.
+Beam elements are available for one, two, and three-dimensional linear static analysis.
+Two-dimensional beam elements for nonlinear geometric and dynamic analysis are also available.
 
 .. list-table:: 1D beam elements
     :widths: 20 120

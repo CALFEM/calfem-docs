@@ -15,7 +15,7 @@ bar1e
 
 :Purpose:
 
-    Compute element stiffness matrix for a one dimensional bar element.
+    Compute element stiffness matrix for a one-dimensional bar element.
 
     .. only:: html
 
@@ -47,7 +47,7 @@ bar1e
 
 :Description:
 
-    :code:`bar1e` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one dimensional bar element.
+    :code:`bar1e` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one-dimensional bar element.
 
     The input variables
 
@@ -56,7 +56,7 @@ bar1e
     :code:`ep`:math:`=  [E \; A]`
 
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`,
-    and the cross section area :math:`A`.
+    and the cross-sectional area :math:`A`.
 
     The element load vector :math:`\bar\mathbf{f}_l^e` can also be computed if a uniformly distributed load is applied to the element.
     The optional input variable

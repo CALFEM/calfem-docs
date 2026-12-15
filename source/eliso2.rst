@@ -16,7 +16,7 @@ eliso2
 
 :Purpose:
 
-    Display element iso lines for two dimensional elements.
+    Display element iso lines for two-dimensional elements.
 
 :Syntax:
 

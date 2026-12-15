@@ -66,7 +66,7 @@ step1
 
     The dimension of ``bc`` is:
 
-        (number of dofs with prescribed field values) × (number of timesteps + 2)
+        (number of DOFs with prescribed field values) × (number of timesteps + 2)
 
     The time integration procedure is governed by the parameters given in the vector ``ip`` defined as:
 

@@ -18,7 +18,7 @@ beam2ts
 
 :Purpose:
 
-    Compute section forces in a two dimensional Timoshenko beam element.
+    Compute section forces in a two-dimensional Timoshenko beam element.
 
     .. only:: html
 

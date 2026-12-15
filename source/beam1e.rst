@@ -16,7 +16,7 @@ beam1e
 
 :Purpose:
 
-    Compute element stiffness matrix for a one dimensional beam element.
+    Compute element stiffness matrix for a one-dimensional beam element.
 
     .. only:: html
 
@@ -49,7 +49,7 @@ beam1e
 
 :Description:
 
-    :code:`beam1e` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one dimensional beam element.
+    :code:`beam1e` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one-dimensional beam element.
 
     The input variables
 

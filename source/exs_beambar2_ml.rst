@@ -39,7 +39,7 @@ exs_beambar2
 
 :Example:
 
-    The computation is initialised by defining the topology matrix :code:`Edof1` for the beam elements and :code:`Edof2` for the bar elements. The matrix :code:`K` (14×14), and vector :code:`f` (14×1) are created and filled with zeros:
+    The computation is initialized by defining the topology matrix :code:`Edof1` for the beam elements and :code:`Edof2` for the bar elements. The matrix :code:`K` (14×14), and vector :code:`f` (14×1) are created and filled with zeros:
 
     .. code-block:: matlab
 

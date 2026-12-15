@@ -5,7 +5,7 @@ exs_flw_diff2
 
 :Purpose:
 
-    Show how to solve a two dimensional diffusion problem.
+    Show how to solve a two-dimensional diffusion problem.
 
 :Description:
 
@@ -67,7 +67,7 @@ exs_flw_diff2
 
        >> K=assem(Edof,K,Ke);
 
-    Finally, the solution is calculated by defining the boundary conditions ``bc`` and solving the system of equations. The boundary condition at dof 13 is set to :math:`0.5 \cdot 10^{-3}` as an average of the concentrations at the neighbouring boundaries. Concentrations ``a`` and unknown boundary flows ``r`` are computed by the function ``solveq``:
+    Finally, the solution is calculated by defining the boundary conditions ``bc`` and solving the system of equations. The boundary condition at DOF 13 is set to :math:`0.5 \cdot 10^{-3}` as an average of the concentrations at the neighbouring boundaries. Concentrations ``a`` and unknown boundary flows ``r`` are computed by the function ``solveq``:
 
     .. code-block:: matlab
 

@@ -16,21 +16,21 @@ beam2te
 
 :Purpose:
 
-    Compute element stiffness matrix for a two dimensional Timoshenko beam element.
+    Compute element stiffness matrix for a two-dimensional Timoshenko beam element.
 
     .. only:: html
 
         .. figure:: images/beam2t.svg
             :align: center
             :width: 400px
-            :alt: Two dimensional beam element
+            :alt: Two-dimensional beam element
 
     .. only:: latex
 
         .. figure:: images/beam2t.svg
             :align: center
             :width: 70%
-            :alt: Two dimensional beam element
+            :alt: Two-dimensional beam element
 
 :Syntax:
 
@@ -51,7 +51,7 @@ beam2te
 :Description:
 
     :code:`beam2te` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a
-    two dimensional Timoshenko beam element.
+    two-dimensional Timoshenko beam element.
 
     The input variables
 
@@ -63,7 +63,7 @@ beam2te
 
     supply the element nodal coordinates
     :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the
-    shear modulus :math:`G`, the cross section area :math:`A`, the moment of inertia :math:`I`
+    shear modulus :math:`G`, the cross-sectional area :math:`A`, the moment of inertia :math:`I`
     and the shear correction factor :math:`k_s`.
 
     The element load vector :math:`\mathbf{f}_l^e` can also be computed if uniformly

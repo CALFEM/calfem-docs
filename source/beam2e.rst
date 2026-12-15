@@ -17,7 +17,7 @@ beam2e
 
 :Purpose:
 
-    Compute element stiffness matrix for a two dimensional beam element.
+    Compute element stiffness matrix for a two-dimensional beam element.
 
     .. only:: html
 
@@ -49,7 +49,7 @@ beam2e
 
 :Description:
 
-    :code:`beam2e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional beam element.
+    :code:`beam2e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two-dimensional beam element.
 
     The input variables
 
@@ -59,7 +59,7 @@ beam2e
     :math:`\qquad`
     :code:`ep`:math:`=  [E \; A\; I]`
 
-    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross-section area :math:`A`, and the moment of inertia :math:`I`.
+    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross-sectional area :math:`A`, and the moment of inertia :math:`I`.
 
     The element load vector :math:`\mathbf{f}_l^e` can also be computed if a uniformly distributed transverse load is applied to the element. The optional input variable
 

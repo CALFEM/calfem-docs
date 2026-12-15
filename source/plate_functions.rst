@@ -1,7 +1,7 @@
 Plate element functions
 =======================
 
-Only one plate element is currently available, a rectangular 12 dof element.
+Only one plate element is currently available, a rectangular 12 DOF element.
 The element presumes a linear elastic material which can be isotropic or anisotropic.
 
 .. list-table:: **Plate elements**

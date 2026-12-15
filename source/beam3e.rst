@@ -17,7 +17,7 @@ beam3e
 
 :Purpose:
 
-    Compute element stiffness matrix for a three dimensional beam element.
+    Compute element stiffness matrix for a three-dimensional beam element.
 
     .. only:: html
 
@@ -49,7 +49,7 @@ beam3e
 
 :Description:
 
-    :code:`beam3e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a three dimensional beam element.
+    :code:`beam3e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a three-dimensional beam element.
 
     The input variables
 
@@ -67,7 +67,7 @@ beam3e
 
     :code:`ep`:math:`= [E \;\; G \;\; A \;\; I_{\bar{y}} \;\; I_{\bar{z}} \;\; K_v]`
 
-    supplies the modulus of elasticity :math:`E`, the shear modulus :math:`G`, the cross section area :math:`A`, the moment of inertia with respect to the :math:`\bar{y}` axis :math:`I_{\bar{y}}`, the moment of inertia with respect to the :math:`\bar{z}` axis :math:`I_{\bar{z}}`, and Saint-Venant torsion constant :math:`K_v`.
+    supplies the modulus of elasticity :math:`E`, the shear modulus :math:`G`, the cross-sectional area :math:`A`, the moment of inertia with respect to the :math:`\bar{y}` axis :math:`I_{\bar{y}}`, the moment of inertia with respect to the :math:`\bar{z}` axis :math:`I_{\bar{z}}`, and Saint-Venant torsion constant :math:`K_v`.
 
     The element load vector :code:`fe` can also be computed if uniformly distributed loads are applied to the element. The optional input variable
 

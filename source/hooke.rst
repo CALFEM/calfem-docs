@@ -40,7 +40,7 @@ hooke
     * :code:`ptype = 1` - plane stress
     * :code:`ptype = 2` - plane strain
     * :code:`ptype = 3` - axisymmetry
-    * :code:`ptype = 4` - three dimensional analysis
+    * :code:`ptype = 4` - three-dimensional analysis
 
     The material parameters :math:`E` and :math:`\nu` define the modulus of elasticity and the Poisson's ratio, respectively.
 
@@ -69,7 +69,7 @@ hooke
             0 & 0 & 0 & \frac{1}{2}(1-2\nu)
         \end{bmatrix}
 
-    For the three dimensional case (:code:`ptype=4`), :math:`\mathbf{D}` is formed as
+    For the three-dimensional case (:code:`ptype=4`), :math:`\mathbf{D}` is formed as
 
     .. math::
 

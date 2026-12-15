@@ -16,7 +16,7 @@ elflux2
 
 :Purpose:
 
-    Draw element flow arrows for two dimensional elements.
+    Draw element flow arrows for two-dimensional elements.
 
 :Syntax:
 

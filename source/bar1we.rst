@@ -16,7 +16,7 @@ bar1we
 
 :Purpose:
 
-    Compute element stiffness matrix for a one dimensional bar element with elastic support.
+    Compute element stiffness matrix for a one-dimensional bar element with elastic support.
 
     .. only:: html
 
@@ -48,7 +48,7 @@ bar1we
 
 :Description:
 
-    :code:`bar1we` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one dimensional bar element with elastic support.
+    :code:`bar1we` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one-dimensional bar element with elastic support.
 
     The input variables
 
@@ -56,7 +56,7 @@ bar1we
     :math:`\qquad`
     :code:`ep`:math:`= [E\; A\; k_{\bar{x}}]`
 
-    supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`, the cross section area :math:`A` and the stiffness of the axial springs :math:`k_{\bar{x}}`.
+    supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`, the cross-sectional area :math:`A` and the stiffness of the axial springs :math:`k_{\bar{x}}`.
 
     The element load vector :math:`\bar\mathbf{f}_l^e` can also be computed if a uniformly distributed load is applied to the element. The optional input variable
 

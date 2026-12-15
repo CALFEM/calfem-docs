@@ -15,7 +15,7 @@ bar1s
 
 :Purpose:
 
-    Compute normal force in a one dimensional bar element.
+    Compute normal force in a one-dimensional bar element.
 
     .. only:: html
 
@@ -51,7 +51,7 @@ bar1s
 
 :Description:
 
-    :code:`bar1s` computes the normal force in the one dimensional bar element :code:`bar1e`.
+    :code:`bar1s` computes the normal force in the one-dimensional bar element :code:`bar1e`.
 
     The input variables :code:`ex` and :code:`ep` are defined in :code:`bar1e` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If distributed load is applied to the element, the variable :code:`eq` must be included.
 

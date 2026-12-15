@@ -17,7 +17,7 @@ beam2de
 
 :Purpose:
 
-    Compute element stiffness, mass and damping matrices for a two dimensional beam element.
+    Compute element stiffness, mass and damping matrices for a two-dimensional beam element.
 
     .. only:: html
 
@@ -49,13 +49,13 @@ beam2de
 
 :Description:
 
-    :code:`beam2de` provides the global element stiffness matrix :math:`\mathbf{K}^e`, the global element mass matrix :math:`\mathbf{M}^e`, and the global element damping matrix :math:`\mathbf{C}^e`, for a two dimensional beam element.
+    :code:`beam2de` provides the global element stiffness matrix :math:`\mathbf{K}^e`, the global element mass matrix :math:`\mathbf{M}^e`, and the global element damping matrix :math:`\mathbf{C}^e`, for a two-dimensional beam element.
 
     The input variables :code:`ex` and :code:`ey` are described in :code:`beam2e`, and
 
     :code:`ep`:math:`=  [ E,\; A,\; I,\; m,\; [a_0,\; a_1] ]`
 
-    contains the modulus of elasticity :math:`E`, the cross section area :math:`A`, the moment of inertia :math:`I`, the mass per unit length :math:`m`, and the Rayleigh damping coefficients :math:`a_0` and :math:`a_1`.
+    contains the modulus of elasticity :math:`E`, the cross-sectional area :math:`A`, the moment of inertia :math:`I`, the mass per unit length :math:`m`, and the Rayleigh damping coefficients :math:`a_0` and :math:`a_1`.
     If :math:`a_0` and :math:`a_1` are omitted, the element damping matrix :code:`Ce` is not computed.
 
 :Theory:

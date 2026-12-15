@@ -1,7 +1,7 @@
 Bar element functions
 =====================
 
-Bar elements are available for one, two, and three dimensional analysis.
+Bar elements are available for one, two, and three-dimensional analysis.
 
 .. list-table:: One dimensional bar elements
     :widths: 20 120

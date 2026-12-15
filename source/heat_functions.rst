@@ -1,15 +1,15 @@
 Heat Flow Elements
 ==================
 
-Heat flow elements are available for one, two, and three dimensional analysis.
-For one dimensional heat flow the spring element ``spring1`` is used.
+Heat flow elements are available for one, two, and three-dimensional analysis.
+For one-dimensional heat flow the spring element ``spring1`` is used.
 
 A variety of important physical phenomena are described by
 the same differential equation as the heat flow problem. The heat flow element
 is thus applicable in modelling different physical applications.
 Table below shows the relation between the primary variable **a**,
 the constitutive matrix **D**, and the load vector **f_l**
-for a chosen set of two dimensional physical problems.
+for a chosen set of two-dimensional physical problems.
 
 .. list-table:: Problem dependent parameters
     :header-rows: 1

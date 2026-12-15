@@ -17,7 +17,7 @@ bar2ge
 
 :Purpose:
 
-    Compute element stiffness matrix for a two dimensional bar element with geometric nonlinearity.
+    Compute element stiffness matrix for a two-dimensional bar element with geometric nonlinearity.
 
     .. only:: html
 
@@ -47,7 +47,7 @@ bar2ge
 
 :Description:
 
-    :code:`bar2ge` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional bar element with geometric nonlinearity.
+    :code:`bar2ge` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two-dimensional bar element with geometric nonlinearity.
 
     The input variables
 
@@ -59,7 +59,7 @@ bar2ge
 
     supply the element nodal coordinates
     :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`,
-    and the cross section area :math:`A`.
+    and the cross-sectional area :math:`A`.
 
     The input variable
 

@@ -18,14 +18,14 @@ beam2we
 
 :Purpose:
 
-    Compute element stiffness matrix for a two dimensional beam element with elastic support.
+    Compute element stiffness matrix for a two-dimensional beam element with elastic support.
 
     .. only:: html
 
         .. figure:: images/beam2w.svg
             :align: center
             :width: 400px
-            :alt: Two dimensional beam element with elastic support
+            :alt: Two-dimensional beam element with elastic support
 
     .. only:: latex
 
@@ -51,7 +51,7 @@ beam2we
 
 :Description:
 
-    :code:`beam2we` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional beam element with elastic support.
+    :code:`beam2we` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two-dimensional beam element with elastic support.
 
     The input variables
 
@@ -61,7 +61,7 @@ beam2we
     :math:`\qquad`
     :code:`ep`:math:`=  [E\;\; A\;\; I\;\; k_{\bar{x}}\;\; k_{\bar{y}}]`
 
-    supply the element nodal coordinates :math:`x_1`, :math:`x_2`, :math:`y_1`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross section area :math:`A`, the moment of inertia :math:`I`, the spring stiffness per unit length in the axial direction :math:`k_{\bar{x}}`, and the spring stiffness per unit length in the transverse direction :math:`k_{\bar{y}}`.
+    supply the element nodal coordinates :math:`x_1`, :math:`x_2`, :math:`y_1`, and :math:`y_2`, the modulus of elasticity :math:`E`, the cross-sectional area :math:`A`, the moment of inertia :math:`I`, the spring stiffness per unit length in the axial direction :math:`k_{\bar{x}}`, and the spring stiffness per unit length in the transverse direction :math:`k_{\bar{y}}`.
 
     The element load vector :math:`\mathbf{f}_l^e` can also be computed if uniformly distributed loads are applied to the element. The optional input variable
 

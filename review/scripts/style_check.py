@@ -175,7 +175,7 @@ for p in sorted(Path(args.src).glob("*.rst")):
         for mm in re.finditer(r":func:`[^`]+`", l):
             hit("R1", rel, i, mm.group(0))
         if i not in literal and not re.match(r"^\s+(single|pair):", l):  # index entries are search terms
-            prose = re.sub(r":(code|math):`[^`]*`|``[^`]*``", " ", l)
+            prose = re.sub(r":\w+:`[^`]*`|``[^`]*``|`[^`]*`_?", " ", l)
             for pat, pref in TERMS:
                 for mm in re.finditer(pat, prose):
                     hit("T1", rel, i, f"{mm.group(0)!r} -> {pref}")

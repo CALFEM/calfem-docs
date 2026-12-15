@@ -3,18 +3,18 @@ Graphics functions
 
 The group of graphics functions comprises functions
 for element based graphics. Mesh plots, displacements, section forces, flows, iso lines and
-principal stresses can be displayed. The functions are divided into two dimensional,
+principal stresses can be displayed. The functions are divided into two-dimensional,
 and general graphics functions.
 
 .. only:: python
 
-    To use this functions in Python the visualisation module needs to be imported, which can be done with the following statement:
+    To use this functions in Python the visualization module needs to be imported, which can be done with the following statement:
 
     .. code-block:: python
 
         import calfem.vis_mpl as cfv
 
-Two dimensional graphics functions
+Two-dimensional graphics functions
 ----------------------------------
 
 .. include:: dispbeam2.rst

@@ -15,7 +15,7 @@ bar2e
 
 :Purpose:
 
-    Compute element stiffness matrix for a two dimensional bar element.
+    Compute element stiffness matrix for a two-dimensional bar element.
 
     .. only:: html
 
@@ -47,7 +47,7 @@ bar2e
 
 :Description:
 
-    :code:`bar2e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two dimensional bar element.
+    :code:`bar2e` provides the global element stiffness matrix :math:`\mathbf{K}^e` for a two-dimensional bar element.
 
     The input variables
 
@@ -57,7 +57,7 @@ bar2e
     :math:`\qquad`
     :code:`ep`:math:`=  [E \; A]`
 
-    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, and the cross section area :math:`A`.
+    supply the element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, and :math:`y_2`, the modulus of elasticity :math:`E`, and the cross-sectional area :math:`A`.
 
     The element load vector :math:`\mathbf{f}_l^e` can also be computed if a uniformly distributed load is applied to the element.
     The optional input variable

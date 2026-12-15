@@ -18,7 +18,7 @@ beam1ws
 
 :Purpose:
 
-    Compute section forces in a one dimensional beam element with elastic support.
+    Compute section forces in a one-dimensional beam element with elastic support.
 
     .. only:: html
 

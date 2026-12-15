@@ -18,7 +18,7 @@ beam2gs
 
 :Purpose:
 
-    Compute section forces in a two dimensional beam element with geometric nonlinearity considering approximate solution.
+    Compute section forces in a two-dimensional beam element with geometric nonlinearity considering approximate solution.
 
     .. only:: html
 
