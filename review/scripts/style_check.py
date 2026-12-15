@@ -24,7 +24,7 @@ RULES = {
     "F2": "trailing whitespace",
     "F3": "tab character",
     "F4": "LF line endings (expected CRLF)",
-    "P1": "first line is not the page label '.. _<file name without _ml>:'",
+    "P1": "first line is not the page label '.. _<file name>:'",
     "P2": "index directive missing or not in single:/pair: form",
     "P3": "title underline length differs from title",
     "P4": "field order or required field (Purpose, Syntax, Description[, Theory])",
@@ -78,8 +78,9 @@ for p in sorted(Path(args.src).glob("*.rst")):
 
     if kind != "group":
         # P1: label first
-        # _ml examples share the label of their Python twin (never in the same manual)
-        if lines[0].strip() != f".. _{name.removesuffix('_ml')}:":
+        # one label per file, also for _ml twins: labels inside "only::" are registered
+        # in both manuals, so shared names would resolve ambiguously
+        if lines[0].strip() != f".. _{name}:":
             hit("P1", rel, 1, lines[0][:60])
         # P2: index form
         idx = next((i for i, l in enumerate(lines) if l.startswith(".. index::")), None)

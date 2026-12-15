@@ -60,6 +60,7 @@ bar2e
 ```
 
 * ✓ **Label first:** the first line is `.. _<file name>:`. Today 75/138 pages have one; every function page needs one, because "See also" links and cross-references use it.
+  This includes `_ml` example pages (`.. _exs_bar2_ml:`). `.. only::` hides content but not labels, so a label shared by the Python and MATLAB twins would be registered twice, and a reference could resolve to the hidden page.
 * ✓ **Index:** `.. index::` with `single:` / `pair:` entries (70 pages). Rewrite the 27 comma-list indexes in that form.
 * ✓ **Title:** the function name, underlined with `^`, with the underline exactly as long as the title (5 mismatches today). Group pages use `=`, and chapters use `*` above and below the title.
 * ✓ **Field order:** `Purpose › Syntax › Description › Theory › Example › Note › See also`. Purpose, Syntax and Description are required on function pages. Theory is required on element (`*e`, `*s`, `*f`) and material pages.
@@ -85,7 +86,7 @@ bar2e
 
 * ✓ Always `.. code-block:: <language>` (now 389 uses), never `.. code::` (now 79).
 * ✓ Always give a language: `matlab`, `python`, or `none` for program output and plain text.
-* Examples, **[decide]:**
+* Examples (decided 2026-12-15):
   * Python: script-style `code-block:: python` blocks, each followed by its printed output in a `code-block:: none` block. This is what most Python examples do. `exd_beam2_m` uses doctest `>>>` style instead; convert it.
   * MATLAB: console transcript in `code-block:: matlab`, with `>>` prompts and the output inline, as in the existing `_ml` examples. Keep that.
 
@@ -115,8 +116,8 @@ US English throughout (*visualization*, *initialized*; 43:2 and 17:1 today).
 
 | Use | Not | Today |
 |---|---|---|
-| two-dimensional, three-dimensional (as adjectives) **[decide]** | two dimensional | 46 unhyphenated, 5 hyphenated |
-| cross-sectional area **[decide]** | cross section area, cross-section area | 10 / 2 |
+| two-dimensional, three-dimensional (as adjectives) | two dimensional | 46 unhyphenated, 5 hyphenated |
+| cross-sectional area | cross section area, cross-section area | 10 / 2 |
 | modulus of elasticity | Young's modulus | 18 / 8 (examples use "Young's") |
 | degrees of freedom, abbreviated *DOF* / *DOFs* | dof, dofs | prose (code excluded): 30 "DOF(s)", 17 "dof(s)" |
 | eigenvalue (one word) | eigen value | 26 / 2 |
