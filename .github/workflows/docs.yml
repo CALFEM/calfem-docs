@@ -35,7 +35,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt beautifulsoup4
       - name: Style rules (review/style.md)
-        run: python -I review/scripts/style_check.py source
+        # F4 (CRLF) applies to Windows working trees only: git stores LF and the
+        # Linux checkout keeps it.
+        run: python -I review/scripts/style_check.py source --allow F4
       - name: Python manual (HTML, nitpicky, warnings are errors)
         run: sphinx-build -W --keep-going -n -E -b html source build/python -c source/conf_python -t python
       - name: MATLAB manual (HTML, nitpicky, warnings are errors)
