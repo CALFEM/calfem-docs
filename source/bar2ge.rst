@@ -74,19 +74,19 @@ bar2ge
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T\,\bar\mathbf{K}^e\,\mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T\,\bar{\mathbf{K}}^e\,\mathbf{G}
 
-    where :math:`\bar\mathbf{K}^e` is given by
+    where :math:`\bar{\mathbf{K}}^e` is given by
 
     .. math::
 
-        \bar\mathbf{K}^e = \bar\mathbf{K}^e_0 + \bar\mathbf{K}^e_{\sigma}
+        \bar{\mathbf{K}}^e = \bar{\mathbf{K}}^e_0 + \bar{\mathbf{K}}^e_{\sigma}
 
     with
 
     .. math::
 
-        \bar\mathbf{K}^e_0 = \frac{D_{EA}}{L}
+        \bar{\mathbf{K}}^e_0 = \frac{D_{EA}}{L}
         \begin{bmatrix}
         1 & 0 & -1 & 0 \\
         0 & 0 & 0 & 0 \\
@@ -95,7 +95,7 @@ bar2ge
         \end{bmatrix}
 
     .. math::
-        \bar\mathbf{K}^e_{\sigma} = \frac{Q_{\bar{x}}}{L}
+        \bar{\mathbf{K}}^e_{\sigma} = \frac{Q_{\bar{x}}}{L}
         \begin{bmatrix}
         0 & 0 & 0 & 0 \\
         0 & 1 & 0 & -1 \\

@@ -84,13 +84,13 @@ bar2e
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \; \bar\mathbf{K}^e \; \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \; \bar{\mathbf{K}}^e \; \mathbf{G}
 
     where
 
     .. math::
 
-        \bar\mathbf{K}^e = \frac{D_{EA}}{L}
+        \bar{\mathbf{K}}^e = \frac{D_{EA}}{L}
         \begin{bmatrix}
         1 & -1 \\
         -1 & 1
@@ -118,13 +118,13 @@ bar2e
 
     .. math::
 
-        \mathbf{f}_l^e = \mathbf{G}^T \; \bar\mathbf{f}_l^e
+        \mathbf{f}_l^e = \mathbf{G}^T \; \bar{\mathbf{f}}_l^e
 
     where
 
     .. math::
 
-        \bar\mathbf{f}_l^e = \frac{q_{\bar{x}} L}{2}
+        \bar{\mathbf{f}}_l^e = \frac{q_{\bar{x}} L}{2}
         \begin{bmatrix}
         1 \\
         1

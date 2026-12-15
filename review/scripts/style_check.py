@@ -170,7 +170,7 @@ for p in sorted(Path(args.src).glob("*.rst")):
         for mm in re.finditer(r":code:`([^`]*)`", l):
             if "\\" in mm.group(1):
                 hit("M1", rel, i, mm.group(0))
-        for mm in re.finditer(r"\{\\mathbf\{\w+\}\}|\\bf\b|\\boldsymbol\{[A-Za-z]+\}", l):
+        for mm in re.finditer(r"(?<![A-Za-z^_])\{\\mathbf\{\w+\}\}|\\bf\b|\\boldsymbol\{[A-Za-z]+\}", l):
             hit("M2", rel, i, mm.group(0))
         for mm in re.finditer(r":func:`[^`]+`", l):
             hit("R1", rel, i, mm.group(0))

@@ -48,7 +48,7 @@ bar1we
 
 :Description:
 
-    :code:`bar1we` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one-dimensional bar element with elastic support.
+    :code:`bar1we` provides the element stiffness matrix :math:`\bar{\mathbf{K}}^e` for a one-dimensional bar element with elastic support.
 
     The input variables
 
@@ -58,7 +58,7 @@ bar1we
 
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`, the cross-sectional area :math:`A` and the stiffness of the axial springs :math:`k_{\bar{x}}`.
 
-    The element load vector :math:`\bar\mathbf{f}_l^e` can also be computed if a uniformly distributed load is applied to the element. The optional input variable
+    The element load vector :math:`\bar{\mathbf{f}}_l^e` can also be computed if a uniformly distributed load is applied to the element. The optional input variable
 
     :code:`eq`:math:`= [q_{\bar{x}}]`
 
@@ -78,17 +78,17 @@ bar1we
 
 :Theory:
 
-    The element stiffness matrix :math:`\bar\mathbf{K}^e`, stored in ``Ke``, is computed according to
+    The element stiffness matrix :math:`\bar{\mathbf{K}}^e`, stored in ``Ke``, is computed according to
 
     .. math::
 
-        \bar\mathbf{K}^e = \bar\mathbf{K}^e_0 + \bar\mathbf{K}^e_s
+        \bar{\mathbf{K}}^e = \bar{\mathbf{K}}^e_0 + \bar{\mathbf{K}}^e_s
 
     where
 
     .. math::
 
-        \bar\mathbf{K}^e_0 = \frac{D_{EA}}{L}
+        \bar{\mathbf{K}}^e_0 = \frac{D_{EA}}{L}
         \begin{bmatrix}
             1 & -1 \\
           -1 &  1
@@ -96,7 +96,7 @@ bar1we
 
     .. math::
 
-        \bar\mathbf{K}^e_s = k_{\bar{x}} L
+        \bar{\mathbf{K}}^e_s = k_{\bar{x}} L
         \begin{bmatrix}
             \frac{1}{3} & \frac{1}{6} \\
             \frac{1}{6} & \frac{1}{3}
@@ -108,11 +108,11 @@ bar1we
 
         D_{EA} = EA \qquad L = x_2 - x_1
 
-    The element load vector :math:`\bar\mathbf{f}_l^e`, stored in ``fe``, is computed according to
+    The element load vector :math:`\bar{\mathbf{f}}_l^e`, stored in ``fe``, is computed according to
 
     .. math::
 
-        \bar\mathbf{f}_l^e = \frac{q_{\bar{x}} L}{2}
+        \bar{\mathbf{f}}_l^e = \frac{q_{\bar{x}} L}{2}
         \begin{bmatrix}
             1 \\
             1

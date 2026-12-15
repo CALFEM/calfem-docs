@@ -81,12 +81,12 @@ flw2te
 
     .. math::
 
-        \mathbf{K}^e = (\mathbf{C}^{-1})^T \int_A \bar\mathbf{B}^T
-        \mathbf{D} \bar\mathbf{B}\, t\, dA\, \mathbf{C}^{-1}
+        \mathbf{K}^e = (\mathbf{C}^{-1})^T \int_A \bar{\mathbf{B}}^T
+        \mathbf{D} \bar{\mathbf{B}}\, t\, dA\, \mathbf{C}^{-1}
 
     .. math::
 
-        \mathbf{f}_l^e = (\mathbf{C}^{-1})^T \int_A \bar\mathbf{N}^T Q\, t\, dA
+        \mathbf{f}_l^e = (\mathbf{C}^{-1})^T \int_A \bar{\mathbf{N}}^T Q\, t\, dA
 
     with the constitutive matrix :math:`\mathbf{D}` defined by ``D``.
 
@@ -96,13 +96,13 @@ flw2te
 
     .. math::
 
-        T(x, y) = \mathbf{N}^e \mathbf{a}^e = \bar\mathbf{N}\, \mathbf{C}^{-1} \mathbf{a}^e
+        T(x, y) = \mathbf{N}^e \mathbf{a}^e = \bar{\mathbf{N}}\, \mathbf{C}^{-1} \mathbf{a}^e
 
     where
 
     .. math::
 
-        \bar\mathbf{N} = [\, 1 \;\; x \;\; y\,]
+        \bar{\mathbf{N}} = [\, 1 \;\; x \;\; y\,]
         \qquad
         \mathbf{C} = \begin{bmatrix}
             1 & x_1 & y_1 \\
@@ -120,7 +120,7 @@ flw2te
 
     .. math::
 
-        \bar\mathbf{B} = \nabla \bar\mathbf{N} = \begin{bmatrix}
+        \bar{\mathbf{B}} = \nabla \bar{\mathbf{N}} = \begin{bmatrix}
             0 & 1 & 0 \\
             0 & 0 & 1
         \end{bmatrix}
@@ -134,8 +134,8 @@ flw2te
 
     .. math::
 
-        \mathbf{K}^e = (\mathbf{C}^{-1})^T \bar\mathbf{B}^T
-        \mathbf{D} \bar\mathbf{B}
+        \mathbf{K}^e = (\mathbf{C}^{-1})^T \bar{\mathbf{B}}^T
+        \mathbf{D} \bar{\mathbf{B}}
         \mathbf{C}^{-1} t A
 
     .. math::

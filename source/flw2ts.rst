@@ -54,10 +54,10 @@ flw2ts
 
     .. math::
 
-        \nabla T = \bar\mathbf{B}\;\mathbf{C}^{-1}\;\mathbf{a}^e
+        \nabla T = \bar{\mathbf{B}}\;\mathbf{C}^{-1}\;\mathbf{a}^e
 
     .. math::
 
         \mathbf{q} = - \mathbf{D} \nabla T
 
-    where the matrices :math:`\mathbf{D}`, :math:`\bar\mathbf{B}`, and :math:`\mathbf{C}` are described in ``flw2te``. Note that both the temperature gradient and the heat flux are constant in the element.
+    where the matrices :math:`\mathbf{D}`, :math:`\bar{\mathbf{B}}`, and :math:`\mathbf{C}` are described in ``flw2te``. Note that both the temperature gradient and the heat flux are constant in the element.

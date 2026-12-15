@@ -95,14 +95,14 @@ beam2te
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
 
     where :math:`\mathbf{G}` is described in :code:`beam2e`
-    and :math:`\bar\mathbf{K}^e` is given by
+    and :math:`\bar{\mathbf{K}}^e` is given by
 
     .. math::
 
-        \bar\mathbf{K}^e = \begin{bmatrix}
+        \bar{\mathbf{K}}^e = \begin{bmatrix}
         \frac{D_{EA}}{L} & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 \\
         0 & \frac{12D_{EI}}{L^3(1+\mu)} & \frac{6D_{EI}}{L^2(1+\mu)} & 0 & -\frac{12D_{EI}}{L^3(1+\mu)} & \frac{6D_{EI}}{L^2(1+\mu)} \\
         0 & \frac{6D_{EI}}{L^2(1+\mu)} & \frac{4D_{EI}(1+\frac{\mu}{4})}{L(1+\mu)} & 0 & -\frac{6D_{EI}}{L^2(1+\mu)} & \frac{2D_{EI}(1-\frac{\mu}{2})}{L(1+\mu)} \\
@@ -129,13 +129,13 @@ beam2te
 
     .. math::
 
-        \mathbf{f}^e_l = \mathbf{G}^T \bar\mathbf{f}^e_l
+        \mathbf{f}^e_l = \mathbf{G}^T \bar{\mathbf{f}}^e_l
 
     where
 
     .. math::
 
-        \bar\mathbf{f}^e_l =
+        \bar{\mathbf{f}}^e_l =
         \begin{bmatrix}
         \frac{q_{\bar{x}} L}{2} \\
         \frac{q_{\bar{y}} L}{2} \\

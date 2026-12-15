@@ -33,7 +33,7 @@ flw3i8s
 
     .. math::
 
-        \mathbf{es} = \bar\mathbf{q}^T =
+        \mathbf{es} = \bar{\mathbf{q}}^T =
         \begin{bmatrix}
         q^1_x & q^1_y  & q^1_z \\
         q^2_x & q^2_y  & q^2_z \\

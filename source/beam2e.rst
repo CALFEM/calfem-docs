@@ -85,13 +85,13 @@ beam2e
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G}
 
     where
 
     .. math::
 
-        \bar\mathbf{K}^e =
+        \bar{\mathbf{K}}^e =
         \begin{bmatrix}
         \frac{D_{EA}}{L} & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 \\
         0 & \frac{12D_{EI}}{L^3} & \frac{6D_{EI}}{L^2} & 0 & -\frac{12D_{EI}}{L^3} & \frac{6D_{EI}}{L^2} \\
@@ -132,13 +132,13 @@ beam2e
 
     .. math::
 
-        \mathbf{f}^e_l = \mathbf{G}^T \bar\mathbf{f}^e_l
+        \mathbf{f}^e_l = \mathbf{G}^T \bar{\mathbf{f}}^e_l
 
     where
 
     .. math::
 
-        \bar\mathbf{f}^e_l =
+        \bar{\mathbf{f}}^e_l =
         \begin{bmatrix}
         \frac{q_{\bar{x}}L}{2} \\
         \frac{q_{\bar{y}}L}{2} \\

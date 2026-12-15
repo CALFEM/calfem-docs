@@ -21,7 +21,7 @@ sweep
 
     .. math::
 
-        [\mathbf{K} + i\omega\mathbf{C} - \omega^2 \mathbf{M} ]\mathbf{y}(\omega) = \mathbf{p}
+        [\mathbf{K} + i\omega{\mathbf{C}} - \omega^2 \mathbf{M} ]\mathbf{y}(\omega) = \mathbf{p}
 
     Here, ``K``, ``C``, and ``M`` represent the *m*-by-*m* stiffness, damping, and mass matrices, respectively. The vector ``p`` defines the amplitude of the force. The frequency response function is computed for the values of :math:`\omega` given by the vector ``w``.
 

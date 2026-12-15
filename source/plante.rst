@@ -93,11 +93,11 @@ plante
 
     .. math::
 
-        \mathbf{K}^e = (\mathbf{C}^{-1})^T \int_A \bar\mathbf{B}^T \mathbf{D} \bar\mathbf{B}\, t\, dA\, \mathbf{C}^{-1}
+        \mathbf{K}^e = (\mathbf{C}^{-1})^T \int_A \bar{\mathbf{B}}^T \mathbf{D} \bar{\mathbf{B}}\, t\, dA\, \mathbf{C}^{-1}
 
     .. math::
 
-        \mathbf{f}_l^e = (\mathbf{C}^{-1})^T \int_A \bar\mathbf{N}^T \mathbf{b}\, t\, dA
+        \mathbf{f}_l^e = (\mathbf{C}^{-1})^T \int_A \bar{\mathbf{N}}^T \mathbf{b}\, t\, dA
 
     with the constitutive matrix :math:`\mathbf{D}` defined by ``D``, and the body force vector :math:`\mathbf{b}` defined by ``eq``.
 
@@ -105,7 +105,7 @@ plante
 
     .. math::
 
-        \mathbf{u}(x, y) = \mathbf{N}^e \mathbf{a}^e = \bar\mathbf{N}\, \mathbf{C}^{-1} \mathbf{a}^e
+        \mathbf{u}(x, y) = \mathbf{N}^e \mathbf{a}^e = \bar{\mathbf{N}}\, \mathbf{C}^{-1} \mathbf{a}^e
 
     where
 
@@ -116,7 +116,7 @@ plante
             u_y
         \end{bmatrix}
         \quad
-        \bar\mathbf{N} = \begin{bmatrix}
+        \bar{\mathbf{N}} = \begin{bmatrix}
             1 & x & y & 0 & 0 & 0 \\
             0 & 0 & 0 & 1 & x & y
         \end{bmatrix}
@@ -136,11 +136,11 @@ plante
             u_1 \\ u_2 \\ u_3 \\ u_4 \\ u_5 \\ u_6
         \end{bmatrix}
 
-    The matrix :math:`\bar\mathbf{B}` is obtained as
+    The matrix :math:`\bar{\mathbf{B}}` is obtained as
 
     .. math::
 
-        \bar\mathbf{B} = \tilde{\nabla} \bar\mathbf{N}
+        \bar{\mathbf{B}} = \tilde{\nabla} \bar{\mathbf{N}}
         \quad \text{where} \quad
         \tilde{\nabla} = \begin{bmatrix}
             \dfrac{\partial}{\partial x} & 0 \\
@@ -156,7 +156,7 @@ plante
 
     .. math::
 
-        \mathbf{K}^e = (\mathbf{C}^{-1})^T \bar\mathbf{B}^T \mathbf{D} \bar\mathbf{B}\, \mathbf{C}^{-1}\, t\, A
+        \mathbf{K}^e = (\mathbf{C}^{-1})^T \bar{\mathbf{B}}^T \mathbf{D} \bar{\mathbf{B}}\, \mathbf{C}^{-1}\, t\, A
 
     .. math::
 

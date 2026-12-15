@@ -70,7 +70,7 @@ beam2ds
 
     .. math::
 
-        \bar\mathbf{P} =
+        \bar{\mathbf{P}} =
         \begin{bmatrix}
         -N_1 & -V_1 & -M_1 & N_2 & V_2 & M_2
         \end{bmatrix}^T
@@ -79,12 +79,12 @@ beam2ds
 
     .. math::
 
-        \bar\mathbf{P} =
-            \bar\mathbf{K}^e \mathbf{G} \mathbf{a}^e
-        + \bar\mathbf{C}^e \mathbf{G} \dot\mathbf{a}^e
-        + \bar\mathbf{M}^e \mathbf{G} \ddot\mathbf{a}^e
+        \bar{\mathbf{P}} =
+            \bar{\mathbf{K}}^e \mathbf{G} \mathbf{a}^e
+        + \bar{\mathbf{C}}^e \mathbf{G} \dot{\mathbf{a}}^e
+        + \bar{\mathbf{M}}^e \mathbf{G} \ddot{\mathbf{a}}^e
 
-    The matrices :math:`\bar\mathbf{K}^e` and :math:`\mathbf{G}` are described in :code:`beam2e`, and the matrices :math:`\bar\mathbf{M}^e` and :math:`\bar\mathbf{C}^e` are described in :code:`beam2d`.
+    The matrices :math:`\bar{\mathbf{K}}^e` and :math:`\mathbf{G}` are described in :code:`beam2e`, and the matrices :math:`\bar{\mathbf{M}}^e` and :math:`\bar{\mathbf{C}}^e` are described in :code:`beam2d`.
 
     The nodal displacements
 
@@ -98,7 +98,7 @@ beam2ds
 
     .. math::
 
-        \dot\mathbf{a}^e = \begin{bmatrix}
+        \dot{\mathbf{a}}^e = \begin{bmatrix}
         \dot{u}_1 & \dot{u}_2 & \dot{u}_3 & \dot{u}_4 & \dot{u}_5 & \dot{u}_6
         \end{bmatrix}^T
 
@@ -106,8 +106,8 @@ beam2ds
 
     .. math::
 
-        \ddot\mathbf{a}^e = \begin{bmatrix}
+        \ddot{\mathbf{a}}^e = \begin{bmatrix}
         \ddot{u}_1 & \ddot{u}_2 & \ddot{u}_3 & \ddot{u}_4 & \ddot{u}_5 & \ddot{u}_6
         \end{bmatrix}^T
 
-    Note that the transposes of :math:`\mathbf{a}^e`, :math:`\dot\mathbf{a}^e`, and :math:`\ddot\mathbf{a}^e` are stored in :code:`ed`, :code:`ev`, and :code:`ea` respectively.
+    Note that the transposes of :math:`\mathbf{a}^e`, :math:`\dot{\mathbf{a}}^e`, and :math:`\ddot{\mathbf{a}}^e` are stored in :code:`ed`, :code:`ev`, and :code:`ea` respectively.

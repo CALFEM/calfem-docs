@@ -64,17 +64,17 @@ beam2de
 
     .. math::
 
-        \mathbf{K}^e = \mathbf{G}^T \bar\mathbf{K}^e \mathbf{G} \qquad
-        \mathbf{M}^e = \mathbf{G}^T \bar\mathbf{M}^e \mathbf{G} \qquad
-        \mathbf{C}^e = \mathbf{G}^T \bar\mathbf{C}^e \mathbf{G}
+        \mathbf{K}^e = \mathbf{G}^T \bar{\mathbf{K}}^e \mathbf{G} \qquad
+        \mathbf{M}^e = \mathbf{G}^T \bar{\mathbf{M}}^e \mathbf{G} \qquad
+        \mathbf{C}^e = \mathbf{G}^T \bar{\mathbf{C}}^e \mathbf{G}
 
-    where :math:`\mathbf{G}` and :math:`\bar\mathbf{K}^e` are described in :code:`beam2e`.
+    where :math:`\mathbf{G}` and :math:`\bar{\mathbf{K}}^e` are described in :code:`beam2e`.
 
-    The matrix :math:`\bar\mathbf{M}^e` is given by
+    The matrix :math:`\bar{\mathbf{M}}^e` is given by
 
     .. math::
 
-        \bar\mathbf{M}^e = \frac{mL}{420}
+        \bar{\mathbf{M}}^e = \frac{mL}{420}
         \begin{bmatrix}
         140 & 0 & 0 & 70 & 0 & 0 \\
         0 & 156 & 22L & 0 & 54 & -13L \\
@@ -84,9 +84,9 @@ beam2de
         0 & -13L & -3L^2 & 0 & -22L & 4L^2
         \end{bmatrix}
 
-    and the matrix :math:`\bar\mathbf{C}^e` is computed by combining :math:`\bar\mathbf{K}^e` and :math:`\bar\mathbf{M}^e` according to
+    and the matrix :math:`\bar{\mathbf{C}}^e` is computed by combining :math:`\bar{\mathbf{K}}^e` and :math:`\bar{\mathbf{M}}^e` according to
 
     .. math::
 
-        \bar\mathbf{C}^e = a_0 \bar\mathbf{M}^e + a_1 \bar\mathbf{K}^e
+        \bar{\mathbf{C}}^e = a_0 \bar{\mathbf{M}}^e + a_1 \bar{\mathbf{K}}^e
 

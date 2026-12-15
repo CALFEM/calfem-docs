@@ -31,10 +31,10 @@ step1
 
     .. math::
 
-        \mathbf{C} \dot\mathbf{a} + \mathbf{K}\mathbf{a} = \mathbf{f}(x, t), \\
+        \mathbf{C} \dot{\mathbf{a}} + \mathbf{K}\mathbf{a} = \mathbf{f}(x, t), \\
         \mathbf{a}(0) = \mathbf{a}_0
 
-    The command solves transient field problems. In the case of heat conduction, ``K`` and ``C`` represent the :math:`n \times n` conductivity and capacity matrices, respectively. ``a`` is the temperature and ``da`` (i.e., :math:`\dot\mathbf{a}`) is the time derivative of the temperature.
+    The command solves transient field problems. In the case of heat conduction, ``K`` and ``C`` represent the :math:`n \times n` conductivity and capacity matrices, respectively. ``a`` is the temperature and ``da`` (i.e., :math:`\dot{\mathbf{a}}`) is the time derivative of the temperature.
 
     The matrix ``f`` contains the time-dependent load vectors. If no external loads are active, use ``[]`` for ``f``. The matrix ``f`` is organized as follows:
 

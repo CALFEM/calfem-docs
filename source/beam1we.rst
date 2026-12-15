@@ -50,7 +50,7 @@ beam1we
 
 :Description:
 
-    :code:`beam1we` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one-dimensional beam element with elastic support.
+    :code:`beam1we` provides the element stiffness matrix :math:`\bar{\mathbf{K}}^e` for a one-dimensional beam element with elastic support.
 
     The input variables
 
@@ -80,17 +80,17 @@ beam1we
 
 :Theory:
 
-    The element stiffness matrix :math:`\bar\mathbf{K}^e`, stored in :code:`Ke`, is computed according to
+    The element stiffness matrix :math:`\bar{\mathbf{K}}^e`, stored in :code:`Ke`, is computed according to
 
     .. math::
 
-        \bar\mathbf{K}^e = \bar\mathbf{K}^e_0 + \bar\mathbf{K}^e_s
+        \bar{\mathbf{K}}^e = \bar{\mathbf{K}}^e_0 + \bar{\mathbf{K}}^e_s
 
     where
 
     .. math::
 
-        \bar\mathbf{K}^e_0 = \frac{D_{EI}}{L^3}
+        \bar{\mathbf{K}}^e_0 = \frac{D_{EI}}{L^3}
         \begin{bmatrix}
             12 & 6L & -12 & 6L \\
             6L & 4L^2 & -6L & 2L^2 \\
@@ -102,7 +102,7 @@ beam1we
 
     .. math::
 
-        \bar\mathbf{K}^e_s = \frac{k_{\bar{y}} L}{420}
+        \bar{\mathbf{K}}^e_s = \frac{k_{\bar{y}} L}{420}
         \begin{bmatrix}
             156 & 22L & 54 & -13L \\
             22L & 4L^2 & 13L & -3L^2 \\
@@ -116,11 +116,11 @@ beam1we
 
         D_{EI} = EI \qquad L = x_2 - x_1
 
-    The element loads :math:`\bar\mathbf{f}_l^e`, stored in the variable :code:`fe`, are computed according to
+    The element loads :math:`\bar{\mathbf{f}}_l^e`, stored in the variable :code:`fe`, are computed according to
 
     .. math::
 
-        \bar\mathbf{f}_l^e = q_{\bar{y}}
+        \bar{\mathbf{f}}_l^e = q_{\bar{y}}
         \begin{bmatrix}
             \dfrac{L}{2} \\
             \dfrac{L^2}{12} \\

@@ -177,7 +177,8 @@ def fix_C2(name, lines):
 def fix_M2(name, lines):
     n = 0
     for i, l in enumerate(lines):
-        new = re.sub(r"\{(\\mathbf\{[^{}]+\})\}", r"\1", l)
+        # keep the braces when they are the argument of \bar, \hat, ^, _ ...
+        new = re.sub(r"(?<![A-Za-z^_])\{(\\mathbf\{[^{}]+\})\}", r"\1", l)
         new = re.sub(r"\\boldsymbol\{([A-Za-z]+)\}", r"\\mathbf{\1}", new)  # Greek keeps \boldsymbol
         new = re.sub(r"\{\\bf\s+([^{}]+?)\}", r"\\mathbf{\1}", new)
         if new != l:

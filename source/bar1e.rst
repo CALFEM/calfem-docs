@@ -47,7 +47,7 @@ bar1e
 
 :Description:
 
-    :code:`bar1e` provides the element stiffness matrix :math:`\bar\mathbf{K}^e` for a one-dimensional bar element.
+    :code:`bar1e` provides the element stiffness matrix :math:`\bar{\mathbf{K}}^e` for a one-dimensional bar element.
 
     The input variables
 
@@ -58,7 +58,7 @@ bar1e
     supply the element nodal coordinates :math:`x_1` and :math:`x_2`, the modulus of elasticity :math:`E`,
     and the cross-sectional area :math:`A`.
 
-    The element load vector :math:`\bar\mathbf{f}_l^e` can also be computed if a uniformly distributed load is applied to the element.
+    The element load vector :math:`\bar{\mathbf{f}}_l^e` can also be computed if a uniformly distributed load is applied to the element.
     The optional input variable
 
     :code:`eq`:math:`= [q_{\bar{x}}]`
@@ -79,11 +79,11 @@ bar1e
 
 :Theory:
 
-    The element stiffness matrix :math:`\bar\mathbf{K}^e`, stored in :code:`Ke`, is computed according to
+    The element stiffness matrix :math:`\bar{\mathbf{K}}^e`, stored in :code:`Ke`, is computed according to
 
     .. math::
 
-        \bar\mathbf{K}^e = \frac{D_{EA}}{L}
+        \bar{\mathbf{K}}^e = \frac{D_{EA}}{L}
         \begin{bmatrix}
         1 & -1 \\
         -1 & 1
@@ -95,11 +95,11 @@ bar1e
 
         D_{EA} = EA \qquad L = x_2 - x_1
 
-    The element load vector :math:`\bar\mathbf{f}_l^e`, stored in :code:`fe`, is computed according to
+    The element load vector :math:`\bar{\mathbf{f}}_l^e`, stored in :code:`fe`, is computed according to
 
     .. math::
 
-        \bar\mathbf{f}_l^e = \frac{q_{\bar{x}} L}{2}
+        \bar{\mathbf{f}}_l^e = \frac{q_{\bar{x}} L}{2}
         \begin{bmatrix}
         1 \\
         1
