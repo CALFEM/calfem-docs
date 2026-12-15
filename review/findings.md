@@ -35,7 +35,7 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | ID | Sev | Where | Finding | Status |
 |---|---|---|---|---|
 | B1 | – | both manuals | The HTML builds are clean (0 warnings). | ok |
-| B2 | M | `exs_bar2.rst:154`, `exs_bar2_l.rst:120,175,214`, `exs_beam1.rst:113`, `exs_beam2.rst:157`, `exs_beambar2.rst:88,99,109,171`, `exs_flw_diff2.rst:162`, `exd_beam2_t.rst:40` | 16 `:func:` roles point at nothing, because function pages declare no `py:function` objects. They render as plain code, not links. `exs_bar2_l.rst:214` refers to `coord_extract`, but the manual documents `coordxtr` (see S6). The fix is either to change these to `:ref:` with the existing `.. _name:` labels, or to declare the functions. | open |
+| B2 | M | `exs_bar2.rst:154`, `exs_bar2_l.rst:120,175,214`, `exs_beam1.rst:113`, `exs_beam2.rst:157`, `exs_beambar2.rst:88,99,109,171`, `exs_flw_diff2.rst:162`, `exd_beam2_t.rst:40` | 16 `:func:` roles point at nothing, because function pages declare no `py:function` objects. They render as plain code, not links. `exs_bar2_l.rst:214` refers to `coord_extract`, but the manual documents `coordxtr` (see S6). The fix is either to change these to `:ref:` with the existing `.. _name:` labels, or to declare the functions. **Resolution:** R1: all 16 now use `:ref:`; `coord_extract` links to the `coordxtr` page. Nitpicky builds: 0 warnings. | fixed |
 | B3 | H | LaTeX preamble (`conf_python/conf.py`, `conf_matlab/conf.py`) | **The PDF build is broken while reporting success.** xelatex stops with `! TeX capacity exceeded [input stack size=10000]` at the first table (`\sphinxhline` → `\color@sphinxTableRowColor`, the "Groups of functions" table in `introduction.rst`). Output is 4 pages (Python) and 7 pages (MATLAB), and `make latexpdf` still exits 0. This is most likely a preamble macro or package interaction (`xcolor` / `tcolorbox` loaded after Sphinx's table colouring). PDF output was turned off on Read the Docs in commit `59217fd`. **Resolution:** Caused by Sphinx 8.1.3's default `colorrows` table style with LaTeX 2026-06 (it fails even with the custom preamble removed). Set `latex_table_style = ['booktabs']` in both configs. `make-python.bat`/`make-matlab.bat` now scan the LaTeX log for `!` errors after `latexpdf` and exit 1, because Sphinx's Windows `latex\make.bat` swallows latexmk's exit code. | fixed |
 | B4 | M | `conf_matlab/conf.py:159-161` | The MATLAB `latex_documents` setting still writes `calfem-python.tex`, titled **"CALFEM for Python"**. **Resolution:** Now `calfem-matlab.tex`, titled "CALFEM for MATLAB". | fixed |
 | B5 | M | `conf_python/conf.py` vs `conf_matlab/conf.py` vs `index.rst` | The author lists differ. Python and `index.rst` name 15 people. MATLAB names 11; Carlsson, Heyden, A. Olsson, Peterson and Serrano are missing. | question |
@@ -74,8 +74,8 @@ PYTHONPATH=<calfem-python>/src MPLBACKEND=Agg python review/scripts/api_check.py
 | S5 | M | `fft.rst` vs `ifft.rst` | `ifft` is wrapped in `only:: matlab` but `fft` is not. The Python manual therefore shows `fft` (MATLAB syntax, not in calfem-python) without `ifft`. The S4 decision covers this. **Resolution:** `ifft` is no longer wrapped in `only:: matlab`, so it appears in both manuals. The `dyna2f` See-also list is merged into one. | fixed |
 | S6 | M | calfem-python `core.py` | Public `calfem.core` functions with no page: **`coord_extract`**, **`extract_eldisp`** (documented only under its alias `extract_ed`), **`spsolveq`**, **`effmises`**, **`stress2nodal`**, **`beam2crd`**, **`create_dofs`/`createdofs`**, `dof_hash`, `enable/disable_friendly_errors`, `easy_on/off`. Internal helpers such as `error`, `info`, `user_warning`, `check_length`, `check_list_array`, `c_mul`, `beam2crd_old`, `dofHash` and `extractEldisp` are public but probably shouldn't be (library question). `coordxtr` exists only in `core_compat`; check which name the Python manual should use. | question |
 | S7 | M | function pages | The section order varies (see table below). `dyna2` has no `:Purpose:`. 6 system pages have an `:Example:` and the other 15 don't. `mises`/`dmises` use `:Note:`. Field headings are written inconsistently: `:Purpose:` followed by an indented body vs a body on the next line, and some pages repeat the section per language. | open |
-| S8 | M | examples | `exd_beam2_b/t/tr` (and their `_ml` versions) have no `:Example:` section, but `exd_beam2_m` does. | open |
-| S9 | L | 24 files | Mixed `.. code::` (54 files) and `.. code-block::` (95 files) directives, 24 files use both. Pick one. Note that some MATLAB-syntax blocks sit in pages that are shared by both manuals. | open |
+| S8 | M | examples | `exd_beam2_b/t/tr` (and their `_ml` versions) have no `:Example:` section, but `exd_beam2_m` does. **Resolution:** P5: an `:Example:` field was added before the example code, as in `exd_beam2_m`. | fixed |
+| S9 | L | 24 files | Mixed `.. code::` (54 files) and `.. code-block::` (95 files) directives, 24 files use both. Pick one. Note that some MATLAB-syntax blocks sit in pages that are shared by both manuals. **Resolution:** C1/C2: everything is now `.. code-block::` with a language. | fixed |
 | S10 | L | `exn_*` | The three nonlinear examples are Python-only. That is probably intentional, but `examples.rst` doesn't say so. | question |
 | S11 | L | `introduction.rst` | 6 `only:: python` blocks against 5 `only:: matlab` blocks. Check in Step 3 (parity). | open |
 
@@ -103,22 +103,35 @@ The style sheet is [`review/style.md`](style.md), derived from majority practice
 
 ### Checker baseline (2026-12-15)
 
-| Rule | Hits | Files | What | Fix type |
-|---|---:|---:|---|---|
-| F1 | 20 | 20 | no final newline | automatic |
-| F2 | 918 | 124 | trailing whitespace | automatic |
-| F3 | 4 | 2 | tabs (`exn_bar2g`, `exs_beambar2_ml`) | automatic |
-| P1 | 45 | 45 | page label missing as first line (all 27 examples, 16 function pages, 2 utility pages) | automatic |
-| P2 | 26 | 26 | no `.. index::` (22), or a comma-list index (4: `dyna2 fft gfunc ifft`) | manual (choose terms) |
-| P3 | 5 | 5 | title underline length (`exd_beam2_b/t` + `_ml`, `soli8f`) | automatic |
-| P4 | 3 | 3 | `dyna2` has no Purpose; `mises`/`dmises` have no Theory | manual |
-| P5 | 337 | 67 | field body layout: 259 have no blank line after the field name; 52 bodies at column 0 break the field list (`assem coordxtr eigen extract_ed red solveq statcon` …); 9 have text on the same line | automatic, then check the rendering |
-| C1 | 103 | 54 | `.. code::` → `.. code-block::` | automatic |
-| C2 | 22 | 8 | code block without a language (program output in the examples) → `none` | automatic |
-| M1 | 4 | 4 | LaTeX inside `:code:`, rendered literally (see X2 below) | manual |
-| M2 | 338 | 53 | `{\mathbf{X}}` / `\bf` / `\boldsymbol` → `\mathbf{X}` | automatic, then check the rendering |
-| R1 | 16 | 7 | `:func:` → `:ref:` (= B2) | automatic |
-| T1 | 115 | 57 | terminology, outside code: "two/one/three dimensional" 74, "dof(s)" 17, "cross section area" 12, "Young's modulus" 6, British spellings 4, "eigen value" 2 | automatic for unambiguous cases, after the **[decide]** items |
+| Rule | Hits | Files | What | Fix type | After fixes |
+|---|---:|---:|---|---|---:|
+| F1 | 20 | 20 | no final newline | automatic | 0 |
+| F2 | 918 | 124 | trailing whitespace | automatic | 0 |
+| F3 | 4 | 2 | tabs (`exn_bar2g`, `exs_beambar2_ml`) | automatic | 0 |
+| P1 | 45 | 45 | page label missing as first line (all 27 examples, 16 function pages, 2 utility pages) | automatic | 0 |
+| P2 | 26 | 26 | no `.. index::` (22), or a comma-list index (4: `dyna2 fft gfunc ifft`) | manual (choose terms) | 26 (manual) |
+| P3 | 5 | 5 | title underline length (`exd_beam2_b/t` + `_ml`, `soli8f`) | automatic | 0 |
+| P4 | 3 | 3 | `dyna2` has no Purpose; `mises`/`dmises` have no Theory | manual | 3 (manual) |
+| P5 | 337 | 67 | field body layout: 259 have no blank line after the field name; 52 bodies at column 0 break the field list (`assem coordxtr eigen extract_ed red solveq statcon` …); 9 have text on the same line | automatic, then check the rendering | 0 |
+| C1 | 103 | 54 | `.. code::` → `.. code-block::` | automatic | 0 |
+| C2 | 22 | 8 | code block without a language (program output in the examples) → `none` | automatic | 0 |
+| M1 | 4 | 4 | LaTeX inside `:code:`, rendered literally (see X2 below) | manual | 4 (manual, X2) |
+| M2 | 338 | 53 | `{\mathbf{X}}` / `\bf` / `\boldsymbol` → `\mathbf{X}` | automatic, then check the rendering | 0 |
+| R1 | 16 | 7 | `:func:` → `:ref:` (= B2) | automatic | 0 |
+| T1 | 115 | 57 | terminology, outside code: "two/one/three dimensional" 74, "dof(s)" 17, "cross section area" 12, "Young's modulus" 6, British spellings 4, "eigen value" 2 | automatic for unambiguous cases, after the **[decide]** items | 0 |
+
+### Automatic fixes applied (2026-12-15, branch `review/baseline-fixes`)
+
+One commit per rule. After each one, both HTML manuals were rebuilt and the visible text of
+every page was compared with the previous build. Pages also had to have no build warnings.
+At the end, both PDFs were built through the batch files.
+
+* **F1–F3, P1, P3, C1/C2, M2:** the rendered text is unchanged.
+* **P5/P7:** 337 field layouts were normalised. Content that had escaped its field list is now inside it: the system function bodies at column 0, `dispbeam2`'s Python syntax, and the example code in `exd_beam2_b/t`. Every code block and figure on the function and example pages now sits inside a field. `:Example Code:` is now `:Example:`. The only text changes are those Example headings.
+* **R1:** the links resolve; see B2.
+* **T1:** rendered text changes only in the replaced words. Variable names in code and in backtick spans (`dofs`) are untouched.
+* **Caught by the PDF build:** M2 had stripped braces that are the argument of an accent (`\bar{\mathbf{K}}` became `\bar\mathbf{K}`). MathJax renders that, but LaTeX stopped after 14 pages. 264 places were restored, and the fixer and checker are corrected. The PDFs are 268 (Python) and 246 (MATLAB) pages with no LaTeX errors. **Lesson: a math-touching change is only verified once the PDF builds.**
+* Greek bold (`\boldsymbol{\sigma}`, 44 uses) is deliberately kept, because `\mathbf` cannot bold Greek letters.
 
 ### Content errors found while surveying
 
@@ -127,11 +140,17 @@ The style sheet is [`review/style.md`](style.md), derived from majority practice
 | X1 | H | `solveq.rst` | The MATLAB syntax lists `solveq(K, f, bcP, bc)`, a variant that is not described. The Python syntax uses `bcPrescr`, but the text calls it `bcPresc`. `:code:\`\mathbf{r}\`` shows literal LaTeX. The Syntax and Description bodies sit at column 0. | open |
 | X2 | M | `eldraw2.rst:88`, `general_purpose_matlab.rst:168`, `general_purpose_python.rst:97` | Literal LaTeX in `:code:`: `\texttt{Edof}` shows as-is; `\%` should be `%` (the MATLAB comment character); `\\` should be `\` (Python line continuation). | open |
 | X3 | M | `general_purpose_python.rst:97` | It says `...` is used "for line continuation in some contexts (e.g., multi-line lambdas or function definitions)". That is wrong: in Python, `...` is the `Ellipsis` literal and never continues a line. | open |
-| X4 | L | `exs_flw_diff2_ml.rst:4-6` | `:Purpose:` and `:Description:` have their text on the same line, unlike the Python twin. | open |
+| X4 | L | `exs_flw_diff2_ml.rst:4-6` | `:Purpose:` and `:Description:` have their text on the same line, unlike the Python twin. | fixed |
+| X5 | M | `general_purpose_matlab.rst` (`format` table) | The table lists `format short` twice; the second row (16 digits, `3.141592653589793`) should be `format long`. | open |
+| X6 | L | `mesh_functions.rst` | Broken markup: `` `bdofs`` `` (mismatched backticks). The page uses single backticks (the default role) for code everywhere, instead of `:code:` or double backticks. | open |
 
-### Decisions needed (from style.md)
+### Decisions (2026-12-15)
 
-1. **Hyphenation:** use "two-dimensional" / "cross-sectional area" (standard English), even though the unhyphenated forms are the majority today?
-2. **Examples:** Python examples as script blocks plus `code-block:: none` output (convert `exd_beam2_m` from doctest `>>>`); MATLAB examples stay as `>>` console transcripts?
-3. **Mechanical fixes:** apply the automatic fixes (F1–F3, P1, P3, P5, C1, C2, M2, R1) now, as one commit per rule? That touches most files, so it is best done before the content steps to keep later diffs small.
-4. **B5** (from Step 1) is still open: which author list is correct for each manual?
+Hyphenated forms: yes. Example styles: keep as they are. Automatic fixes: applied, see above.
+Still open: **B5** (author lists).
+
+### Remaining manual style work
+
+* **P2:** 22 pages need index terms (`cfu_disp_*`, `exd_beam2_m(_ml)`, `exs_flw_diff2(_ml)`, `flw2qs`, `flw3i8e/s`, `plani4f`, `plani8f`, `planqs`, `planre/rs`, `plantce/cs`, `plantf`, `platre/rs`, `soli8f`, `spectra`, `sweep`). 4 comma-list indexes (`dyna2 fft gfunc ifft`) should be rewritten.
+* **P4:** `dyna2` has no Purpose. Should `mises`/`dmises` get a Theory section?
+* **M1/X2:** 4 cases of literal LaTeX in `:code:`.
