@@ -36,6 +36,9 @@ for page, g in documented.items():
     names = PAGE_FUNCS.get(page, [page])
     if not all(n in exported for n in names):
         text = (src / f"{page}.rst").read_text(encoding="utf-8")
+        # An Example section may show Python that uses other libraries
+        # (fft/ifft use numpy.fft), so only the part before it counts.
+        text = text.split(":Example:")[0]
         shows_python = bool(re.search(r"code(-block)?::\s*python|cf[cvu]\.\w+\(", text))
         print(f"  {g:20s} {page:12s} {'SHOWS PYTHON SYNTAX' if shows_python else 'matlab syntax only'}")
         if shows_python:
