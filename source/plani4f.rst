@@ -1,6 +1,8 @@
 plani4f
 ^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute internal element force vector in a 4 node isoparametric element in plane strain or plane stress.
 

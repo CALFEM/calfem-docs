@@ -1,4 +1,5 @@
 @ECHO OFF
+setlocal
 
 pushd %~dp0
 
@@ -26,6 +27,16 @@ if errorlevel 9009 (
 if "%1" == "" goto help
 
 %SPHINXBUILD% -M %1 %SOURCEDIR% %BUILDDIR% -c source\conf_python -t python %SPHINXOPTS% %O%
+if errorlevel 1 set BUILD_FAILED=1
+REM On Windows, Sphinx's latex\make.bat ignores latexmk errors, so a fatal
+REM LaTeX error still exits 0 with a truncated PDF. Check the log instead.
+if /I not "%1" == "latexpdf" goto end
+findstr /B /C:"! " "%BUILDDIR%\latex\*.log" >NUL 2>NUL
+if errorlevel 1 goto end
+echo.
+echo.LaTeX reported errors, the PDF is incomplete:
+findstr /B /C:"! " "%BUILDDIR%\latex\*.log"
+set BUILD_FAILED=1
 goto end
 
 :help
@@ -33,3 +44,4 @@ goto end
 
 :end
 popd
+if defined BUILD_FAILED exit /b 1

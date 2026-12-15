@@ -1,6 +1,8 @@
 planre
 ^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute element matrices for a rectangular (Melosh) element in plane strain or plane stress.
 

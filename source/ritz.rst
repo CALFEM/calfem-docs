@@ -14,6 +14,8 @@
 ritz
 ^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
 
     Compute approximative eigenvalues and eigenvectors by the Lanczos method.

@@ -14,6 +14,8 @@
 freqresp
 ^^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:  
 
     Compute frequency response of a known discrete time response.

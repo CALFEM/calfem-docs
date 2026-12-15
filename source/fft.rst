@@ -4,6 +4,13 @@
 fft
 ^^^
 
+.. only:: python
+
+   .. admonition:: MATLAB built-in
+
+      ``fft`` is a MATLAB built-in function and not part of CALFEM. In Python, use
+      ``numpy.fft.fft``, which uses the same conventions: ``p = np.fft.fft(g, N)``.
+
 :Purpose:
 
     Transform functions in time domain to frequency domain.

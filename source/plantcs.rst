@@ -1,6 +1,8 @@
 plantcs
 ^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute stresses and strains in a Turner-Clough element in plane strain or plane stress.
 

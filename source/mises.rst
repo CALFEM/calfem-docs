@@ -15,22 +15,16 @@
 mises
 ^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute stresses and plastic strains for an elasto-plastic isotropic hardening von Mises material.
 
 :Syntax:
 
-    .. only:: matlab
+    .. code-block:: matlab
 
-        .. code-block:: matlab
-
-            [es, deps, st] = mises(ptype, mp, est, st)
-        
-    .. only:: python
-
-        .. code-block:: python
-
-            es, deps, st = cfc.mises(ptype, mp, est, st)
+        [es, deps, st] = mises(ptype, mp, est, st)
 
 :Description:
     The :code:`mises` function computes updated stresses, :code:`es`, plastic strain increments :code:`deps`, and state variables :code:`st` for an elasto-plastic isotropic hardening von Mises material.

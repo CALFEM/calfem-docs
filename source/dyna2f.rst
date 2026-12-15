@@ -15,6 +15,8 @@
 dyna2f
 ^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
 
     Compute the dynamic solution to a set of uncoupled second-order differential equations.
@@ -54,10 +56,4 @@ dyna2f
 
 :See also:
 
-    .. only:: matlab
-
-        :ref:`gfunc`, :ref:`fft`, :ref:`ifft`
-
-    .. only:: python
-
-        :ref:`gfunc`, :ref:`fft`
+    :ref:`gfunc`, :ref:`fft`, :ref:`ifft`

@@ -15,22 +15,16 @@
 dmises
 ^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Form the elasto-plastic continuum matrix for an isotropic hardening von Mises material.
 
 :Syntax:
 
-    .. only:: matlab
+    .. code-block:: matlab
 
-        .. code-block:: matlab
-
-            D = dmises(ptype, mp, es, st)
-
-    .. only:: python
-
-        .. code-block:: python
-
-            D = cfc.dmises(ptype, mp, es, st)
+        D = dmises(ptype, mp, es, st)
 
 :Description:
     :code:`dmises` forms the elasto-plastic continuum matrix for an isotropic hardening von Mises material.

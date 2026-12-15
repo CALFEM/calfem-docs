@@ -144,6 +144,11 @@ latex_use_xindy = False
 
 latex_engine = 'xelatex'
 
+# Sphinx's default ['booktabs', 'colorrows'] stripes table rows. With
+# LaTeX 2026-06 the colorrows code recurses until xelatex aborts with
+# "TeX capacity exceeded" at the first table, truncating the PDF.
+latex_table_style = ['booktabs']
+
 latex_documents = [
     ('index', 'calfem-python.tex', 'CALFEM for Python', latex_author, 'manual'),
 ]

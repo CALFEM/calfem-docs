@@ -4,6 +4,8 @@
 dyna2
 ^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 Compute the dynamic solution to a set of uncoupled second-order differential equations.
 
 :Syntax:

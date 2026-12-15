@@ -14,27 +14,19 @@
 elprinc2
 ^^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Draw element principal stresses as arrows for two dimensional elements.
     
 
 :Syntax:
 
-    .. only:: matlab
+    .. code-block:: matlab
 
-        .. code-block:: matlab
-
-            [sfac] = elprinc2(Ex, Ey, Es)
-            [sfac] = elprinc2(Ex, Ey, Es, plotpar)
-            elprinc2(Ex, Ey, Es, plotpar, sfac)
-
-    .. only:: python
-
-        .. code-block:: python
-
-            sfac = cfv.elprinc2(Ex, Ey, Es)
-            sfac = cfv.elprinc2(Ex, Ey, Es, plotpar)
-            cfv.elprinc2(Ex, Ey, Es, plotpar, sfac)
+        [sfac] = elprinc2(Ex, Ey, Es)
+        [sfac] = elprinc2(Ex, Ey, Es, plotpar)
+        elprinc2(Ex, Ey, Es, plotpar, sfac)
 
 :Description:
     :code:`elprinc2` displays element principal stresses for a number of elements of the same type. The principal stresses are displayed as arrows at the element centroids. Note that only the principal stresses are displayed. To display the element mesh, use :code:`eldraw2`.

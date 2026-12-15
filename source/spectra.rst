@@ -1,6 +1,8 @@
 spectra
 ^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
 
     Compute seismic response spectra for elastic design.

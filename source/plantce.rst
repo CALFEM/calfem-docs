@@ -1,6 +1,8 @@
 plantce
 ^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute element matrices for a rectangular (Turner-Clough)
     element in plane strain or plane stress.

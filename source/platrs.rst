@@ -1,6 +1,8 @@
 platrs
 ^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute section forces in a rectangular plate element.
 

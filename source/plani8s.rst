@@ -16,6 +16,8 @@
 plani8s
 ^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute stresses and strains in an 8 node isoparametric element in plane strain or plane stress.
 

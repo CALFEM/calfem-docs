@@ -1,6 +1,8 @@
 planrs
 ^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute stresses and strains in a rectangular (Melosh) element in plane strain or plane stress.
 

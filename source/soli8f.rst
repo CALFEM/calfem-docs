@@ -1,6 +1,8 @@
 soli8f
 ^^^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
     Compute internal element force vector in an 8 node isoparametric solid element.
 

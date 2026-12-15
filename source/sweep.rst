@@ -1,6 +1,8 @@
 sweep
 ^^^^^
 
+.. include:: _snippets/matlab_only.rst
+
 :Purpose:
 
     Compute complex frequency response functions.
