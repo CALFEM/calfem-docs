@@ -47,7 +47,7 @@ beam1s
 
             es = cfc.beam1s(ex, ep, ed)
             es = cfc.beam1s(ex, ep, ed, eq)
-            es, edi, eci = cfc.beam1s(ex, ep, ed, eq, n)
+            es, edi, eci = cfc.beam1s(ex, ep, ed, eq, nep)
 
 :Description:
 
@@ -60,7 +60,7 @@ beam1s
     If distributed loads are applied to the element, the variable :code:`eq` must be
     included.
     The number of evaluation points for section forces and displacements are
-    determined by :code:`n`. If :code:`n` is omitted, only the ends of the
+    determined by |arg-n|. If |arg-n| is omitted, only the ends of the
     beam are evaluated.
 
     The output variables

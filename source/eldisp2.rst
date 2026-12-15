@@ -33,15 +33,15 @@ eldisp2
 
         .. code-block:: python
 
-            sfac = cfv.eldisp2(Ex, Ey, Ed)
-            sfac = cfv.eldisp2(Ex, Ey, Ed, plotpar)
-            cfv.eldisp2(Ex, Ey, Ed, plotpar, sfac)
+            sfac = cfv.eldisp2(ex, ey, ed)
+            sfac = cfv.eldisp2(ex, ey, ed, plotpar)
+            cfv.eldisp2(ex, ey, ed, plotpar, sfac)
 
 :Description:
 
     :code:`eldisp2` displays the deformed mesh for a two-dimensional structure.
 
-    Input variables are the coordinate matrices :code:`Ex` and :code:`Ey` formed by the function :code:`coordxtr`, and the element displacements :code:`Ed` formed by the function :code:`extract_ed`.
+    Input variables are the coordinate matrices |arg-Ex| and |arg-Ey| formed by the function :code:`coordxtr`, and the element displacements |arg-Ed| formed by the function :code:`extract_ed`.
 
     The variable :code:`plotpar` sets plot parameters for linetype, linecolor and node marker:
 

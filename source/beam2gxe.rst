@@ -45,8 +45,8 @@ beam2gxe
 
         .. code-block:: python
 
-            Ke = cfc.beam2gxe(ex, ey, ep, Qx)
-            Ke, fe = cfc.beam2gxe(ex, ey, ep, Qx, eq)
+            Ke = cfc.beam2gxe(ex, ey, ep, QX)
+            Ke, fe = cfc.beam2gxe(ex, ey, ep, QX, eq)
 
 :Description:
 
@@ -64,7 +64,7 @@ beam2gxe
 
     The input variable
 
-    :code:`Qx`:math:`= [Q_{\bar{x}}]`
+    |arg-Qx|:math:`= [Q_{\bar{x}}]`
 
     contains the value of the predefined axial force :math:`Q_{\bar{x}}`, which is positive in tension.
 

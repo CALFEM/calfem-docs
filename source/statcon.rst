@@ -28,7 +28,7 @@ statcon
 
         .. code-block:: python
 
-            K1, f1 = cfc.statcon(K, f, b)
+            K1, f1 = cfc.statcon(K, f, cd)
 
 :Description:
 
@@ -42,14 +42,14 @@ statcon
 
     The degrees of freedom to be eliminated are supplied to the function by the vector
 
-    :code:`b`:math:`= \begin{bmatrix}
+    |arg-cd|:math:`= \begin{bmatrix}
     dof_1 \\
     dof_2 \\
     \vdots \\
     dof_{nb}
     \end{bmatrix}`
 
-    where each row in :code:`b` contains one degree of freedom to be eliminated.
+    where each row in |arg-cd| contains one degree of freedom to be eliminated.
 
     The elimination gives the reduced system of equations
 

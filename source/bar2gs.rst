@@ -46,13 +46,13 @@ bar2gs
          .. code-block:: python
 
               es, Qx = cfc.bar2gs(ex, ey, ep, ed)
-              es, Qx, edi, eci = cfc.bar2gs(ex, ey, ep, ed, n)
+              es, Qx, edi, eci = cfc.bar2gs(ex, ey, ep, ed, nep)
 
 :Description:
 
     :code:`bar2gs` computes the normal force and the axial force in the two-dimensional bar element :code:`bar2ge`.
 
-    The input variables :code:`ex`, :code:`ey`, and :code:`ep` are defined in :code:`bar2ge` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. The number of evaluation points for section forces and displacements are determined by ``n``. If ``n`` is omitted, only the ends of the bar are evaluated.
+    The input variables :code:`ex`, :code:`ey`, and :code:`ep` are defined in :code:`bar2ge` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. The number of evaluation points for section forces and displacements are determined by |arg-n|. If |arg-n| is omitted, only the ends of the bar are evaluated.
 
     The output variable :code:`Qx` contains the axial force :math:`Q_{\bar{x}}` and the output variables
 

@@ -46,7 +46,7 @@ soli8e
         .. code-block:: python
 
             Ke = cfc.soli8e(ex, ey, ez, ep, D)
-            Ke, fe = cfc.soli8e(ex, ey, ez, ep, D, eq)
+            Ke, fe = cfc.soli8e(ex, ey, ez, ep, D, eqp)
 
 :Description:
 
@@ -128,7 +128,7 @@ soli8e
         \mathbf{f}_l^e = \int_V \mathbf{N}^{eT} \mathbf{b} \, dV
 
     with the constitutive matrix :math:`\mathbf{D}` defined by ``D``, and the body force
-    vector :math:`\mathbf{b}` defined by ``eq``.
+    vector :math:`\mathbf{b}` defined by |arg-eqp|.
 
     The evaluation of the integrals for the isoparametric 8 node solid element
     is based on a displacement approximation :math:`\mathbf{u}(\xi, \eta, \zeta)`, expressed in a

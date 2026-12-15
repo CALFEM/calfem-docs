@@ -43,7 +43,7 @@ bar2ge
 
         .. code-block:: python
 
-            Ke = cfc.bar2ge(ex, ey, ep, Qx)
+            Ke = cfc.bar2ge(ex, ey, ep, QX)
 
 :Description:
 
@@ -63,7 +63,7 @@ bar2ge
 
     The input variable
 
-    :code:`Qx`:math:`= [Q_{\bar{x}}]`
+    |arg-Qx|:math:`= [Q_{\bar{x}}]`
 
     contains the value of the axial force, which is positive in tension.
 

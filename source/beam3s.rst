@@ -51,8 +51,8 @@ beam3s
 
             es = cfc.beam3s(ex, ey, ez, eo, ep, ed)
             es = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq)
-            es, edi = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, n)
-            es, edi, eci = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, n)
+            es, edi = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, nep)
+            es, edi, eci = cfc.beam3s(ex, ey, ez, eo, ep, ed, eq, nep)
 
 :Description:
 
@@ -60,7 +60,7 @@ beam3s
 
     The input variables :code:`ex`, :code:`ey`, :code:`ez`, :code:`eo`, :code:`ep` and :code:`eq` are defined in :code:`beam3e`.
 
-    The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If a distributed load is applied to the element, the variable :code:`eq` must be included. The number of evaluation points for section forces and displacements are determined by :code:`n`. If :code:`n` is omitted, only the ends of the beam are evaluated.
+    The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If a distributed load is applied to the element, the variable :code:`eq` must be included. The number of evaluation points for section forces and displacements are determined by |arg-n|. If |arg-n| is omitted, only the ends of the beam are evaluated.
 
     The output variables
 

@@ -47,17 +47,17 @@ beam2gs
 
         .. code-block:: python
 
-            es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx)
-            es, Qx = cfc.beam2gs(ex, ey, ep, ed, Qx, eq)
-            es, Qx, edi, eci = cfc.beam2gs(ex, ey, ep, ed, Qx, eq, n)
+            es, QX = cfc.beam2gs(ex, ey, ep, ed, QX)
+            es, QX = cfc.beam2gs(ex, ey, ep, ed, QX, eq)
+            es, QX, edi, eci = cfc.beam2gs(ex, ey, ep, ed, QX, eq, nep)
 
 :Description:
 
     :code:`beam2gs` computes the section forces, axial force and displacements in local directions along the beam element :code:`beam2ge`.
 
-    The input variables :code:`ex`, :code:`ey`, :code:`ep`, :code:`Qx` and :code:`eq`, are described in :code:`beam2ge`. The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If a distributed transversal load is applied to the element, the variable :code:`eq` must be included. The number of evaluation points for section forces and displacements are determined by :code:`n`. If :code:`n` is omitted, only the ends of the beam are evaluated.
+    The input variables :code:`ex`, :code:`ey`, :code:`ep`, |arg-Qx| and :code:`eq`, are described in :code:`beam2ge`. The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If a distributed transversal load is applied to the element, the variable :code:`eq` must be included. The number of evaluation points for section forces and displacements are determined by |arg-n|. If |arg-n| is omitted, only the ends of the beam are evaluated.
 
-    The output variable :code:`Qx` contains :math:`Q_{\bar{x}}` and the output variables
+    The output variable |arg-Qx| contains :math:`Q_{\bar{x}}` and the output variables
 
     :code:`es`:math:`= \begin{bmatrix}
     N(0) & V(0) & M(0) \\

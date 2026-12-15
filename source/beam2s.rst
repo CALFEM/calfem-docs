@@ -50,8 +50,8 @@ beam2s
 
             es = cfc.beam2s(ex, ey, ep, ed)
             es = cfc.beam2s(ex, ey, ep, ed, eq)
-            es, edi = cfc.beam2s(ex, ey, ep, ed, eq, n)
-            es, edi, eci = cfc.beam2s(ex, ey, ep, ed, eq, n)
+            es, edi = cfc.beam2s(ex, ey, ep, ed, eq, nep)
+            es, edi, eci = cfc.beam2s(ex, ey, ep, ed, eq, nep)
 
 :Description:
 
@@ -60,7 +60,7 @@ beam2s
     The input variables :code:`ex`, :code:`ey`, :code:`ep` and :code:`eq` are defined in
     :code:`beam2e`.
 
-    The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If a distributed load is applied to the element, the variable :code:`eq` must be included. The number of evaluation points for section forces and displacements is determined by :code:`n`. If :code:`n` is omitted, only the ends of the beam are evaluated.
+    The element displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If a distributed load is applied to the element, the variable :code:`eq` must be included. The number of evaluation points for section forces and displacements is determined by |arg-n|. If |arg-n| is omitted, only the ends of the beam are evaluated.
 
     The output variables
 

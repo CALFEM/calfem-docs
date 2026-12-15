@@ -46,8 +46,8 @@ bar1s
 
             es = cfc.bar1s(ex, ep, ed)
             es = cfc.bar1s(ex, ep, ed, eq)
-            es, edi = cfc.bar1s(ex, ep, ed, eq, n)
-            es, edi, eci = cfc.bar1s(ex, ep, ed, eq, n)
+            es, edi = cfc.bar1s(ex, ep, ed, eq, nep)
+            es, edi, eci = cfc.bar1s(ex, ep, ed, eq, nep)
 
 :Description:
 
@@ -55,7 +55,7 @@ bar1s
 
     The input variables :code:`ex` and :code:`ep` are defined in :code:`bar1e` and the element nodal displacements, stored in :code:`ed`, are obtained by the function :code:`extract_ed`. If distributed load is applied to the element, the variable :code:`eq` must be included.
 
-    The number of evaluation points for normal force and displacement are determined by :code:`n`. If :code:`n` is omitted, only the ends of the bar are evaluated.
+    The number of evaluation points for normal force and displacement are determined by |arg-n|. If |arg-n| is omitted, only the ends of the bar are evaluated.
 
     The output variables
 

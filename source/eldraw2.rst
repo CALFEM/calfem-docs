@@ -32,15 +32,15 @@ eldraw2
 
         .. code-block:: python
 
-            cfv.eldraw2(Ex, Ey)
-            cfv.eldraw2(Ex, Ey, plotpar)
-            cfv.eldraw2(Ex, Ey, plotpar, elnum)
+            cfv.eldraw2(ex, ey)
+            cfv.eldraw2(ex, ey, plotpar)
+            cfv.eldraw2(ex, ey, plotpar, elnum)
 
 :Description:
 
     :code:`eldraw2` displays the undeformed mesh for a two-dimensional structure.
 
-    Input variables are the coordinate matrices :code:`Ex` and :code:`Ey` formed by the function :code:`coordxtr`.
+    Input variables are the coordinate matrices |arg-Ex| and |arg-Ey| formed by the function :code:`coordxtr`.
 
     The variable :code:`plotpar` sets plot parameters for linetype, linecolor and node marker:
 

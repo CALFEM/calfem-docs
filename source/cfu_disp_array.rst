@@ -16,12 +16,12 @@ disp_array
 
     .. code-block:: python
 
-        cfu.disp_array(arr, headers=[], fmt=".4e", tablefmt="psql", showindex=False)
+        cfu.disp_array(a, headers=[], fmt=".4e", tablefmt="psql", showindex=False)
 
 
 :Description:
 
-    :code:`disp_h1` displays ``arr`` as a table with optional headers defined as a list in the ``headers`` argument. ``tablefmt`` is a string determining what kind of table format to use. Example of formats can be:
+    :code:`disp_array` displays ``a`` as a table with optional headers defined as a list in the ``headers`` argument. ``tablefmt`` is a string determining what kind of table format to use. Example of formats can be:
 
     * "plain" - No extra formatting except blanks space.
     * "psql" - Default format. Text based table with lines for colums and headers.

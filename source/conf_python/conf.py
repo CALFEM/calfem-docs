@@ -98,6 +98,23 @@ exclude_patterns = _included_files(source_dir)
 # variants in its toctree; the excluded one is skipped (see suppress_warnings).
 exclude_patterns += ['general_purpose_matlab.rst']
 
+# Argument names that differ between the MATLAB and Python implementations.
+# Shared description text writes |arg-n| etc.; each manual shows its own name.
+rst_prolog = """
+.. |arg-n| replace:: :code:`nep`
+.. |arg-Qx| replace:: :code:`QX`
+.. |arg-Ex| replace:: :code:`ex`
+.. |arg-Ey| replace:: :code:`ey`
+.. |arg-Ez| replace:: :code:`ez`
+.. |arg-Ed| replace:: :code:`ed`
+.. |arg-Es| replace:: :code:`es`
+.. |arg-Edof| replace:: :code:`edof`
+.. |arg-Coord| replace:: :code:`coords`
+.. |arg-Dof| replace:: :code:`dofs`
+.. |arg-cd| replace:: :code:`cd`
+.. |arg-eqp| replace:: :code:`eqp`
+"""
+
 # Suppress duplicate label warnings
 suppress_warnings = ['ref.duplicate', 'toc.excluded']
 
