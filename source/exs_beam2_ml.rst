@@ -1,3 +1,5 @@
+.. _exs_beam2_ml:
+
 exs_beam2
 ^^^^^^^^^
 

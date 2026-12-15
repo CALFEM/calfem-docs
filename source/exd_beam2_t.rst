@@ -1,3 +1,5 @@
+.. _exd_beam2_t:
+
 exd_beam2_t
 ^^^^^^^^^^^^
 

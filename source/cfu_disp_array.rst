@@ -1,3 +1,5 @@
+.. _cfu_disp_array:
+
 disp_array
 ^^^^^^^^^^
 

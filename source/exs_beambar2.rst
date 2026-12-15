@@ -1,3 +1,5 @@
+.. _exs_beambar2:
+
 exs_beambar2
 ^^^^^^^^^^^^
 

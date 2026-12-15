@@ -1,3 +1,5 @@
+.. _exn_beam2g_b:
+
 exn_beam2g_b
 ^^^^^^^^^^^^
 

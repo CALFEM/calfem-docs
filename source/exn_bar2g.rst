@@ -1,3 +1,5 @@
+.. _exn_bar2g:
+
 exn_bar2g
 ^^^^^^^^^
 

@@ -1,3 +1,5 @@
+.. _exs_spring:
+
 exs_spring
 ^^^^^^^^^^
 

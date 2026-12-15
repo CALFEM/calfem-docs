@@ -1,3 +1,5 @@
+.. _spectra:
+
 spectra
 ^^^^^^^
 
