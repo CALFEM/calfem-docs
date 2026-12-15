@@ -137,20 +137,22 @@ At the end, both PDFs were built through the batch files.
 
 | ID | Sev | Where | Finding | Status |
 |---|---|---|---|---|
-| X1 | H | `solveq.rst` | The MATLAB syntax lists `solveq(K, f, bcP, bc)`, a variant that is not described. The Python syntax uses `bcPrescr`, but the text calls it `bcPresc`. `:code:\`\mathbf{r}\`` shows literal LaTeX. The Syntax and Description bodies sit at column 0. | open |
-| X2 | M | `eldraw2.rst:88`, `general_purpose_matlab.rst:168`, `general_purpose_python.rst:97` | Literal LaTeX in `:code:`: `\texttt{Edof}` shows as-is; `\%` should be `%` (the MATLAB comment character); `\\` should be `\` (Python line continuation). | open |
-| X3 | M | `general_purpose_python.rst:97` | It says `...` is used "for line continuation in some contexts (e.g., multi-line lambdas or function definitions)". That is wrong: in Python, `...` is the `Ellipsis` literal and never continues a line. | open |
+| X1 | H | `solveq.rst` | The MATLAB syntax lists `solveq(K, f, bcP, bc)`, a variant that is not described. The Python syntax uses `bcPrescr`, but the text calls it `bcPresc`. `:code:\`\mathbf{r}\`` shows literal LaTeX. The Syntax and Description bodies sit at column 0. **Resolution:** The MATLAB syntax is checked against `calfem-matlab/fem/solveq.m`: there is no `bcP` form. Python with boundary conditions always returns `(a, r)`, so the syntax now shows `a, r = …`. `bcPrescr` is used throughout, and `r` is plain code (`7922019`). | fixed |
+| X2 | M | `eldraw2.rst:88`, `general_purpose_matlab.rst:168`, `general_purpose_python.rst:97` | Literal LaTeX in `:code:`: `\texttt{Edof}` shows as-is; `\%` should be `%` (the MATLAB comment character); `\\` should be `\` (Python line continuation). **Resolution:** MATLAB keeps `Edof(:,1)`, Python gets `np.arange(1, edof.shape[0] + 1)`; `%` and `\` are fixed (`7922019`). | fixed |
+| X3 | M | `general_purpose_python.rst:97` | It says `...` is used "for line continuation in some contexts (e.g., multi-line lambdas or function definitions)". That is wrong: in Python, `...` is the `Ellipsis` literal and never continues a line. **Resolution:** Replaced with a correct `\` entry: a trailing backslash continues a line, as does an open bracket (`7922019`). | fixed |
 | X4 | L | `exs_flw_diff2_ml.rst:4-6` | `:Purpose:` and `:Description:` have their text on the same line, unlike the Python twin. | fixed |
-| X5 | M | `general_purpose_matlab.rst` (`format` table) | The table lists `format short` twice; the second row (16 digits, `3.141592653589793`) should be `format long`. | open |
-| X6 | L | `mesh_functions.rst` | Broken markup: `` `bdofs`` `` (mismatched backticks). The page uses single backticks (the default role) for code everywhere, instead of `:code:` or double backticks. | open |
+| X5 | M | `general_purpose_matlab.rst` (`format` table) | The table lists `format short` twice; the second row (16 digits, `3.141592653589793`) should be `format long`. **Resolution:** Second row is now `format long` (`7922019`). | fixed |
+| X6 | L | `mesh_functions.rst` | Broken markup: `` `bdofs`` `` (mismatched backticks). The page uses single backticks (the default role) for code everywhere, instead of `:code:` or double backticks. **Resolution:** Backticks fixed (`7922019`). The default-role style remains (low priority). | fixed |
 
 ### Decisions (2026-12-15)
 
 Hyphenated forms: yes. Example styles: keep as they are. Automatic fixes: applied, see above.
 Still open: **B5** (author lists).
 
-### Remaining manual style work
+### Remaining manual style work: done (`c1e3703`)
 
-* **P2:** 22 pages need index terms (`cfu_disp_*`, `exd_beam2_m(_ml)`, `exs_flw_diff2(_ml)`, `flw2qs`, `flw3i8e/s`, `plani4f`, `plani8f`, `planqs`, `planre/rs`, `plantce/cs`, `plantf`, `platre/rs`, `soli8f`, `spectra`, `sweep`). 4 comma-list indexes (`dyna2 fft gfunc ifft`) should be rewritten.
-* **P4:** `dyna2` has no Purpose. Should `mises`/`dmises` get a Theory section?
-* **M1/X2:** 4 cases of literal LaTeX in `:code:`.
+* **P2:** index entries were written for the 22 pages without one, modelled on their siblings. The 4 comma lists were rewritten.
+* **P4:** `dyna2` now has its Purpose field. `mises`/`dmises` keep having no Theory: the original CALFEM manual (`calfem-manual/material.tex`) has none either, so the rule now requires Theory only on element pages and `hooke`.
+* **M1/X2:** fixed.
+
+`style_check.py` reports 0 hits on all rules. Both HTML builds have 0 warnings (also with `-n`), and the PDFs build at 270 (Python) and 246→247 (MATLAB) pages.
