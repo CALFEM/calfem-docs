@@ -16,6 +16,7 @@ flw2i4e
 ^^^^^^^
 
 :Purpose:
+
     Compute element stiffness matrix for a 4 node isoparametric heat flow element.
 
     .. only:: html
@@ -38,6 +39,7 @@ flw2i4e
         [Ke, fe] = flw2i4e(ex, ey, ep, D, eq)
 
 :Description:
+
     ``flw2i4e`` provides the element stiffness (conductivity) matrix ``Ke`` and
     the element load vector ``fe`` for a 4 node isoparametric heat flow element.
 
@@ -72,6 +74,7 @@ flw2i4e
     where :math:`Q` is the heat supply per unit volume.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the element load vector
     :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``, respectively, are computed
     according to

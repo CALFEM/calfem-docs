@@ -13,6 +13,7 @@ spring1e
 ^^^^^^^^
 
 :Purpose:
+
     Compute element stiffness matrix for a spring element.
 
     .. only:: html
@@ -42,6 +43,7 @@ spring1e
             Ke = cfc.spring1e(ep)
 
 :Description:
+
     :code:`spring1e` provides the element stiffness matrix :math:`\mathbf{K}^e` for a spring element.
 
     The input variable
@@ -51,6 +53,7 @@ spring1e
     supplies the spring stiffness :math:`k` or the analog quantity defined in Table :ref:`tanalog`.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e`, stored in :code:`Ke`, is computed according to
 
     .. math::

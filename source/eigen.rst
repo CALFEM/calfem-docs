@@ -19,23 +19,23 @@ eigen
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        L = eigen(K, M)
-        L = eigen(K, M, b)
-        [L, X] = eigen(K, M)
-        [L, X] = eigen(K, M, b)
+            L = eigen(K, M)
+            L = eigen(K, M, b)
+            [L, X] = eigen(K, M)
+            [L, X] = eigen(K, M, b)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        L = cfc.eigen(K, M)
-        L = cfc.eigen(K, M, b)
-        L, X = cfc.eigen(K, M)
-        L, X = cfc.eigen(K, M, b)
+            L = cfc.eigen(K, M)
+            L = cfc.eigen(K, M, b)
+            L, X = cfc.eigen(K, M)
+            L, X = cfc.eigen(K, M, b)
 
 :Description:
 

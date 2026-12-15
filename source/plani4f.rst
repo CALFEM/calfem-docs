@@ -6,14 +6,17 @@ plani4f
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute internal element force vector in a 4 node isoparametric element in plane strain or plane stress.
 
 :Syntax:
+
     .. code:: matlab
 
         ef = plani4f(ex, ey, ep, es)
 
 :Description:
+
     ``plani4f`` computes the internal element forces :math:`\mathrm{ef}` in a 4 node isoparametric element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}` and :math:`\mathbf{ep}` are defined in ``plani4e``, and the input variable :math:`\mathbf{es}` is defined in ``plani4s``.
@@ -27,6 +30,7 @@ plani4f
     contains the components of the internal force vector.
 
 :Theory:
+
     The internal force vector is computed according to
 
     .. math::

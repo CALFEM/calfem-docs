@@ -6,14 +6,17 @@ plani8f
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute internal element force vector in an 8 node isoparametric element in plane strain or plane stress.
 
 :Syntax:
+
     .. code:: matlab
 
         ef = plani8f(ex, ey, ep, es)
 
 :Description:
+
     ``plani8f`` computes the internal element forces :math:`\mathrm{ef}` in an 8 node isoparametric element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}` and :math:`\mathbf{ep}` are defined in ``plani8e``, and the input variable :math:`\mathbf{es}` is defined in ``plani8s``.
@@ -27,6 +30,7 @@ plani8f
     contains the components of the internal force vector.
 
 :Theory:
+
     The internal force vector is computed according to
 
     .. math::

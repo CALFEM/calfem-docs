@@ -9,7 +9,7 @@ number of changes per file. Run style_check.py afterwards.
 import re, sys
 from pathlib import Path
 
-FIELDS = r"(Purpose|Syntax|Description|Theory|Examples?|Note|See also)"
+FIELDS = r"(Purpose|Syntax|Description|Theory|Limitations|Examples?|Figures|Note|See also)"
 TERMS = [  # unambiguous prose replacements (outside code, math and inline code)
     (r"\b(one|two|three) dimensional\b", r"\1-dimensional"),
     (r"\b(One|Two|Three) dimensional\b", r"\1-dimensional"),
@@ -213,8 +213,64 @@ def fix_T1(name, lines):
     return n
 
 
+STOP = r"^\s*(:[A-Z][\w ]*:|\.\. _[^:]+:|\.\. index::|\.\.\s*$|\.\. [^\w]|\.\. (?i:note|warning|tip|important|admonition)::)"
+
+
+def is_heading_at(lines, k):
+    return k + 1 < len(lines) and lines[k].strip() and re.fullmatch(r"\s*([=\-^~*#\"'])\1*", lines[k + 1]) \
+        and len(lines[k + 1].strip()) >= len(lines[k].strip())
+
+
+def fix_P5b(name, lines):
+    """Content left at a field's own indentation after its body belongs to that field."""
+    n, i = 0, 0
+    while i < len(lines):
+        m = re.match(rf"^(\s*):{FIELDS}:\s*$", lines[i])
+        if not m:
+            i += 1
+            continue
+        k = len(m.group(1))
+        nxt = next((j for j in range(i + 1, len(lines)) if lines[j].strip()), None)
+        if nxt is None or indent(lines[nxt]) <= k:
+            i += 1
+            continue
+        end = next((j for j in range(nxt, len(lines)) if lines[j].strip() and indent(lines[j]) <= k), None)
+        if end is None or indent(lines[end]) != k or re.match(STOP, lines[end]) or is_heading_at(lines, end):
+            i += 1
+            continue
+        # example pages whose code follows the Description get their own :Example: field
+        if m.group(2) == "Description" and name.startswith("exd_") and lines[end].lstrip().startswith(".. code-block::"):
+            lines[end:end] = [" " * k + ":Example:", ""]
+            n += 1
+            i = end
+            continue
+        j = end
+        while j < len(lines):
+            l = lines[j]
+            if l.strip() and (indent(l) < k or (indent(l) == k and (re.match(STOP, l) or is_heading_at(lines, j)))):
+                break
+            j += 1
+        while j > end and not lines[j - 1].strip():
+            j -= 1
+        for q in range(end, j):
+            if lines[q].strip():
+                lines[q] = "    " + lines[q]
+        n += 1
+        i = end
+    return n
+
+
+def fix_P7(name, lines):
+    n = 0
+    for q, l in enumerate(lines):
+        if re.match(r"^\s*:Example Code:\s*$", l):
+            lines[q] = l.replace(":Example Code:", ":Example:")
+            n += 1
+    return n
+
+
 FIXERS = {"F": fix_F, "P1": fix_P1, "P3": fix_P3, "P5": fix_P5, "C1": fix_C1, "C2": fix_C2,
-          "M2": fix_M2, "R1": fix_R1, "T1": fix_T1}
+          "M2": fix_M2, "R1": fix_R1, "T1": fix_T1, "P5b": fix_P5b, "P7": fix_P7}
 GROUP_PAGES = {"index", "introduction", "examples", "element_functions", "system_functions",
                "statements", "matrix_functions", "general_purpose_python", "general_purpose_matlab"}
 

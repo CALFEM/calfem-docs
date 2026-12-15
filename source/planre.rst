@@ -6,6 +6,7 @@ planre
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute element matrices for a rectangular (Melosh) element in plane strain or plane stress.
 
     .. only:: html
@@ -21,12 +22,14 @@ planre
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         Ke = planre(ex, ey, ep, D)
         [Ke, fe] = planre(ex, ey, ep, D, eq)
 
 :Description:
+
     planre provides an element stiffness matrix Ke and an element load vector fe for a rectangular (Melosh) element in plane strain or plane stress. This element can only be used if the element edges are parallel to the coordinate axis.
 
     The element nodal coordinates :math:`(x_1, y_1)` and :math:`(x_3, y_3)` are supplied to the function by ex and ey. The type of analysis ptype and the element thickness t are supplied by ep,
@@ -78,6 +81,7 @@ planre
     containing loads per unit volume, :math:`b_x` and :math:`b_y`, is then given.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the element load vector :math:`\mathbf{f}_l^e`, stored in Ke and fe, respectively, are computed according to
 
     .. math::

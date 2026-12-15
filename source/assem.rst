@@ -28,69 +28,69 @@ assem
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code:: matlab
+        .. code:: matlab
 
-        K = assem(edof, K, Ke)
-        [K, f] = assem(edof, K, Ke, f, fe)
+            K = assem(edof, K, Ke)
+            [K, f] = assem(edof, K, Ke, f, fe)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        K = cfc.assem(edof, K, Ke)
-        K, f = cfc.assem(edof, K, Ke, f, fe)
+            K = cfc.assem(edof, K, Ke)
+            K, f = cfc.assem(edof, K, Ke, f, fe)
 
 :Description:
 
-:code:`assem` adds the element stiffness matrix
-:math:`\mathbf{K}^e`, stored in :code:`Ke`, to the structure stiffness matrix :math:`\mathbf{K}`, stored in :code:`K`, according to the topology matrix :code:`edof`.
+    :code:`assem` adds the element stiffness matrix
+    :math:`\mathbf{K}^e`, stored in :code:`Ke`, to the structure stiffness matrix :math:`\mathbf{K}`, stored in :code:`K`, according to the topology matrix :code:`edof`.
 
-The element topology matrix :code:`edof` is defined as
+    The element topology matrix :code:`edof` is defined as
 
-.. only:: matlab
+    .. only:: matlab
 
-    :code:`edof`:math:`= [el \quad  \underbrace{dof_1\quad dof_2\quad\ldots \quad dof_{ned}}_{\text{global dof.}} ]`
+        :code:`edof`:math:`= [el \quad  \underbrace{dof_1\quad dof_2\quad\ldots \quad dof_{ned}}_{\text{global dof.}} ]`
 
-.. only:: python
+    .. only:: python
 
-    :code:`edof`:math:`= [\underbrace{dof_1\quad dof_2\quad\ldots \quad dof_{ned}}_{\text{global dof.}} ]`
+        :code:`edof`:math:`= [\underbrace{dof_1\quad dof_2\quad\ldots \quad dof_{ned}}_{\text{global dof.}} ]`
 
-where the first column contains the element number, and columns 2 to :math:`(ned+1)` contain the corresponding global degrees of freedom (:math:`ned` = number of element degrees of freedom).
+    where the first column contains the element number, and columns 2 to :math:`(ned+1)` contain the corresponding global degrees of freedom (:math:`ned` = number of element degrees of freedom).
 
-In the case where the matrix :math:`\mathbf{K}^e` is identical for several elements, assembling of these can be carried out simultaneously. Each row in :code:`edof` then represents one element, i.e. :math:`nel` is the total number of considered elements.
+    In the case where the matrix :math:`\mathbf{K}^e` is identical for several elements, assembling of these can be carried out simultaneously. Each row in :code:`edof` then represents one element, i.e. :math:`nel` is the total number of considered elements.
 
-.. only:: matlab
+    .. only:: matlab
 
-    :code:`Edof`:math:`= \left. \left[
-    \begin{array}{c}
-    el_1 \\
-    el_2 \\
-    \vdots \\
-    el_{nel}
-    \end{array}
-    \quad
-    \begin{array}{cccccc}
-    dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-    dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-    \vdots & \vdots &  &  &  & \vdots \\
-    dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned}
-    \end{array}
-    \right] \right\} \text{one row for each element}`
+        :code:`Edof`:math:`= \left. \left[
+        \begin{array}{c}
+        el_1 \\
+        el_2 \\
+        \vdots \\
+        el_{nel}
+        \end{array}
+        \quad
+        \begin{array}{cccccc}
+        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
+        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
+        \vdots & \vdots &  &  &  & \vdots \\
+        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned}
+        \end{array}
+        \right] \right\} \text{one row for each element}`
 
-.. only:: python
+    .. only:: python
 
-    :code:`Edof`:math:`= \left. \left[
-    \begin{array}{c}
-    \end{array}
-    \quad
-    \begin{array}{cccccc}
-    dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-    dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-    \vdots & \vdots &  &  &  & \vdots \\
-    dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned}
-    \end{array}
-    \right] \right\} \text{one row for each element}`
+        :code:`Edof`:math:`= \left. \left[
+        \begin{array}{c}
+        \end{array}
+        \quad
+        \begin{array}{cccccc}
+        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
+        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
+        \vdots & \vdots &  &  &  & \vdots \\
+        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned}
+        \end{array}
+        \right] \right\} \text{one row for each element}`
 
-If :math:`\mathbf{fe}` and :math:`\mathbf{f}` are given in the function, the element load vector :math:`\mathbf{f}^e` is also added to the global load vector :math:`\mathbf{f}`.
+    If :math:`\mathbf{fe}` and :math:`\mathbf{f}` are given in the function, the element load vector :math:`\mathbf{f}^e` is also added to the global load vector :math:`\mathbf{f}`.

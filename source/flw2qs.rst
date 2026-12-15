@@ -4,15 +4,18 @@ flw2qs
 ^^^^^^
 
 :Purpose:
+
     Compute heat flux and temperature gradients in a quadrilateral heat flow element.
 
 :Syntax:
+
     .. code:: matlab
 
         [es, et] = flw2qs(ex, ey, ep, D, ed)
         [es, et] = flw2qs(ex, ey, ep, D, ed, eq)
 
 :Description:
+
     ``flw2qs`` computes the heat flux vector ``es`` and the temperature gradient ``et`` (or corresponding quantities) in a quadrilateral heat flow element.
 
     The input variables ``ex``, ``ey``, ``eq`` and the matrix ``D`` are defined in ``flw2qe``.
@@ -37,6 +40,7 @@ flw2qs
     contain the components of the heat flux and the temperature gradient computed in the directions of the coordinate axis.
 
 :Theory:
+
     By assembling four triangular elements as described in ``flw2te`` a system of equations containing 5 degrees of freedom is obtained. From this system of equations the unknown temperature at the center of the element is computed.
     Then according to the description in ``flw2ts`` the temperature gradient and the heat flux in each of the four triangular elements are produced.
     Finally the temperature gradient and the heat flux of the quadrilateral element are computed as area weighted mean values from the values of the four triangular elements. If heat is supplied to the element, the element load vector ``eq`` is needed for the calculations.

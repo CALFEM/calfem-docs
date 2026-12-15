@@ -14,6 +14,7 @@ bar2e
 ^^^^^
 
 :Purpose:
+
     Compute element stiffness matrix for a two dimensional bar element.
 
     .. only:: html
@@ -45,6 +46,7 @@ bar2e
             Ke, fe = cfc.bar2e(ex, ey, ep, eq)
 
 :Description:
+
     :code:`bar2e` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional bar element.
 
     The input variables
@@ -77,6 +79,7 @@ bar2e
             :width: 70%
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e`, stored in :code:`Ke`, is computed according to
 
     .. math::

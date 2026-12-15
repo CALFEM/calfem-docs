@@ -18,21 +18,21 @@ solveq
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        a = solveq(K, f)
-        a = solveq(K, f, bcP, bc)
-        [a, r] = solveq(K, f, bc)
+            a = solveq(K, f)
+            a = solveq(K, f, bcP, bc)
+            [a, r] = solveq(K, f, bc)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        a = cfc.solveq(K, f)
-        a = cfc.solveq(K, f, bcPrescr, bcVal)
-        a, r = cfc.solveq(K, f, bcPrescr, bcVal)
+            a = cfc.solveq(K, f)
+            a = cfc.solveq(K, f, bcPrescr, bcVal)
+            a, r = cfc.solveq(K, f, bcPrescr, bcVal)
 
 :Description:
 

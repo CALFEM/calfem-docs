@@ -15,6 +15,7 @@ eldisp2
 ^^^^^^^
 
 :Purpose:
+
     Draw the deformed mesh for a two dimensional structure.
 
 
@@ -37,6 +38,7 @@ eldisp2
             cfv.eldisp2(Ex, Ey, Ed, plotpar, sfac)
 
 :Description:
+
     :code:`eldisp2` displays the deformed mesh for a two dimensional structure.
 
     Input variables are the coordinate matrices :code:`Ex` and :code:`Ey` formed by the function :code:`coordxtr`, and the element displacements :code:`Ed` formed by the function :code:`extract_ed`.
@@ -87,4 +89,5 @@ eldisp2
     The scale factor :code:`sfac` is a scalar that the element displacements are multiplied with to get a suitable geometrical representation. The scale factor is set automatically if it is omitted in the input list.
 
 :Limitations:
+
     Supported elements are bar, beam, triangular three node, and quadrilateral four node elements.

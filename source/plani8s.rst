@@ -19,6 +19,7 @@ plani8s
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute stresses and strains in an 8 node isoparametric element in plane strain or plane stress.
 
     .. only:: html
@@ -34,11 +35,13 @@ plani8s
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         [es,et,eci]=plani8s(ex,ey,ep,D,ed)
 
 :Description:
+
     ``plani8s`` computes stresses ``es`` and the strains ``et`` in an 8 node isoparametric element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and the matrix :math:`\mathbf{D}` are defined in ``plani8e``.
@@ -82,6 +85,7 @@ plani8s
     Note that for plane stress :math:`\varepsilon_{zz} \neq 0`, and for plane strain :math:`\sigma_{zz} \neq 0`.
 
 :Theory:
+
     The strains and stresses are computed according to
 
     .. math::

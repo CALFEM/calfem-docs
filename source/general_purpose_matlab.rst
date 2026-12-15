@@ -57,17 +57,21 @@
     .. index:: help
 
     :Purpose:
+
         Display a description of purpose and syntax for a specific function.
 
     :Syntax:
+
         .. code:: matlab
 
             help function_name
 
     :Description:
+
         :code:`help` provides an online documentation for the specified function.
 
     :Example:
+
         Typing
 
         .. code:: matlab
@@ -98,14 +102,17 @@
     .. index:: type
 
     :Purpose:
+
         List file.
 
     :Syntax:
+
         .. code:: matlab
 
             type filename
 
     :Description:
+
         :code:`type filename` lists the specified file. Use path names in the usual way for your operating system. If a filename extension is not given, :code:`.m` is added by default. This makes it convenient to list the contents of :code:`.m`-files on the screen.
 
     .. Note::
@@ -118,15 +125,18 @@
     .. index:: what
 
     :Purpose:
+
         Directory listing of :code:`.m`-files, :code:`.mat`-files and :code:`mex`-files.
 
     :Syntax:
+
         .. code:: matlab
 
             what
             what dirname
 
     :Description:
+
         :code:`what` lists the :code:`.m`-files, :code:`.mat`-files and :code:`.mex`-files in the current directory.
 
         :code:`what dirname` lists the files in directory :code:`dirname` in the MATLAB search path. The syntax of the path depends on your operating system.
@@ -139,14 +149,17 @@
     ^^^
 
     :Purpose:
+
         Continuation.
 
     :Syntax:
+
         .. code:: matlab
 
             ...
 
     :Description:
+
         An expression can be continued on the next line by using :code:`...` .
 
     .. Note::
@@ -157,14 +170,17 @@
     ^
 
     :Purpose:
+
         Write a comment line.
 
     :Syntax:
+
         .. code:: matlab
 
             % arbitrary text
 
     :Description:
+
         An arbitrary text can be written after the symbol :code:`\%`.
 
     .. Note::
@@ -180,15 +196,18 @@
     .. index:: clear
 
     :Purpose:
+
         Remove variables from workspace.
 
     :Syntax:
+
         .. code:: matlab
 
             clear
             clear name1 name2 name3 ...
 
     :Description:
+
         :code:`clear` removes all variables from workspace.
 
         :code:`clear name1 name2 name3 ...` removes specified variables from workspace.
@@ -205,14 +224,17 @@
     .. index:: disp
 
     :Purpose:
+
         Display a variable in matrix bank on display screen.
 
     :Syntax:
+
         .. code:: matlab
 
             disp(A)
 
     :Description:
+
         :code:`disp(A)` displays the matrix :code:`A` on the display screen.
 
     .. Note::
@@ -225,15 +247,18 @@
     .. index:: load
 
     :Purpose:
+
         Retrieve variable from disk and load in workspace.
 
     :Syntax:
+
         .. code:: matlab
 
             load filename
             load filename.ext
 
     :Description:
+
         :code:`load filename` retrieves the variables from the binary file :code:`filename.mat`.
 
         :code:`load filename.ext` reads the ASCII file :code:`filename.ext` with numeric data arranged in :math:`m` rows and :math:`n` columns. The result is an :math:`m \times n` matrix residing in workspace with the name :code:`filename`, i.e. with the extension stripped.
@@ -248,9 +273,11 @@
     .. index:: save
 
     :Purpose:
+
         Save workspace variables on disk.
 
     :Syntax:
+
         .. code:: matlab
 
             save filename
@@ -258,6 +285,7 @@
             save filename variables -ascii
 
     :Description:
+
         :code:`save filename` writes all variables residing in workspace in a binary file named :code:`filename.mat`.
 
         :code:`save filename variables` writes named variables, separated by blanks, in a binary file named :code:`filename.mat`.
@@ -275,15 +303,18 @@
     .. index:: whos
 
     :Purpose:
+
         List directory of variables in matrix bank.
 
     :Syntax:
+
         .. code:: matlab
 
             who
             whos
 
     :Description:
+
         :code:`who` lists the variables currently in memory.
 
         :code:`whos` lists the current variables and their size.
@@ -327,9 +358,11 @@
     .. index:: diary
 
     :Purpose:
+
         Save session in a disk file.
 
     :Syntax:
+
         .. code:: matlab
 
             diary filename
@@ -337,6 +370,7 @@
             diary on
 
     :Description:
+
         :code:`diary filename` writes a copy of all subsequent keyboard input and most of the resulting output (but not graphs) on the named file. If the file :code:`filename` already exists, the output is appended to the end of that file.
 
         :code:`diary off` stops storage of the output.
@@ -360,9 +394,11 @@
     .. index:: echo
 
     :Purpose:
+
         Control output on the display screen.
 
     :Syntax:
+
         .. code:: matlab
 
             echo on
@@ -370,6 +406,7 @@
             echo
 
     :Description:
+
         :code:`echo on` turns on echoing of commands inside Script-files.
 
         :code:`echo off` turns off echoing.
@@ -388,33 +425,36 @@
     .. index:: format
 
     :Purpose:
+
         Control the output display format.
 
     :Syntax:
+
         See the listing below.
 
     :Description:
+
         :code:`format` controls the output format. By default, MATLAB displays numbers in a short format with five decimal digits.
 
-    .. list-table::
-        :widths: 21 20 25
-        :header-rows: 1
+        .. list-table::
+            :widths: 21 20 25
+            :header-rows: 1
 
-        * - Command
-          - Result
-          - Example
-        * - :code:`format short`
-          - 5 digit scaled fix point
-          - :code:`3.1416`
-        * - :code:`format short`
-          - 16 digit scaled fix point
-          - :code:`3.141592653589793`
-        * - :code:`format short e`
-          - 5 digit floating point
-          - :code:`3.1416e+00`
-        * - :code:`format long e`
-          - 16 digit floating point
-          - :code:`3.141592653589793e+00`
+            * - Command
+              - Result
+              - Example
+            * - :code:`format short`
+              - 5 digit scaled fix point
+              - :code:`3.1416`
+            * - :code:`format short`
+              - 16 digit scaled fix point
+              - :code:`3.141592653589793`
+            * - :code:`format short e`
+              - 5 digit floating point
+              - :code:`3.1416e+00`
+            * - :code:`format long e`
+              - 16 digit floating point
+              - :code:`3.141592653589793e+00`
 
     .. Note::
 
@@ -426,14 +466,17 @@
     .. index:: quit
 
     :Purpose:
+
         Terminate CALFEM session.
 
     :Syntax:
+
         .. code:: matlab
 
             quit
 
     :Description:
+
         :code:`quit` terminates CALFEM without saving the workspace.
 
     .. Note::

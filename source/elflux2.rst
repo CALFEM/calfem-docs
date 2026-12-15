@@ -15,6 +15,7 @@ elflux2
 ^^^^^^^
 
 :Purpose:
+
     Draw element flow arrows for two dimensional elements.
 
 :Syntax:
@@ -36,6 +37,7 @@ elflux2
             cfv.elflux2(Ex, Ey, Es, plotpar, sfac)
 
 :Description:
+
     :code:`elflux2` displays element heat flux vectors (or corresponding quantities) for a number of elements of the same type.
     The flux vectors are displayed as arrows at the element centroids.
     Note that only the flux vectors are displayed. To display the element mesh, use :code:`eldraw2`.
@@ -78,4 +80,5 @@ elflux2
     The scale factor :code:`sfac` is a scalar that the values are multiplied with to get a suitable arrow size in relation to the element size. The scale factor is set automatically if it is omitted in the input list.
 
 :Limitations:
+
     Supported elements are triangular 3 node and quadrilateral 4 node elements.

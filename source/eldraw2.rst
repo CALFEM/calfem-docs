@@ -14,6 +14,7 @@ eldraw2
 ^^^^^^^
 
 :Purpose:
+
     Draw the undeformed mesh for a two dimensional structure.
 
 
@@ -36,6 +37,7 @@ eldraw2
             cfv.eldraw2(Ex, Ey, plotpar, elnum)
 
 :Description:
+
     :code:`eldraw2` displays the undeformed mesh for a two dimensional structure.
 
     Input variables are the coordinate matrices :code:`Ex` and :code:`Ey` formed by the function :code:`coordxtr`.
@@ -90,4 +92,5 @@ eldraw2
     i.e. the first column of the topology matrix.
 
 :Limitations:
+
     Supported elements are bar, beam, triangular three node, and quadrilateral four node elements.

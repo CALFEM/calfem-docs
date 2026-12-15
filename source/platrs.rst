@@ -6,6 +6,7 @@ platrs
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute section forces in a rectangular plate element.
 
     .. only:: html
@@ -21,11 +22,13 @@ platrs
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         [es,et]=platrs(ex,ey,ep,D,ed)
 
 :Description:
+
     :math:`\mathtt{platrs}` computes the section forces :math:`\mathtt{es}` and the curvature matrix :math:`\mathtt{et}` in a rectangular plate element.
     The section forces and the curvatures are computed at the center of the element.
 
@@ -49,6 +52,7 @@ platrs
     contain the section forces and curvatures in global directions.
 
 :Theory:
+
     The curvatures and the section forces are computed according to
 
     .. math::

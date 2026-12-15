@@ -14,26 +14,29 @@ dispbeam2
 ^^^^^^^^^
 
 :Purpose:
+
     Draw the displacements for a two dimensional beam element.
 
 :Syntax:
- .. only:: matlab
 
-   .. code:: matlab
+    .. only:: matlab
 
-        [sfac] = dispbeam2(ex, ey, edi)
-        [sfac] = dispbeam2(ex, ey, edi, plotpar)
-        dispbeam2(ex, ey, edi, plotpar, sfac)
+      .. code:: matlab
 
-.. only:: python
+           [sfac] = dispbeam2(ex, ey, edi)
+           [sfac] = dispbeam2(ex, ey, edi, plotpar)
+           dispbeam2(ex, ey, edi, plotpar, sfac)
 
-    .. code-block:: python
+    .. only:: python
 
-        sfac = cfv.dispbeam2(ex, ey, edi)
-        sfac = cfv.dispbeam2(ex, ey, edi, plotpar)
-        cfv.dispbeam2(ex, ey, edi, plotpar, sfac)
+        .. code-block:: python
+
+            sfac = cfv.dispbeam2(ex, ey, edi)
+            sfac = cfv.dispbeam2(ex, ey, edi, plotpar)
+            cfv.dispbeam2(ex, ey, edi, plotpar, sfac)
 
 :Description:
+
     Input variables are the coordinate matrices :code:`ex` and :code:`ey`, see e.g. :code:`beam2e`, and the element displacements :code:`edi` obtained by e.g. :code:`beam2s`.
 
     The variable :code:`plotpar` sets plot parameters for linetype, linecolour and node marker:

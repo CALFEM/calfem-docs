@@ -4,15 +4,18 @@ flw3i8s
 ^^^^^^^
 
 :Purpose:
+
     Compute heat flux and temperature gradients in an
     8 node isoparametric heat flow element.
 
 :Syntax:
+
     .. code:: matlab
 
         [es, et, eci] = flw3i8s(ex, ey, ez, ep, D, ed)
 
 :Description:
+
     ``flw3i8s`` computes the heat flux vector ``es`` and the temperature
     gradient ``et`` (or corresponding quantities)
     in an 8 node isoparametric heat flow element.
@@ -68,6 +71,7 @@ flw3i8s
     used within the element, see ``flw3i8e``.
 
 :Theory:
+
     The temperature gradient and the heat flux are computed according to
 
     .. math::

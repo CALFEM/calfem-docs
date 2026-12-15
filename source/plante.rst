@@ -15,6 +15,7 @@ plante
 ^^^^^^
 
 :Purpose:
+
     Compute element matrices for a triangular element in plane strain or plane stress.
 
     .. only:: html
@@ -31,12 +32,14 @@ plante
 
 
 :Syntax:
+
     .. code-block:: matlab
 
         Ke = plante(ex, ey, ep, D)
         [Ke, fe] = plante(ex, ey, ep, D, eq)
 
 :Description:
+
     ``plante`` provides an element stiffness matrix ``Ke`` and an element load vector ``fe`` for a triangular element in plane strain or plane stress.
 
     The element nodal coordinates :math:`x_1, y_1, x_2, \ldots` are supplied to the function by :math:`\mathbf{ex}` and :math:`\mathbf{ey}`. The type of analysis ``ptype`` and the element thickness ``t`` are supplied by :math:`\mathbf{ep}`,
@@ -85,6 +88,7 @@ plante
     containing loads per unit volume, :math:`b_x` and :math:`b_y`, is then given.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the element load vector :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``, respectively, are computed according to
 
     .. math::

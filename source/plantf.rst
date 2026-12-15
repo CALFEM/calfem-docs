@@ -4,14 +4,17 @@ plantf
 ^^^^^^
 
 :Purpose:
+
     Compute internal element force vector in a triangular element in plane strain or plane stress.
 
 :Syntax:
+
     .. code:: matlab
 
         ef = plantf(ex, ey, ep, es)
 
 :Description:
+
     ``plantf`` computes the internal element forces ``ef`` in a triangular element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}` and :math:`\mathbf{ep}` are defined in ``plante``, and the input variable :math:`\mathbf{es}` is defined in ``plants``.
@@ -25,6 +28,7 @@ plantf
     contains the components of the internal force vector.
 
 :Theory:
+
     The internal force vector is computed according to
 
     .. math::

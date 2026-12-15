@@ -4,6 +4,7 @@ flw3i8e
 ^^^^^^^
 
 :Purpose:
+
     Compute element stiffness matrix for an 8 node isoparametric element.
 
     .. only:: html
@@ -19,12 +20,14 @@ flw3i8e
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         Ke = flw3i8e(ex, ey, ez, ep, D)
         [Ke, fe] = flw3i8e(ex, ey, ez, ep, D, eq)
 
 :Description:
+
     ``flw3i8e`` provides the element stiffness (conductivity) matrix ``Ke`` and
     the element load vector ``fe`` for an 8 node isoparametric heat flow element.
 
@@ -61,6 +64,7 @@ flw3i8e
     where :math:`Q` is the heat supply per unit volume.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the element load vector
     :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``, respectively, are computed
     according to

@@ -15,6 +15,7 @@ flw2te
 ^^^^^^
 
 :Purpose:
+
     Compute element stiffness matrix for a triangular heat flow element.
 
     .. only:: html
@@ -32,12 +33,14 @@ flw2te
             :alt: Two dimensional heat flow elements
 
 :Syntax:
+
     .. code-block:: matlab
 
         Ke = flw2te(ex, ey, ep, D)
         [Ke, fe] = flw2te(ex, ey, ep, D, eq)
 
 :Description:
+
     ``flw2te`` provides the element stiffness (conductivity) matrix ``Ke`` and
     the element load vector ``fe`` for a triangular heat flow element.
 
@@ -71,6 +74,7 @@ flw2te
     where :math:`Q` is the heat supply per unit volume.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the
     element load vector :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``,
     respectively, are computed according to

@@ -17,12 +17,15 @@ flw2i4s
 ^^^^^^^
 
 :Purpose:
+
     Compute heat flux and temperature gradients in a 4 node isoparametric heat flow element.
 
 :Syntax:
+
     ``[es, et, eci] = flw2i4s(ex, ey, ep, D, ed)``
 
 :Description:
+
     ``flw2i4s`` computes the heat flux vector ``es`` and the temperature gradient ``et`` (or corresponding quantities) in a 4 node isoparametric heat flow element.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and the matrix :math:`\mathbf{D}` are defined in ``flw2i4e``. The vector :math:`\mathbf{ed}` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by ``extract`` as
@@ -68,6 +71,7 @@ flw2i4s
     contain the heat flux, the temperature gradient, and the coordinates of the integration points. The index :math:`n` denotes the number of integration points used within the element, cf. ``flw2i4e``.
 
 :Theory:
+
     The temperature gradient and the heat flux are computed according to
 
     .. math::

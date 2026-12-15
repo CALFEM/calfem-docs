@@ -14,6 +14,7 @@ scalfact2
 ^^^^^^^^^
 
 :Purpose:
+
     Determine scale factor for drawing computational results.
 
 
@@ -32,6 +33,7 @@ scalfact2
             sfac = cfv.scalfact2(ex, ey, ed, rat)
 
 :Description:
+
     :code:`scalfact2` determines a scale factor :code:`sfac` for drawing computational results, such as displacements, section forces, or flux.
 
     Input variables are the coordinate matrices :code:`ex` and :code:`ey`, and the matrix :code:`ed` containing the quantity to be displayed.
@@ -39,4 +41,5 @@ scalfact2
     If :code:`rat` is not specified, :math:`0.2` is used.
 
 :Theory:
+
     The scale factor :code:`sfac` is computed so that the largest value in :code:`ed` is represented as a fraction :code:`rat` of the element size, ensuring a visually appropriate scaling of computational results.

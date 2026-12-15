@@ -4,6 +4,7 @@ disp_h[1-3]
 ^^^^^^^^^^^
 
 :Purpose:
+
     Display text heading in either markdown or HTML, depending if running in a console or in a Jupyter environment (HTML).
 
 :Syntax:
@@ -16,6 +17,7 @@ disp_h[1-3]
 
 
 :Description:
+
     :code:`disp_h1` displays ``msg`` as a heading in markdown if running in a console or as a HTML heading if running in a Jupyter environment. The following code
 
     .. code:: python

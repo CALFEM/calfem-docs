@@ -30,17 +30,17 @@ coordxtr
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        [Ex, Ey, Ez] = coordxtr(Edof, Coord, Dof, nen)
+            [Ex, Ey, Ez] = coordxtr(Edof, Coord, Dof, nen)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        Ex, Ey, Ez = cfc.coordxtr(Edof, Coord, Dof, nen)
+            Ex, Ey, Ez = cfc.coordxtr(Edof, Coord, Dof, nen)
 
 :Description:
 

@@ -16,6 +16,7 @@ plani4s
 ^^^^^^^
 
 :Purpose:
+
     Compute stresses and strains in a 4 node isoparametric element in plane strain or plane stress.
 
     .. only:: html
@@ -31,11 +32,13 @@ plani4s
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         [es,et,eci]=plani4s(ex,ey,ep,D,ed)
 
 :Description:
+
     ``plani4s`` computes stresses ``es`` and the strains ``et`` in a 4 node isoparametric element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and the matrix :math:`\mathbf{D}` are defined in ``plani4e``.
@@ -83,6 +86,7 @@ plani4s
     Note that for plane stress :math:`\varepsilon_{zz} \neq 0`, and for plane strain :math:`\sigma_{zz} \neq 0`.
 
 :Theory:
+
     The strains and stresses are computed according to
 
     .. math::

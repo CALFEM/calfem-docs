@@ -4,6 +4,7 @@ disp_array
 ^^^^^^^^^^
 
 :Purpose:
+
     Display an array as a table.
 
 :Syntax:
@@ -14,6 +15,7 @@ disp_array
 
 
 :Description:
+
     :code:`disp_h1` displays ``arr`` as a table with optional headers defined as a list in the ``headers`` argument. ``tablefmt`` is a string determining what kind of table format to use. Example of formats can be:
 
     * "plain" - No extra formatting except blanks space.

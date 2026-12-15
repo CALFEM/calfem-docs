@@ -14,6 +14,7 @@ hooke
 ^^^^^
 
 :Purpose:
+
     Compute material matrix for a linear elastic and isotropic material.
 
 :Syntax:
@@ -31,6 +32,7 @@ hooke
             D = cfc.hooke(ptype, E, v)
 
 :Description:
+
     The function :code:`hooke` computes the material matrix :math:`\mathbf{D}` for a linear elastic and isotropic material.
 
     The variable :code:`ptype` is used to define the type of analysis:
@@ -43,6 +45,7 @@ hooke
     The material parameters :math:`E` and :math:`\nu` define the modulus of elasticity and the Poisson's ratio, respectively.
 
 :Theory:
+
     For plane stress (:code:`ptype=1`), :math:`\mathbf{D}` is formed as
 
     .. math::

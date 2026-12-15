@@ -64,15 +64,15 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        if condition
-            statements
-        elseif condition
-            statements
-        else
-            statements
-        end
+            if condition
+                statements
+            elseif condition
+                statements
+            else
+                statements
+            end
 
     :Description:
 
@@ -119,14 +119,14 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        if condition:
-            statements
-        elif condition:
-            statements
-        else:
-            statements
+            if condition:
+                statements
+            elif condition:
+                statements
+            else:
+                statements
 
     :Description:
 
@@ -171,11 +171,11 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        for variable = expression
-            statements
-        end
+            for variable = expression
+                statements
+            end
 
     :Description:
 
@@ -227,10 +227,10 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        for variable in iterable:
-            statements
+            for variable in iterable:
+                statements
 
     :Description:
 
@@ -279,11 +279,11 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        while condition
-            statements
-        end
+            while condition
+                statements
+            end
 
     :Description:
 
@@ -329,10 +329,10 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        while condition:
-            statements
+            while condition:
+                statements
 
     :Description:
 
@@ -376,11 +376,11 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        function [output1, output2, ...] = function_name(input1, input2, ...)
-            statements
-        end
+            function [output1, output2, ...] = function_name(input1, input2, ...)
+                statements
+            end
 
     :Description:
 
@@ -433,11 +433,11 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        def function_name(input1, input2, ...):
-            statements
-            return output1, output2, ...
+            def function_name(input1, input2, ...):
+                statements
+                return output1, output2, ...
 
     :Description:
 
@@ -489,11 +489,11 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        % filename: my_script.m
-        % This is a script file
-        statements
+            % filename: my_script.m
+            % This is a script file
+            statements
 
     :Description:
 
@@ -542,19 +542,19 @@ Macros and Functions
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        # filename: my_module.py
-        """Module documentation"""
+            # filename: my_module.py
+            """Module documentation"""
 
-        import numpy as np
+            import numpy as np
 
-        def function1():
-            # function definition
-            pass
+            def function1():
+                # function definition
+                pass
 
-        # module-level code
-        statements
+            # module-level code
+            statements
 
     :Description:
 

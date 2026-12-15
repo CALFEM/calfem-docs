@@ -15,6 +15,7 @@ plants
 ^^^^^^
 
 :Purpose:
+
     Compute stresses and strains in a triangular element in plane strain or plane stress.
 
     .. image:: images/plants.png
@@ -22,12 +23,14 @@ plants
         :align: center
 
 :Syntax:
+
     .. code:: matlab
 
         [es, et] = plants(ex, ey, ep, D, ed)
 
 
 :Description:
+
     ``plants`` computes the stresses ``es`` and the strains ``et`` in a triangular element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}` and :math:`\mathbf{D}` are defined in ``plante``.
@@ -51,6 +54,7 @@ plants
     Note that for plane stress :math:`\varepsilon_{zz} \neq 0`, and for plane strain :math:`\sigma_{zz} \neq 0`.
 
 :Theory:
+
     The strains and stresses are computed according to
 
     .. math::

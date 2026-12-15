@@ -15,6 +15,7 @@ planqe
 ^^^^^^
 
 :Purpose:
+
     Compute element matrices for a quadrilateral element in plane strain or plane stress.
 
     .. only:: html
@@ -30,12 +31,14 @@ planqe
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         Ke = planqe(ex, ey, ep, D)
         [Ke, fe] = planqe(ex, ey, ep, D, eq)
 
 :Description:
+
     ``planqe`` provides an element stiffness matrix :math:`Ke` and an element load vector :math:`fe` for a quadrilateral element in plane strain or plane stress.
 
     The element nodal coordinates :math:`x_1`, :math:`y_1`, :math:`x_2`, etc. are supplied to the function by :math:`\mathbf{ex}` and :math:`\mathbf{ey}`. The type of analysis :math:`ptype` and the element thickness :math:`t` are supplied by :math:`\mathbf{ep}`:
@@ -86,4 +89,5 @@ planqe
     contains loads per unit volume, :math:`b_x` and :math:`b_y`.
 
 :Theory:
+
     In computing the element matrices, two more degrees of freedom are introduced. The location of these two degrees of freedom is defined by the mean value of the coordinates at the corner points. Four sets of element matrices are calculated using ``plante``. These matrices are then assembled and the two extra degrees of freedom are eliminated by static condensation.

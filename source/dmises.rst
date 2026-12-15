@@ -18,6 +18,7 @@ dmises
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Form the elasto-plastic continuum matrix for an isotropic hardening von Mises material.
 
 :Syntax:
@@ -27,6 +28,7 @@ dmises
         D = dmises(ptype, mp, es, st)
 
 :Description:
+
     :code:`dmises` forms the elasto-plastic continuum matrix for an isotropic hardening von Mises material.
 
     The input variable :code:`ptype` is used to define the type of analysis, cf. :code:`hooke`.
@@ -44,4 +46,5 @@ dmises
     where :math:`yi = 1` if the material behaviour is elasto-plastic, and :math:`yi = 0` if the material behaviour is elastic. The current yield stress is denoted by :math:`\sigma_y`, and the current effective plastic strain by :math:`\varepsilon_{eff}^p`.
 
 :Note:
+
     Only the case :code:`ptype = 2` is implemented.

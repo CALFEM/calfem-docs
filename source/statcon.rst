@@ -18,17 +18,17 @@ statcon
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code:: matlab
+        .. code:: matlab
 
-        [K1, f1] = statcon(K, f, b)
+            [K1, f1] = statcon(K, f, b)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        K1, f1 = cfc.statcon(K, f, b)
+            K1, f1 = cfc.statcon(K, f, b)
 
 :Description:
 

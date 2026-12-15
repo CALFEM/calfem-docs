@@ -4,6 +4,7 @@ planqs
 ^^^^^^
 
 :Purpose:
+
     Compute stresses and strains in a quadrilateral element in plane strain or plane stress.
 
     .. only:: html
@@ -19,12 +20,14 @@ planqs
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         [es,et]=planqs(ex,ey,ep,D,ed)
         [es,et]=planqs(ex,ey,ep,D,ed,eq)
 
 :Description:
+
     ``planqs`` computes the stresses ``es`` and the strains ``et`` in a quadrilateral element in plane strain or plane stress.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ep}`, :math:`\mathbf{D}` and :math:`\mathbf{eq}` are defined in ``planqe``.
@@ -50,6 +53,7 @@ planqs
     Note that for plane stress :math:`\varepsilon_{zz} \neq 0`, and for plane strain :math:`\sigma_{zz} \neq 0`.
 
 :Theory:
+
     By assembling triangular elements as described in ``planqe`` a system of equations containing 10 degrees of freedom is obtained. From this system of equations the two unknown displacements at the center of the element are computed.
     Then according to the description in ``plants`` the strain and stress components in each of the four triangular elements are produced.
     Finally the quadrilateral element strains and stresses are computed as area weighted mean values from the values of the four triangular elements.

@@ -17,6 +17,7 @@ elprinc2
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Draw element principal stresses as arrows for two dimensional elements.
 
 
@@ -29,6 +30,7 @@ elprinc2
         elprinc2(Ex, Ey, Es, plotpar, sfac)
 
 :Description:
+
     :code:`elprinc2` displays element principal stresses for a number of elements of the same type. The principal stresses are displayed as arrows at the element centroids. Note that only the principal stresses are displayed. To display the element mesh, use :code:`eldraw2`.
 
     Input variables are the coordinate matrices :code:`Ex` and :code:`Ey`, and the element stresses matrix :code:`Es` defined in :code:`plants` or :code:`planqs`.
@@ -69,4 +71,5 @@ elprinc2
     The scale factor :code:`sfac` is a scalar that values are multiplied with to get a suitable arrow size in relation to the element size. The scale factor is set automatically if it is omitted in the input list.
 
 :Limitations:
+
     Supported elements are triangular 3 node and quadrilateral 4 node elements.

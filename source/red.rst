@@ -18,19 +18,19 @@ red
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        B = red(A, b)
-        [B, b] = red(A, b)
+            B = red(A, b)
+            [B, b] = red(A, b)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        B = cfc.red(A, b)
-        B, b = cfc.red(A, b)
+            B = cfc.red(A, b)
+            B, b = cfc.red(A, b)
 
 :Description:
 

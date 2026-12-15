@@ -28,7 +28,8 @@ RULES = {
     "P2": "index directive missing or not in single:/pair: form",
     "P3": "title underline length differs from title",
     "P4": "field order or required field (Purpose, Syntax, Description[, Theory])",
-    "P5": "field body not 'blank line + 4-space indent'",
+    "P5": "field body not 'blank line + 4-space indent', or content left outside its field",
+    "P7": "non-standard field name (e.g. :Example Code:)",
     "P6": "Purpose does not end with a period",
     "C1": "'.. code::' instead of '.. code-block::'",
     "C2": "code block without a language",
@@ -37,7 +38,7 @@ RULES = {
     "R1": ":func: role (resolves to nothing; use :ref:)",
     "T1": "terminology (see style.md section 9)",
 }
-ORDER = ["Purpose", "Syntax", "Description", "Theory", "Example", "Examples", "Note", "See also"]
+ORDER = ["Purpose", "Syntax", "Description", "Theory", "Limitations", "Example", "Examples", "Figures", "Note", "See also"]
 GROUP_PAGES = {"index", "introduction", "examples", "element_functions", "system_functions",
                "statements", "matrix_functions", "general_purpose_python", "general_purpose_matlab"}
 TERMS = [  # (pattern, preferred form); [decide] items included, filter with -r/--allow as needed
@@ -100,10 +101,12 @@ for p in sorted(Path(args.src).glob("*.rst")):
     # P4/P5/P6: fields (top-level ones only for order; all for layout)
     seen = []
     for i, l in enumerate(lines):
-        m = re.match(r"^(\s*):(Purpose|Syntax|Description|Theory|Examples?|Note|See also):(.*)$", l)
+        m = re.match(r"^(\s*):(Purpose|Syntax|Description|Theory|Limitations|Examples?|Example Code|Figures|Note|See also):(.*)$", l)
         if not m:
             continue
         ind, field, rest = len(m.group(1)), m.group(2), m.group(3).strip()
+        if field == "Example Code":
+            hit("P7", rel, i + 1, ":Example Code: -> :Example:")
         if ind == 0 and field not in seen:
             seen.append(field)
         nxt = next((k for k in range(i + 1, len(lines)) if lines[k].strip()), None)
@@ -115,6 +118,17 @@ for p in sorted(Path(args.src).glob("*.rst")):
                 hit("P5", rel, i + 1, f":{field}: body not indented")
             elif nxt == i + 1 or body_ind - ind != 4:
                 hit("P5", rel, i + 1, f":{field}: {'no blank line' if nxt == i + 1 else ''} indent {body_ind - ind}".replace("  ", " "))
+        # content back at the field's own indentation that is not a new field, heading,
+        # label or index ends the field list: it renders outside the field
+        if nxt is not None and not rest and len(lines[nxt]) - len(lines[nxt].lstrip()) > ind:
+            end = next((k for k in range(nxt, len(lines)) if lines[k].strip()
+                        and len(lines[k]) - len(lines[k].lstrip()) <= ind), None)
+            if end is not None and len(lines[end]) - len(lines[end].lstrip()) == ind \
+                    and not re.match(r"^\s*(:[A-Z][\w ]*:|\.\. _[^:]+:|\.\. index::|\.\.\s*$|\.\. [^\w]"
+                                     r"|\.\. (?i:note|warning|tip|important|admonition)::)", lines[end]) \
+                    and not (end + 1 < len(lines) and re.fullmatch(r"\s*([=\-^~*#\"'])\1*", lines[end + 1])
+                             and len(lines[end + 1].strip()) >= len(lines[end].strip())):
+                hit("P5", rel, end + 1, f"content after :{field}: is outside the field: {lines[end].strip()[:40]}")
         if field == "Purpose" and (rest or nxt is not None):
             # first paragraph of the purpose
             para = [rest] if rest else []

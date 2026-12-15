@@ -6,14 +6,17 @@ soli8f
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute internal element force vector in an 8 node isoparametric solid element.
 
 :Syntax:
+
     .. code:: matlab
 
         ef = soli8f(ex, ey, ez, ep, es)
 
 :Description:
+
     ``soli8f`` computes the internal element forces :math:`\mathrm{ef}` in an 8 node isoparametric solid element.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, :math:`\mathbf{ez}` and :math:`\mathbf{ep}` are defined in ``soli8e``, and the input variable :math:`\mathbf{es}` is defined in ``soli8s``.
@@ -27,6 +30,7 @@ soli8f
     contains the components of the internal force vector.
 
 :Theory:
+
     The internal force vector is computed according to
 
     .. math::

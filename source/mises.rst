@@ -18,6 +18,7 @@ mises
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute stresses and plastic strains for an elasto-plastic isotropic hardening von Mises material.
 
 :Syntax:
@@ -27,6 +28,7 @@ mises
         [es, deps, st] = mises(ptype, mp, est, st)
 
 :Description:
+
     The :code:`mises` function computes updated stresses, :code:`es`, plastic strain increments :code:`deps`, and state variables :code:`st` for an elasto-plastic isotropic hardening von Mises material.
 
     The input variable :code:`ptype` defines the type of analysis, see also :code:`hooke`. The vector :code:`mp` contains the material constants
@@ -46,6 +48,7 @@ mises
     If :code:`es` and :code:`st` contain more than one row, then every row will be treated by the command.
 
 :Note:
+
     It is not necessary to check whether the material behaviour is elastic or elasto-plastic; this test is performed by the function. The computation is based on an Euler-Backward method, i.e., the radial return method.
 
     Only the cases :code:`ptype = 2, 3, 4` are implemented.

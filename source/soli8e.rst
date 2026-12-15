@@ -17,6 +17,7 @@ soli8e
 ^^^^^^
 
 :Purpose:
+
     Compute element matrices for an 8 node isoparametric solid element.
 
     .. only:: html
@@ -32,12 +33,14 @@ soli8e
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         Ke = soli8e(ex, ey, ez, ep, D)
         [Ke, fe] = soli8e(ex, ey, ez, ep, D, eq)
 
 :Description:
+
     ``soli8e`` provides an element stiffness matrix ``Ke`` and an element
     load vector ``fe`` for an 8 node isoparametric solid element.
 
@@ -104,6 +107,7 @@ soli8e
     containing loads per unit volume, :math:`b_x`, :math:`b_y`, and :math:`b_z`, is then given.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the
     element load vector :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``,
     respectively, are computed according to

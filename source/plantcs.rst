@@ -6,6 +6,7 @@ plantcs
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute stresses and strains in a Turner-Clough element in plane strain or plane stress.
 
     .. only:: html
@@ -21,11 +22,13 @@ plantcs
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         [es, et] = plantcs(ex, ey, ep, ed)
 
 :Description:
+
     ``plantcs`` computes the stresses ``es`` and the strains ``et`` in a rectangular Turner-Clough element in plane strain or plane stress. The stress and strain components are computed at the center of the element.
 
     The input variables :math:`\mathbf{ex}`, :math:`\mathbf{ey}`, and :math:`\mathbf{ep}` are defined in ``plantce``. The vector :math:`\mathbf{ed}` contains the nodal displacements :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
@@ -47,6 +50,7 @@ plantcs
     contain the stress and strain components. The size of ``es`` and ``et`` follows the size of ``D``. Note that for plane stress :math:`\varepsilon_{zz} \neq 0`, and for plane strain :math:`\sigma_{zz} \neq 0`.
 
 :Theory:
+
     The strains and stresses are computed according to
 
     .. math::

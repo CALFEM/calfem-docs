@@ -15,6 +15,7 @@ eliso2
 ^^^^^^
 
 :Purpose:
+
     Display element iso lines for two dimensional elements.
 
 :Syntax:
@@ -34,6 +35,7 @@ eliso2
             cfv.eliso2(Ex, Ey, Ed, isov, plotpar)
 
 :Description:
+
     :code:`eliso2` displays element iso lines for a number of elements of the same type.
     Note that only the iso lines are displayed. To display the element mesh, use :code:`eldraw2`.
 
@@ -92,4 +94,5 @@ eliso2
     Default is solid, black lines and no iso values printed.
 
 :Limitations:
+
     Supported elements are triangular 3 node and quadrilateral 4 node elements.

@@ -10,25 +10,25 @@ Compute the dynamic solution to a set of uncoupled second-order differential equ
 
 :Syntax:
 
-   .. code:: matlab
+    .. code:: matlab
 
-      X = dyna2(w2, xi, f, g, dt)
+       X = dyna2(w2, xi, f, g, dt)
 
 :Description:
 
-   ``dyna2`` computes the solution to the set
+    ``dyna2`` computes the solution to the set
 
-   .. math::
+    .. math::
 
-      \ddot{x}_i + 2 \xi_i \omega_i \dot{x}_i + \omega^{2}_i x_i = f_i g(t), \qquad i=1,\ldots,m
+       \ddot{x}_i + 2 \xi_i \omega_i \dot{x}_i + \omega^{2}_i x_i = f_i g(t), \qquad i=1,\ldots,m
 
-   of differential equations, where :math:`g(t)` is a piecewise linear time function.
+    of differential equations, where :math:`g(t)` is a piecewise linear time function.
 
-   The vectors ``w2``, ``xi``, and ``f`` contain the squared circular frequencies :math:`\omega_i^2`, the damping ratios :math:`\xi_i`, and the applied forces :math:`f_i`, respectively.
+    The vectors ``w2``, ``xi``, and ``f`` contain the squared circular frequencies :math:`\omega_i^2`, the damping ratios :math:`\xi_i`, and the applied forces :math:`f_i`, respectively.
 
-   The vector ``g`` defines the load function in terms of straight line segments between equally spaced points in time. This function may have been formed by the command ``gfunc``.
+    The vector ``g`` defines the load function in terms of straight line segments between equally spaced points in time. This function may have been formed by the command ``gfunc``.
 
-   The dynamic solution is computed at equal time increments defined by ``dt``. Including the initial zero vector as the first column vector, the result is stored in the :math:`m \times n` matrix ``X``, where :math:`n-1` is the number of time steps.
+    The dynamic solution is computed at equal time increments defined by ``dt``. Including the initial zero vector as the first column vector, the result is stored in the :math:`m \times n` matrix ``X``, where :math:`n-1` is the number of time steps.
 
 .. note::
 
@@ -36,4 +36,4 @@ Compute the dynamic solution to a set of uncoupled second-order differential equ
 
 :See also:
 
-   :ref:`gfunc`
+    :ref:`gfunc`

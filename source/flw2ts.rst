@@ -15,14 +15,17 @@ flw2ts
 ^^^^^^
 
 :Purpose:
+
     Compute heat flux and temperature gradients in a triangular heat flow element.
 
 :Syntax:
+
     .. code:: matlab
 
         [es, et] = flw2ts(ex, ey, D, ed)
 
 :Description:
+
     ``flw2ts`` computes the heat flux vector ``es`` and the temperature gradient ``et`` (or corresponding quantities) in a triangular heat flow element.
 
     The input variables ``ex``, ``ey`` and the matrix ``D`` are defined in ``flw2te``. The vector ``ed`` contains the nodal temperatures :math:`\mathbf{a}^e` of the element and is obtained by the function ``extract`` as
@@ -46,6 +49,7 @@ flw2ts
     contain the components of the heat flux and the temperature gradient computed in the directions of the coordinate axis.
 
 :Theory:
+
     The temperature gradient and the heat flux are computed according to
 
     .. math::

@@ -17,6 +17,7 @@ soli8s
 ^^^^^^
 
 :Purpose:
+
     Compute stresses and strains in an 8 node isoparametric solid element.
 
     .. only:: html
@@ -32,11 +33,13 @@ soli8s
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         [es,et,eci]=soli8s(ex,ey,ez,ep,D,ed)
 
 :Description:
+
     ``soli8s`` computes stresses ``es`` and the strains ``et``
     in an 8 node isoparametric solid element.
 
@@ -84,6 +87,7 @@ soli8s
     used within the element, cf. ``soli8e``.
 
 :Theory:
+
     The strains and stresses are computed according to
 
     .. math::

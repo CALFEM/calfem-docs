@@ -46,17 +46,17 @@ extract_ed
 
 :Syntax:
 
-.. only:: matlab
+    .. only:: matlab
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        ed = extract_ed(edof, a)
+            ed = extract_ed(edof, a)
 
-.. only:: python
+    .. only:: python
 
-    .. code-block:: python
+        .. code-block:: python
 
-        ed = cfc.extract_ed(edof, a)
+            ed = cfc.extract_ed(edof, a)
 
 :Description:
 

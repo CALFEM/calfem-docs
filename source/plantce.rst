@@ -6,6 +6,7 @@ plantce
 .. include:: _snippets/matlab_only.rst
 
 :Purpose:
+
     Compute element matrices for a rectangular (Turner-Clough)
     element in plane strain or plane stress.
 
@@ -22,12 +23,14 @@ plantce
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         Ke = plantce(ex, ey, ep)
         [Ke, fe] = plantce(ex, ey, ep, eq)
 
 :Description:
+
     ``plantce`` provides an element stiffness matrix ``Ke`` and an element
     load vector ``fe`` for a rectangular (Turner-Clough) element in plane strain
     or plane stress. This element can only be used if the material is isotropic and
@@ -61,6 +64,7 @@ plantce
     containing loads per unit volume, :math:`b_x` and :math:`b_y`, is then given.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the
     element load vector :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``,
     respectively, are computed according to

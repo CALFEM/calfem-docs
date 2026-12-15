@@ -63,9 +63,9 @@ bar2e
   This includes `_ml` example pages (`.. _exs_bar2_ml:`). `.. only::` hides content but not labels, so a label shared by the Python and MATLAB twins would be registered twice, and a reference could resolve to the hidden page.
 * ✓ **Index:** `.. index::` with `single:` / `pair:` entries (70 pages). Rewrite the 27 comma-list indexes in that form.
 * ✓ **Title:** the function name, underlined with `^`, with the underline exactly as long as the title (5 mismatches today). Group pages use `=`, and chapters use `*` above and below the title.
-* ✓ **Field order:** `Purpose › Syntax › Description › Theory › Example › Note › See also`. Purpose, Syntax and Description are required on function pages. Theory is required on element (`*e`, `*s`, `*f`) and material pages.
+* ✓ **Field order:** `Purpose › Syntax › Description › Theory › Limitations › Example(s) › Figures › Note › See also`. `Examples` (plural) is for pages showing several examples of one function. No other field names (`:Example Code:` → `:Example:`). Purpose, Syntax and Description are required on function pages. Theory is required on element (`*e`, `*s`, `*f`) and material pages.
 * ✓ **Field layout:** the field name on its own line, then a blank line, then the body indented 4 spaces (387 uses, against 259 without the blank line).
-  A body at column 0 ends the field list. In the output the following fields lose their formatting (52 cases in 9 files, e.g. `solveq`, `assem`, `eigen`).
+  A body at column 0, or content after the body that returns to column 0, ends the field list. In the output the following fields lose their formatting (52 cases in 9 files, e.g. `solveq`, `assem`, `eigen`).
 * **Python-only or MATLAB-only pages** include `_snippets/matlab_only.rst` directly under the title.
 
 ## 3. Purpose
@@ -86,9 +86,7 @@ bar2e
 
 * ✓ Always `.. code-block:: <language>` (now 389 uses), never `.. code::` (now 79).
 * ✓ Always give a language: `matlab`, `python`, or `none` for program output and plain text.
-* Examples (decided 2026-12-15):
-  * Python: script-style `code-block:: python` blocks, each followed by its printed output in a `code-block:: none` block. This is what most Python examples do. `exd_beam2_m` uses doctest `>>>` style instead; convert it.
-  * MATLAB: console transcript in `code-block:: matlab`, with `>>` prompts and the output inline, as in the existing `_ml` examples. Keep that.
+* Examples (decided 2026-12-15): keep each example's current style. The MATLAB `_ml` examples are `>>` console transcripts. The Python examples are either script blocks followed by `code-block:: none` output, or doctest `>>>` sessions (`exd_beam2_*`).
 
 ## 6. Inline markup
 

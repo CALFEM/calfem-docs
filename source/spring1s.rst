@@ -13,6 +13,7 @@ spring1s
 ^^^^^^^^
 
 :Purpose:
+
     Compute spring force in a spring element.
 
     .. only:: html
@@ -42,6 +43,7 @@ spring1s
             es = cfc.spring1s(ep, ed)
 
 :Description:
+
     :code:`spring1s` computes the spring force in the spring element :code:`spring1e`.
 
     The input variable :code:`ep` is defined in :code:`spring1e` and the

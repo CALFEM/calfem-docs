@@ -130,9 +130,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: text
+        .. code-block:: text
 
-        [ ] ( ) = ' . , ;
+            [ ] ( ) = ' . , ;
 
     :Description:
 
@@ -215,9 +215,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        [ ] ( ) = ' , ;
+            [ ] ( ) = ' , ;
 
     :Description:
 
@@ -492,12 +492,12 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        A + B
-        A - B
-        A * B
-        A/s
+            A + B
+            A - B
+            A * B
+            A/s
 
     :Description:
 
@@ -540,14 +540,14 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        A + B
-        A - B
-        A * B    # element-wise multiplication
-        A @ B    # matrix multiplication
-        A / s    # element-wise division
-        A // s   # floor division
+            A + B
+            A - B
+            A * B    # element-wise multiplication
+            A @ B    # matrix multiplication
+            A / s    # element-wise division
+            A // s   # floor division
 
     :Description:
 
@@ -589,9 +589,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        B = abs(A)
+            B = abs(A)
 
     :Description:
 
@@ -642,9 +642,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        B = np.abs(A)
+            B = np.abs(A)
 
     :Description:
 
@@ -694,9 +694,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        a = det(A)
+            a = det(A)
 
     :Description:
 
@@ -719,9 +719,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        a = np.linalg.det(A)
+            a = np.linalg.det(A)
 
     :Description:
 
@@ -743,10 +743,10 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        M = diag(v)
-        v = diag(M)
+            M = diag(v)
+            v = diag(M)
 
     :Description:
 
@@ -771,10 +771,10 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        M = np.diag(v)
-        v = np.diag(M)
+            M = np.diag(v)
+            v = np.diag(M)
 
     :Description:
 
@@ -798,9 +798,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        A = full(S)
+            A = full(S)
 
     :Description:
 
@@ -823,10 +823,10 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        A = S.toarray()    # Convert to NumPy array
-        A = S.todense()    # Convert to matrix (deprecated)
+            A = S.toarray()    # Convert to NumPy array
+            A = S.todense()    # Convert to matrix (deprecated)
 
     :Description:
 
@@ -850,9 +850,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        B = inv(A)
+            B = inv(A)
 
     :Description:
 
@@ -875,9 +875,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        B = np.linalg.inv(A)
+            B = np.linalg.inv(A)
 
     :Description:
 
@@ -899,9 +899,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        n = length(x)
+            n = length(x)
 
     :Description:
 
@@ -924,11 +924,11 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        n = len(x)        # For 1D arrays
-        n = np.size(x)    # Total number of elements
-        n = x.size        # Total number of elements
+            n = len(x)        # For 1D arrays
+            n = np.size(x)    # Total number of elements
+            n = x.size        # Total number of elements
 
     :Description:
 
@@ -952,9 +952,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        b = max(A)
+            b = max(A)
 
     :Description:
 
@@ -1006,11 +1006,11 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        b = np.max(A)           # Maximum of entire array
-        b = np.max(A, axis=0)   # Maximum along columns
-        b = np.max(A, axis=1)   # Maximum along rows
+            b = np.max(A)           # Maximum of entire array
+            b = np.max(A, axis=0)   # Maximum along columns
+            b = np.max(A, axis=1)   # Maximum along rows
 
     :Description:
 
@@ -1061,9 +1061,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        b = min(A)
+            b = min(A)
 
     :Description:
 
@@ -1115,11 +1115,11 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        b = np.min(A)           # Minimum of entire array
-        b = np.min(A, axis=0)   # Minimum along columns
-        b = np.min(A, axis=1)   # Minimum along rows
+            b = np.min(A)           # Minimum of entire array
+            b = np.min(A, axis=0)   # Minimum along columns
+            b = np.min(A, axis=1)   # Minimum along rows
 
     :Description:
 
@@ -1170,9 +1170,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        A = ones(m,n)
+            A = ones(m,n)
 
     :Description:
 
@@ -1195,10 +1195,10 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        A = np.ones((m, n))
-        A = np.ones(shape)
+            A = np.ones((m, n))
+            A = np.ones(shape)
 
     :Description:
 
@@ -1223,10 +1223,10 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        d = size(A)
-        [m,n] = size(A)
+            d = size(A)
+            [m,n] = size(A)
 
     :Description:
 
@@ -1251,11 +1251,11 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        d = np.shape(A)
-        d = A.shape
-        m, n = A.shape
+            d = np.shape(A)
+            d = A.shape
+            m, n = A.shape
 
     :Description:
 
@@ -1279,10 +1279,10 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        S = sparse(A)
-        S = sparse(m,n)
+            S = sparse(A)
+            S = sparse(m,n)
 
     :Description:
 
@@ -1307,12 +1307,12 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        import scipy.sparse as sp
-        S = sp.csr_matrix(A)        # Convert dense to sparse (CSR format)
-        S = sp.coo_matrix(A)        # Convert to COO format
-        S = sp.csr_matrix((m, n))   # Create sparse zero matrix
+            import scipy.sparse as sp
+            S = sp.csr_matrix(A)        # Convert dense to sparse (CSR format)
+            S = sp.coo_matrix(A)        # Convert to COO format
+            S = sp.csr_matrix((m, n))   # Create sparse zero matrix
 
     :Description:
 
@@ -1338,9 +1338,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        spy(S)
+            spy(S)
 
     :Description:
 
@@ -1363,11 +1363,11 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        import matplotlib.pyplot as plt
-        plt.spy(S)
-        plt.show()
+            import matplotlib.pyplot as plt
+            plt.spy(S)
+            plt.show()
 
     :Description:
 
@@ -1391,9 +1391,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        B = sqrt(A)
+            B = sqrt(A)
 
     :Description:
 
@@ -1416,9 +1416,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        B = np.sqrt(A)
+            B = np.sqrt(A)
 
     :Description:
 
@@ -1440,9 +1440,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        b = sum(A)
+            b = sum(A)
 
     :Description:
 
@@ -1469,11 +1469,11 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        b = np.sum(A)           # Sum of all elements
-        b = np.sum(A, axis=0)   # Sum along columns
-        b = np.sum(A, axis=1)   # Sum along rows
+            b = np.sum(A)           # Sum of all elements
+            b = np.sum(A, axis=0)   # Sum along columns
+            b = np.sum(A, axis=1)   # Sum along rows
 
     :Description:
 
@@ -1500,9 +1500,9 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: matlab
+        .. code-block:: matlab
 
-        A = zeros(m,n)
+            A = zeros(m,n)
 
     :Description:
 
@@ -1525,10 +1525,10 @@ The following functions are described in this chapter:
 
     :Syntax:
 
-    .. code-block:: python
+        .. code-block:: python
 
-        A = np.zeros((m, n))
-        A = np.zeros(shape)
+            A = np.zeros((m, n))
+            A = np.zeros(shape)
 
     :Description:
 

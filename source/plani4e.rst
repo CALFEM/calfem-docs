@@ -17,6 +17,7 @@ plani4e
 ^^^^^^^
 
 :Purpose:
+
     Compute element matrices for a 4 node isoparametric element in plane strain or plane stress.
 
     .. only:: html
@@ -32,12 +33,14 @@ plani4e
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         Ke = plani4e(ex, ey, ep, D)
         [Ke, fe] = plani4e(ex, ey, ep, D, eq)
 
 :Description:
+
     ``plani4e`` provides an element stiffness matrix ``Ke`` and an element load vector ``fe`` for a 4 node isoparametric element in plane strain or plane stress.
 
     The element nodal coordinates :math:`x_1, y_1, x_2, \ldots` are supplied to the function by :math:`\mathbf{ex}` and :math:`\mathbf{ey}`. The type of analysis :math:`ptype`, the element thickness :math:`t`, and the number of Gauss points :math:`n` are supplied by :math:`\mathbf{ep}`:
@@ -97,6 +100,7 @@ plani4e
     containing loads per unit volume, :math:`b_x` and :math:`b_y`, is then given.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the element load vector :math:`\mathbf{f}_l^e`, stored in ``Ke`` and ``fe``, respectively, are computed according to
 
     .. math::

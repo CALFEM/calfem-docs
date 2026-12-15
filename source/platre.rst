@@ -4,6 +4,7 @@ platre
 ^^^^^^
 
 :Purpose:
+
     Compute element stiffness matrix for a rectangular plate element.
 
     .. only:: html
@@ -19,12 +20,14 @@ platre
             :width: 70%
 
 :Syntax:
+
     .. code:: matlab
 
         Ke = platre(ex, ey, ep, D)
         [Ke, fe] = platre(ex, ey, ep, D, eq)
 
 :Description:
+
     ``platre`` provides an element stiffness matrix :math:`Ke`, and an element load
     vector :math:`fe`, for a rectangular plate element. This element can only be used if the element edges are parallel
     to the coordinate axes.
@@ -62,6 +65,7 @@ platre
     then contains the load :math:`q_z` per unit area in the :math:`z`-direction.
 
 :Theory:
+
     The element stiffness matrix :math:`\mathbf{K}^e` and the
     element load vector :math:`\mathbf{f}_l^e`, stored in :math:`Ke` and :math:`fe`
     respectively, are computed according to

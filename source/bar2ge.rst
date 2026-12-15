@@ -16,6 +16,7 @@ bar2ge
 ^^^^^^
 
 :Purpose:
+
     Compute element stiffness matrix for a two dimensional bar element with geometric nonlinearity.
 
     .. only:: html
@@ -45,6 +46,7 @@ bar2ge
             Ke = cfc.bar2ge(ex, ey, ep, Qx)
 
 :Description:
+
     :code:`bar2ge` provides the global element stiffness matrix :math:`{\mathbf{K}}^e` for a two dimensional bar element with geometric nonlinearity.
 
     The input variables
@@ -66,6 +68,7 @@ bar2ge
     contains the value of the axial force, which is positive in tension.
 
 :Theory:
+
     The global element stiffness matrix :math:`\mathbf{K}^e`, stored in :code:`Ke`,
     is computed according to
 

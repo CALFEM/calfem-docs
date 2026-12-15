@@ -15,6 +15,7 @@ secforce2
 ^^^^^^^^^
 
 :Purpose:
+
     Draw the section force diagrams of a two dimensional bar or beam element in its global position.
 
 :Syntax:
@@ -38,6 +39,7 @@ secforce2
             sfac = cfv.secforce2(ex, ey, es, plotpar)
 
 :Description:
+
     The input variables :code:`ex` and :code:`ey` are defined in :code:`bar2e` or :code:`beam2e`. The input variable
 
     :code:`es`:math:`= \begin{bmatrix} S_1 \\ S_2 \\ \vdots \\ S_n \end{bmatrix}`
