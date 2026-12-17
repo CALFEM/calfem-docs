@@ -331,8 +331,8 @@ This will produce the following output:
 
 .. code-block:: text
 
-Element markers: [100]
-Dofs defined by the hole: [np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13), np.int64(14), np.int64(15), np.int64(16), np.int64(121), np.int64(122), np.int64(123), np.int64(124), np.int64(125), np.int64(126), np.int64(127), np.int64(128), np.int64(129), np.int64(130), np.int64(131), np.int64(132), np.int64(133), np.int64(134), np.int64(135), np.int64(136), np.int64(137), np.int64(138), np.int64(139), np.int64(140), np.int64(141), np.int64(142), np.int64(143), np.int64(144), np.int64(145), np.int64(146), np.int64(147), np.int64(148), np.int64(149), np.int64(150), np.int64(151), np.int64(152)]
+    Element markers: [100]
+    Dofs defined by the hole: [9, 10, 11, 12, 13, 14, 15, 16, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152]
 
 Function reference
 ------------------
@@ -342,16 +342,32 @@ The following pages summarize selected mesh-related CALFEM functions.
 calfem.geometry
 ~~~~~~~~~~~~~~~
 
+.. list-table::
+    :widths: 20 120
+    :header-rows: 0
+
+    * - ``geometry``
+      - Create an empty geometry object (points, curves and surfaces)
+
 .. toctree::
-   :maxdepth: 1
+   :hidden:
 
    mesh_api/calfem_geometry_function_geometry
 
 calfem.mesh
 ~~~~~~~~~~~
 
+.. list-table::
+    :widths: 20 120
+    :header-rows: 0
+
+    * - ``create_mesh``
+      - Create a mesh for a geometry using GMSH
+    * - ``trimesh2d``
+      - Triangulate a polygon, optionally with holes, using Triangle
+
 .. toctree::
-   :maxdepth: 1
+   :hidden:
 
    mesh_api/calfem_mesh_function_create_mesh
    mesh_api/calfem_mesh_function_trimesh2d
@@ -359,8 +375,31 @@ calfem.mesh
 calfem.utils
 ~~~~~~~~~~~~
 
+.. list-table::
+    :widths: 20 120
+    :header-rows: 0
+
+    * - ``apply_bc``
+      - Prescribe a value at the boundary DOFs with a given marker (2D)
+    * - ``apply_bc_3d``
+      - Prescribe a value at the boundary DOFs with a given marker (3D)
+    * - ``apply_bc_node``
+      - Prescribe a value at the DOFs of a node
+    * - ``apply_force_node``
+      - Apply a force at a node
+    * - ``apply_force``
+      - Add a force to each boundary DOF with a given marker (2D)
+    * - ``apply_traction_linear_element``
+      - Apply a traction on the part of the boundary with a given marker
+    * - ``apply_force_3d``
+      - Add a force to each boundary DOF with a given marker (3D)
+    * - ``apply_force_total``
+      - Distribute a total force over the boundary DOFs with a given marker (2D)
+    * - ``apply_force_total_3d``
+      - Distribute a total force over the boundary DOFs with a given marker (3D)
+
 .. toctree::
-   :maxdepth: 1
+   :hidden:
 
    mesh_api/calfem_utils_function_apply_bc
    mesh_api/calfem_utils_function_apply_bc_3d
@@ -375,8 +414,33 @@ calfem.utils
 calfem.vis_mpl
 ~~~~~~~~~~~~~~
 
+.. list-table::
+    :widths: 20 120
+    :header-rows: 0
+
+    * - ``draw_mesh``
+      - Draw the mesh given by coords and edof
+    * - ``draw_elements``
+      - Draw elements given by their coordinates ex and ey
+    * - ``draw_node_circles``
+      - Draw markers at the element nodes given by ex and ey
+    * - ``draw_element_values``
+      - Draw scalar element values on the mesh
+    * - ``draw_displacements``
+      - Draw the displaced mesh
+    * - ``draw_ordered_polys``
+      - Draw ordered polygons on the current axes
+    * - ``draw_nodal_values_contourf``
+      - Draw a filled contour plot of nodal values
+    * - ``draw_nodal_values_contour``
+      - Draw a contour plot of nodal values
+    * - ``draw_nodal_values_shaded``
+      - Draw a shaded plot of nodal values
+    * - ``draw_geometry``
+      - Draw the points and curves of a geometry
+
 .. toctree::
-   :maxdepth: 1
+   :hidden:
 
    mesh_api/calfem_vis_mpl_function_draw_mesh
    mesh_api/calfem_vis_mpl_function_draw_elements

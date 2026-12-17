@@ -1,10 +1,11 @@
+.. _apply_bc:
 .. _calfem-utils-function-apply-bc:
 .. index::
    single: apply_bc
    single: calfem.utils.apply_bc
 
-calfem.utils.apply_bc
-^^^^^^^^^^^^^^^^^^^^^
+apply_bc
+^^^^^^^^
 
 :Purpose:
 

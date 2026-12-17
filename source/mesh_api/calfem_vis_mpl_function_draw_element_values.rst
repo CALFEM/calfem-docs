@@ -1,10 +1,11 @@
+.. _draw_element_values:
 .. _calfem-vis-mpl-function-draw-element-values:
 .. index::
    single: draw_element_values
    single: calfem.vis_mpl.draw_element_values
 
-calfem.vis_mpl.draw_element_values
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_element_values
+^^^^^^^^^^^^^^^^^^^
 
 :Purpose:
 

@@ -1,10 +1,11 @@
+.. _create_mesh:
 .. _calfem-mesh-function-create-mesh:
 .. index::
    single: create_mesh
    single: calfem.mesh.create_mesh
 
-calfem.mesh.create_mesh
-^^^^^^^^^^^^^^^^^^^^^^^
+create_mesh
+^^^^^^^^^^^
 
 :Purpose:
 

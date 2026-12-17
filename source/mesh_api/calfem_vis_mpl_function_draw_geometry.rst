@@ -1,10 +1,11 @@
+.. _draw_geometry:
 .. _calfem-vis-mpl-function-draw-geometry:
 .. index::
    single: draw_geometry
    single: calfem.vis_mpl.draw_geometry
 
-calfem.vis_mpl.draw_geometry
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_geometry
+^^^^^^^^^^^^^
 
 :Purpose:
 

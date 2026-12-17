@@ -1,10 +1,11 @@
+.. _draw_nodal_values_shaded:
 .. _calfem-vis-mpl-function-draw-nodal-values-shaded:
 .. index::
    single: draw_nodal_values_shaded
    single: calfem.vis_mpl.draw_nodal_values_shaded
 
-calfem.vis_mpl.draw_nodal_values_shaded
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_nodal_values_shaded
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 :Purpose:
 

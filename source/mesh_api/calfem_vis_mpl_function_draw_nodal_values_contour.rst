@@ -1,10 +1,11 @@
+.. _draw_nodal_values_contour:
 .. _calfem-vis-mpl-function-draw-nodal-values-contour:
 .. index::
    single: draw_nodal_values_contour
    single: calfem.vis_mpl.draw_nodal_values_contour
 
-calfem.vis_mpl.draw_nodal_values_contour
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_nodal_values_contour
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 :Purpose:
 

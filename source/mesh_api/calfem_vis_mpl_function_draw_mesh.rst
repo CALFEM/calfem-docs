@@ -1,10 +1,11 @@
+.. _draw_mesh:
 .. _calfem-vis-mpl-function-draw-mesh:
 .. index::
    single: draw_mesh
    single: calfem.vis_mpl.draw_mesh
 
-calfem.vis_mpl.draw_mesh
-^^^^^^^^^^^^^^^^^^^^^^^^
+draw_mesh
+^^^^^^^^^
 
 :Purpose:
 

@@ -1,10 +1,11 @@
+.. _apply_force_total_3d:
 .. _calfem-utils-function-apply-force-total-3d:
 .. index::
    single: apply_force_total_3d
    single: calfem.utils.apply_force_total_3d
 
-calfem.utils.apply_force_total_3d
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apply_force_total_3d
+^^^^^^^^^^^^^^^^^^^^
 
 :Purpose:
 

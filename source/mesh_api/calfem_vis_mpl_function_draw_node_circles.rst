@@ -1,14 +1,15 @@
+.. _draw_node_circles:
 .. _calfem-vis-mpl-function-draw-node-circles:
 .. index::
    single: draw_node_circles
    single: calfem.vis_mpl.draw_node_circles
 
-calfem.vis_mpl.draw_node_circles
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_node_circles
+^^^^^^^^^^^^^^^^^
 
 :Purpose:
 
-    Draws wire mesh of model in 2D or 3D. Returns the Mesh object that represents the mesh.
+    Draw markers at the element nodes given by the element coordinates ex and ey.
 
 :Syntax:
 

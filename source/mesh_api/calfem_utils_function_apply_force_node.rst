@@ -1,10 +1,11 @@
+.. _apply_force_node:
 .. _calfem-utils-function-apply-force-node:
 .. index::
    single: apply_force_node
    single: calfem.utils.apply_force_node
 
-calfem.utils.apply_force_node
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apply_force_node
+^^^^^^^^^^^^^^^^
 
 :Purpose:
 

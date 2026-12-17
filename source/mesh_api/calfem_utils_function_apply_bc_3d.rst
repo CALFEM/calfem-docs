@@ -1,10 +1,11 @@
+.. _apply_bc_3d:
 .. _calfem-utils-function-apply-bc-3d:
 .. index::
    single: apply_bc_3d
    single: calfem.utils.apply_bc_3d
 
-calfem.utils.apply_bc_3d
-^^^^^^^^^^^^^^^^^^^^^^^^
+apply_bc_3d
+^^^^^^^^^^^
 
 :Purpose:
 

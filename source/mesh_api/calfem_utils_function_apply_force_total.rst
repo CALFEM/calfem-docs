@@ -1,10 +1,11 @@
+.. _apply_force_total:
 .. _calfem-utils-function-apply-force-total:
 .. index::
    single: apply_force_total
    single: calfem.utils.apply_force_total
 
-calfem.utils.apply_force_total
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apply_force_total
+^^^^^^^^^^^^^^^^^
 
 :Purpose:
 

@@ -1,14 +1,15 @@
+.. _draw_elements:
 .. _calfem-vis-mpl-function-draw-elements:
 .. index::
    single: draw_elements
    single: calfem.vis_mpl.draw_elements
 
-calfem.vis_mpl.draw_elements
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_elements
+^^^^^^^^^^^^^
 
 :Purpose:
 
-    Draws wire mesh of model in 2D or 3D. Returns the Mesh object that represents the mesh.
+    Draw elements given by their element coordinates ex and ey.
 
 :Syntax:
 

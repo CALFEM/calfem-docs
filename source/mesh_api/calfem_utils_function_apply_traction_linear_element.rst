@@ -1,10 +1,11 @@
+.. _apply_traction_linear_element:
 .. _calfem-utils-function-apply-traction-linear-element:
 .. index::
    single: apply_traction_linear_element
    single: calfem.utils.apply_traction_linear_element
 
-calfem.utils.apply_traction_linear_element
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apply_traction_linear_element
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 :Purpose:
 

@@ -1,10 +1,11 @@
+.. _trimesh2d:
 .. _calfem-mesh-function-trimesh2d:
 .. index::
    single: trimesh2d
    single: calfem.mesh.trimesh2d
 
-calfem.mesh.trimesh2d
-^^^^^^^^^^^^^^^^^^^^^
+trimesh2d
+^^^^^^^^^
 
 :Purpose:
 

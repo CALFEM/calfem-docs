@@ -1,14 +1,15 @@
+.. _draw_displacements:
 .. _calfem-vis-mpl-function-draw-displacements:
 .. index::
    single: draw_displacements
    single: calfem.vis_mpl.draw_displacements
 
-calfem.vis_mpl.draw_displacements
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_displacements
+^^^^^^^^^^^^^^^^^^
 
 :Purpose:
 
-    Draws scalar element values in 2D or 3D. Returns the world object elementsWobject that represents the mesh.
+    Draw the displaced mesh, optionally together with the undisplaced mesh.
 
 :Syntax:
 

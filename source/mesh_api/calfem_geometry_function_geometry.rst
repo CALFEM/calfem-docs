@@ -1,14 +1,15 @@
+.. _geometry:
 .. _calfem-geometry-function-geometry:
 .. index::
    single: geometry
    single: calfem.geometry.geometry
 
-calfem.geometry.geometry
-^^^^^^^^^^^^^^^^^^^^^^^^
+geometry
+^^^^^^^^
 
 :Purpose:
 
-    No purpose text is available in the source docstring.
+    Create an empty geometry object. Points, curves and surfaces are then added with its methods.
 
 :Syntax:
 

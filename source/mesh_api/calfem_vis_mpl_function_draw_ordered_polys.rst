@@ -1,10 +1,11 @@
+.. _draw_ordered_polys:
 .. _calfem-vis-mpl-function-draw-ordered-polys:
 .. index::
    single: draw_ordered_polys
    single: calfem.vis_mpl.draw_ordered_polys
 
-calfem.vis_mpl.draw_ordered_polys
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+draw_ordered_polys
+^^^^^^^^^^^^^^^^^^
 
 :Purpose:
 
