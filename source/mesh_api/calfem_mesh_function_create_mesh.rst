@@ -15,7 +15,11 @@ create_mesh
 
 .. code-block:: python
 
-    cfm.create_mesh(geometry, el_type=2, el_size_factor=1, dofs_per_node=1, gmsh_exec_path=None, clcurv=False, min_size=None, max_size=None, meshing_algorithm=None, additional_options='')
+    cfm.create_mesh(
+        geometry, el_type=2, el_size_factor=1, dofs_per_node=1,
+        gmsh_exec_path=None, clcurv=False, min_size=None,
+        max_size=None, meshing_algorithm=None,
+        additional_options='')
 
 :Description:
 

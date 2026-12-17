@@ -64,7 +64,23 @@ for p in sorted(src.glob("*.rst")):
         continue
     lines = p.read_text(encoding="utf-8").splitlines()
     insyn, lang, ind = False, None, 0
+    pending, start = "", 0  # a call wrapped over several lines
     for i, l in enumerate(lines, 1):
+        if pending:
+            pending += " " + l.strip()
+            if pending.endswith("..."):  # MATLAB continuation
+                pending = pending[:-3].rstrip()
+                continue
+            if pending.count("(") > pending.count(")"):
+                continue
+            l, i = " " * (ind + 4) + re.sub(r"\(\s+", "(", pending), start
+            pending = ""
+        elif lang and insyn and l.strip() and len(l) - len(l.lstrip()) > ind and (
+                l.rstrip().endswith("...") or l.count("(") > l.count(")")):
+            pending, start = l.strip(), i
+            if pending.endswith("..."):
+                pending = pending[:-3].rstrip()
+            continue
         m = re.match(r"^(\s*):(\w[\w ]*):", l)
         if m:
             insyn, lang = m.group(2) == "Syntax", None

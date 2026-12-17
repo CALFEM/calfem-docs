@@ -15,7 +15,10 @@ draw_mesh
 
 .. code-block:: python
 
-    cfv.draw_mesh(coords, edof, dofs_per_node, el_type, title=None, color=(0, 0, 0), face_color=(0.8, 0.8, 0.8), node_color=(0, 0, 0), filled=False, show_nodes=False)
+    cfv.draw_mesh(
+        coords, edof, dofs_per_node, el_type, title=None,
+        color=(0, 0, 0), face_color=(0.8, 0.8, 0.8),
+        node_color=(0, 0, 0), filled=False, show_nodes=False)
 
 :Description:
 

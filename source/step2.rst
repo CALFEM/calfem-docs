@@ -36,13 +36,15 @@ step2
 
             [a, da, d2a] = step2(K, C, M, f, a0, da0, bc, ip)
             [a, da, d2a] = step2(K, C, M, f, a0, da0, bc, ip, times)
-            [a, da, d2a, ahist, dahist, d2ahist] = step2(K, C, M, f, a0, da0, bc, ip, times, dofs)
+            [a, da, d2a, ahist, dahist, d2ahist] = step2( ...
+                K, C, M, f, a0, da0, bc, ip, times, dofs)
 
     .. only:: python
 
         .. code-block:: python
 
-            modelhist, dofhist = cfc.step2(K, C, M, f, a0, da0, bc, ip, times, dofs)
+            modelhist, dofhist = cfc.step2(
+                K, C, M, f, a0, da0, bc, ip, times, dofs)
 
     .. only:: python
 

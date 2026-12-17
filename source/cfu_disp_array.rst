@@ -16,7 +16,8 @@ disp_array
 
     .. code-block:: python
 
-        cfu.disp_array(a, headers=[], fmt=".4e", tablefmt="psql", showindex=False)
+        cfu.disp_array(
+            a, headers=[], fmt=".4e", tablefmt="psql", showindex=False)
 
 
 :Description:

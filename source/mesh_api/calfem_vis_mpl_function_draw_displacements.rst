@@ -15,7 +15,10 @@ draw_displacements
 
 .. code-block:: python
 
-    cfv.draw_displacements(a, coords, edof, dofs_per_node, el_type, draw_undisplaced_mesh=False, magnfac=-1.0, magscale=0.25, title=None, color=(0, 0, 0), node_color=(0, 0, 0))
+    cfv.draw_displacements(
+        a, coords, edof, dofs_per_node, el_type,
+        draw_undisplaced_mesh=False, magnfac=-1.0, magscale=0.25,
+        title=None, color=(0, 0, 0), node_color=(0, 0, 0))
 
 :Description:
 

@@ -15,7 +15,8 @@ apply_traction_linear_element
 
 .. code-block:: python
 
-    cfu.apply_traction_linear_element(boundaryElements, coords, dofs, F, marker, q)
+    cfu.apply_traction_linear_element(
+        boundaryElements, coords, dofs, F, marker, q)
 
 :Description:
 

@@ -15,7 +15,9 @@ draw_nodal_values_shaded
 
 .. code-block:: python
 
-    cfv.draw_nodal_values_shaded(values, coords, edof, title=None, dofs_per_node=None, el_type=None, draw_elements=False)
+    cfv.draw_nodal_values_shaded(
+        values, coords, edof, title=None, dofs_per_node=None,
+        el_type=None, draw_elements=False)
 
 :Description:
 

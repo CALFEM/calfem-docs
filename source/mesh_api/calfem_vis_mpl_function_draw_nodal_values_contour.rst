@@ -15,7 +15,9 @@ draw_nodal_values_contour
 
 .. code-block:: python
 
-    cfv.draw_nodal_values_contour(values, coords, edof, levels=12, title=None, dofs_per_node=None, el_type=None, draw_elements=False)
+    cfv.draw_nodal_values_contour(
+        values, coords, edof, levels=12, title=None,
+        dofs_per_node=None, el_type=None, draw_elements=False)
 
 :Description:
 

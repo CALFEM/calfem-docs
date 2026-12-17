@@ -15,7 +15,8 @@ apply_force_total_3d
 
 .. code-block:: python
 
-    cfu.apply_force_total_3d(boundaryDofs, f, marker, value=0.0, dimension=0)
+    cfu.apply_force_total_3d(
+        boundaryDofs, f, marker, value=0.0, dimension=0)
 
 :Description:
 

@@ -15,7 +15,8 @@ apply_bc_node
 
 .. code-block:: python
 
-    cfu.apply_bc_node(nodeIdx, dofs, bcPrescr, bcVal, value=0.0, dimension=0)
+    cfu.apply_bc_node(
+        nodeIdx, dofs, bcPrescr, bcVal, value=0.0, dimension=0)
 
 :Description:
 

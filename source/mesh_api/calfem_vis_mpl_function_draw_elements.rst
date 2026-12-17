@@ -15,7 +15,11 @@ draw_elements
 
 .. code-block:: python
 
-    cfv.draw_elements(ex, ey, title='', color=(0, 0, 0), face_color=(0.8, 0.8, 0.8), node_color=(0, 0, 0), line_style='solid', filled=False, closed=True, show_nodes=False)
+    cfv.draw_elements(
+        ex, ey, title='', color=(0, 0, 0),
+        face_color=(0.8, 0.8, 0.8), node_color=(0, 0, 0),
+        line_style='solid', filled=False, closed=True,
+        show_nodes=False)
 
 :Description:
 

@@ -15,7 +15,10 @@ trimesh2d
 
 .. code-block:: python
 
-    cfm.trimesh2d(vertices, segments=None, holes=None, maxArea=None, quality=True, dofs_per_node=1, logFilename='tri.log', triangleExecutablePath=None)
+    cfm.trimesh2d(
+        vertices, segments=None, holes=None, maxArea=None,
+        quality=True, dofs_per_node=1, logFilename='tri.log',
+        triangleExecutablePath=None)
 
 :Description:
 

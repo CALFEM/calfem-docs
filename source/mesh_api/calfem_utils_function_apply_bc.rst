@@ -15,7 +15,9 @@ apply_bc
 
 .. code-block:: python
 
-    cfu.apply_bc(boundaryDofs, bcPrescr, bcVal, marker, value=0.0, dimension=0)
+    cfu.apply_bc(
+        boundaryDofs, bcPrescr, bcVal, marker, value=0.0,
+        dimension=0)
 
 :Description:
 

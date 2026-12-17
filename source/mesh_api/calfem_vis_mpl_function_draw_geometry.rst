@@ -15,7 +15,10 @@ draw_geometry
 
 .. code-block:: python
 
-    cfv.draw_geometry(geometry, draw_points=True, label_points=True, label_curves=True, title=None, font_size=11, N=20, rel_margin=0.05, draw_axis=False, axes=None)
+    cfv.draw_geometry(
+        geometry, draw_points=True, label_points=True,
+        label_curves=True, title=None, font_size=11, N=20,
+        rel_margin=0.05, draw_axis=False, axes=None)
 
 :Description:
 

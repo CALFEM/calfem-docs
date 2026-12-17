@@ -15,7 +15,11 @@ draw_element_values
 
 .. code-block:: python
 
-    cfv.draw_element_values(values, coords, edof, dofs_per_node, el_type, displacements=None, draw_elements=True, draw_undisplaced_mesh=False, magnfac=1.0, title=None, color=(0, 0, 0), node_color=(0, 0, 0))
+    cfv.draw_element_values(
+        values, coords, edof, dofs_per_node, el_type,
+        displacements=None, draw_elements=True,
+        draw_undisplaced_mesh=False, magnfac=1.0, title=None,
+        color=(0, 0, 0), node_color=(0, 0, 0))
 
 :Description:
 

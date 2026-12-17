@@ -15,7 +15,9 @@ draw_node_circles
 
 .. code-block:: python
 
-    cfv.draw_node_circles(ex, ey, title='', color=(0, 0, 0), face_color=(0.8, 0.8, 0.8), filled=False, marker_type='o')
+    cfv.draw_node_circles(
+        ex, ey, title='', color=(0, 0, 0),
+        face_color=(0.8, 0.8, 0.8), filled=False, marker_type='o')
 
 :Description:
 
