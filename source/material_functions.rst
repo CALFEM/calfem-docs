@@ -9,14 +9,17 @@ The group of material functions comprises functions for constitutive models. The
     :widths: 20 120
     :header-rows: 0
 
-    * - hooke
+    * - ``hooke``
       - Form linear elastic constitutive matrix
-    * - mises
+    * - ``mises``
       - Compute stresses and plastic strains for isotropic hardening von Mises material
-    * - dmises
+    * - ``dmises``
       - Form elasto-plastic continuum matrix for isotropic hardening von Mises material
 
-.. include:: hooke.rst
-.. include:: mises.rst
-.. include:: dmises.rst
+.. toctree::
+   :hidden:
+
+   hooke
+   mises
+   dmises
 

@@ -53,7 +53,7 @@ def section_of(node):
 
 def scan(manual, root):
     hits = defaultdict(list)
-    for page in sorted(Path(root).glob("*.html")):
+    for page in sorted(Path(root).rglob("*.html")):
         if page.name in ("genindex.html", "search.html", "py-modindex.html"):
             continue
         soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")

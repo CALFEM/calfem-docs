@@ -1,5 +1,5 @@
-Solid elements functions
-========================
+Solid element functions
+=======================
 
 Solid elements are available for two-dimensional analysis in plane stress (panels) and plane strain, and for general three-dimensional analysis. In the two-dimensional case there are a triangular three node element, a quadrilateral four node element, two rectangular four node elements, and quadrilateral isoparametric four and eight node elements. For three-dimensional analysis there is an eight node isoparametric element.
 
@@ -45,35 +45,35 @@ be formed by the functions described in Section :ref:`material_functions`.
     :widths: 20 120
     :header-rows: 0
 
-    * - plante
+    * - ``plante``
       - Compute element matrices for a triangular element
-    * - plants
+    * - ``plants``
       - Compute stresses and strains
-    * - plantf
+    * - ``plantf``
       - Compute internal element forces
-    * - planqe
+    * - ``planqe``
       - Compute element matrices for a quadrilateral element
-    * - planqs
+    * - ``planqs``
       - Compute stresses and strains
-    * - planre
+    * - ``planre``
       - Compute element matrices for a rectangular Melosh element
-    * - planrs
+    * - ``planrs``
       - Compute stresses and strains
-    * - plantce
+    * - ``plantce``
       - Compute element matrices for a rectangular Turner-Clough element
-    * - plantcs
+    * - ``plantcs``
       - Compute stresses and strains
-    * - plani4e
+    * - ``plani4e``
       - Compute element matrices, 4 node isoparametric element
-    * - plani4s
+    * - ``plani4s``
       - Compute stresses and strains
-    * - plani4f
+    * - ``plani4f``
       - Compute internal element forces
-    * - plani8e
+    * - ``plani8e``
       - Compute element matrices, 8 node isoparametric element
-    * - plani8s
+    * - ``plani8s``
       - Compute stresses and strains
-    * - plani8f
+    * - ``plani8f``
       - Compute internal element forces
 
 
@@ -81,36 +81,42 @@ be formed by the functions described in Section :ref:`material_functions`.
     :widths: 20 120
     :header-rows: 0
 
-    * - soli8e
+    * - ``soli8e``
       - Compute element matrices, 8 node isoparametric element
-    * - soli8s
+    * - ``soli8s``
       - Compute stresses and strains
-    * - soli8f
+    * - ``soli8f``
       - Compute internal element forces
 
 
 .. 2D Solid Functions
 .. ------------------
 
-.. include:: plante.rst
-.. include:: plants.rst
-.. include:: plantf.rst
-.. include:: planqe.rst
-.. include:: planqs.rst
-.. include:: planre.rst
-.. include:: planrs.rst
-.. include:: plantce.rst
-.. include:: plantcs.rst
-.. include:: plani4e.rst
-.. include:: plani4s.rst
-.. include:: plani4f.rst
-.. include:: plani8e.rst
-.. include:: plani8s.rst
-.. include:: plani8f.rst
+.. toctree::
+   :hidden:
+
+   plante
+   plants
+   plantf
+   planqe
+   planqs
+   planre
+   planrs
+   plantce
+   plantcs
+   plani4e
+   plani4s
+   plani4f
+   plani8e
+   plani8s
+   plani8f
 
 .. 3D Solid Functions
 .. ------------------
 
-.. include:: soli8e.rst
-.. include:: soli8s.rst
-.. include:: soli8f.rst
+.. toctree::
+   :hidden:
+
+   soli8e
+   soli8s
+   soli8f

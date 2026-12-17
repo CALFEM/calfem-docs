@@ -18,10 +18,13 @@ The element presumes a linear elastic material which can be isotropic or anisotr
     :widths: 20 120
     :header-rows: 0
 
-    * - planre
+    * - ``platre``
       - Compute element matrices
-    * - planrs
+    * - ``platrs``
       - Compute section forces
 
-.. include:: platre.rst
-.. include:: platrs.rst
+.. toctree::
+   :hidden:
+
+   platre
+   platrs

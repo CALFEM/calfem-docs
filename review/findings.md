@@ -437,3 +437,15 @@ Every step passes locally on `develop`.
   examples use step sizes that divide T exactly.
 
 Library findings L1–L3 and the Step 5 library list, and the S6 question about undocumented calfem-python functions, are for the calfem-python maintainers.
+
+---
+
+## Web site (after step 8)
+
+| ID | Sev | Where | Finding | Status |
+|---|---|---|---|---|
+| W1 | M | HTML | Function pages were included into their chapter pages: `element_functions.html` was 512 KB with 68 functions and about 2,160 formulas, search knew only 12 pages and found the chapter, not the function. **Resolution:** chapter and group pages list their pages in a hidden `toctree`, so each function and each group has its own page (134 pages in the Python manual, 108 in the MATLAB manual; a function page is about 20 KB). The overview tables link to the pages (function names as inline code, autolinked); `system_functions` and `graphics_functions` got such tables, generated from the Purpose fields; `utility_functions` and `mesh_functions` show a list of links. The MATLAB build also excludes the pages under its excluded chapters (`_toctree_children` in the confs). The PDF keeps the same chapters and numbering. `api_check.py` reads the toctrees, `parity_check.py` also scans `mesh_api/`. | fixed |
+| W2 | L | HTML | The copy button copied the `>>>` prompts of the interactive examples (5 pages). **Resolution:** `copybutton_prompt_text` strips `>>> ` and `... `; output lines are left out. | fixed |
+| W3 | L | `plate_functions` | The overview table listed `planre`/`planrs` instead of `platre`/`platrs`. | fixed |
+| W4 | L | group titles | "Heat Flow Elements" and "Solid elements functions" differ from the other group titles. **Resolution:** "Heat flow element functions", "Solid element functions". | fixed |
+| W5 | L | `dyna2f` | The Purpose is the same as for `dyna2` ("Compute the dynamic solution to a set of uncoupled second-order differential equations"), so the new overview table shows two identical descriptions. | open |

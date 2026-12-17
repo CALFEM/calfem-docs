@@ -342,40 +342,52 @@ The following pages summarize selected mesh-related CALFEM functions.
 calfem.geometry
 ~~~~~~~~~~~~~~~
 
-.. include:: mesh_api/calfem_geometry_function_geometry.rst
+.. toctree::
+   :maxdepth: 1
+
+   mesh_api/calfem_geometry_function_geometry
 
 calfem.mesh
 ~~~~~~~~~~~
 
-.. include:: mesh_api/calfem_mesh_function_create_mesh.rst
-.. include:: mesh_api/calfem_mesh_function_trimesh2d.rst
+.. toctree::
+   :maxdepth: 1
+
+   mesh_api/calfem_mesh_function_create_mesh
+   mesh_api/calfem_mesh_function_trimesh2d
 
 calfem.utils
 ~~~~~~~~~~~~
 
-.. include:: mesh_api/calfem_utils_function_apply_bc.rst
-.. include:: mesh_api/calfem_utils_function_apply_bc_3d.rst
-.. include:: mesh_api/calfem_utils_function_apply_bc_node.rst
-.. include:: mesh_api/calfem_utils_function_apply_force_node.rst
-.. include:: mesh_api/calfem_utils_function_apply_force.rst
-.. include:: mesh_api/calfem_utils_function_apply_traction_linear_element.rst
-.. include:: mesh_api/calfem_utils_function_apply_force_3d.rst
-.. include:: mesh_api/calfem_utils_function_apply_force_total.rst
-.. include:: mesh_api/calfem_utils_function_apply_force_total_3d.rst
+.. toctree::
+   :maxdepth: 1
+
+   mesh_api/calfem_utils_function_apply_bc
+   mesh_api/calfem_utils_function_apply_bc_3d
+   mesh_api/calfem_utils_function_apply_bc_node
+   mesh_api/calfem_utils_function_apply_force_node
+   mesh_api/calfem_utils_function_apply_force
+   mesh_api/calfem_utils_function_apply_traction_linear_element
+   mesh_api/calfem_utils_function_apply_force_3d
+   mesh_api/calfem_utils_function_apply_force_total
+   mesh_api/calfem_utils_function_apply_force_total_3d
 
 calfem.vis_mpl
 ~~~~~~~~~~~~~~
 
-.. include:: mesh_api/calfem_vis_mpl_function_draw_mesh.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_elements.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_node_circles.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_element_values.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_displacements.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_ordered_polys.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_nodal_values_contourf.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_nodal_values_contour.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_nodal_values_shaded.rst
-.. include:: mesh_api/calfem_vis_mpl_function_draw_geometry.rst
+.. toctree::
+   :maxdepth: 1
+
+   mesh_api/calfem_vis_mpl_function_draw_mesh
+   mesh_api/calfem_vis_mpl_function_draw_elements
+   mesh_api/calfem_vis_mpl_function_draw_node_circles
+   mesh_api/calfem_vis_mpl_function_draw_element_values
+   mesh_api/calfem_vis_mpl_function_draw_displacements
+   mesh_api/calfem_vis_mpl_function_draw_ordered_polys
+   mesh_api/calfem_vis_mpl_function_draw_nodal_values_contourf
+   mesh_api/calfem_vis_mpl_function_draw_nodal_values_contour
+   mesh_api/calfem_vis_mpl_function_draw_nodal_values_shaded
+   mesh_api/calfem_vis_mpl_function_draw_geometry
 
 .. Two dimensional graphics functions
 .. ----------------------------------

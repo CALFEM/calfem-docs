@@ -119,10 +119,13 @@ The following functions are available for the spring element:
     :widths: 20 120
     :header-rows: 0
 
-    * - spring1e
+    * - ``spring1e``
       - Compute element matrix
-    * - spring1s
+    * - ``spring1s``
       - Compute spring force
 
-.. include:: spring1e.rst
-.. include:: spring1s.rst
+.. toctree::
+   :hidden:
+
+   spring1e
+   spring1s

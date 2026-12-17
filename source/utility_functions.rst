@@ -13,5 +13,8 @@
 
             import calfem.utils as cfu
 
-    .. include:: cfu_disp_hx.rst
-    .. include:: cfu_disp_array.rst
+    .. toctree::
+       :maxdepth: 1
+
+       cfu_disp_hx
+       cfu_disp_array

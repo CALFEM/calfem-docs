@@ -81,16 +81,22 @@ extensions.append('used_in_examples')
 # (see _ext/latex_keep_tab_label.py).
 extensions.append('latex_keep_tab_label')
 
+# The copy button leaves out the >>> and ... prompts of interactive examples,
+# so copied code runs as it is. Lines without a prompt (output) are skipped.
+copybutton_prompt_text = r">>> |\.\.\. "
+copybutton_prompt_is_regexp = True
+
 templates_path = [os.path.join(source_dir, '_templates')]
 
 
 def _included_files(src):
     """Files pulled into other pages with ``.. include::``.
 
-    Function reference pages (bar1e.rst, ...) are included into the group
-    pages (bar_functions.rst, ...). Excluding them stops Sphinx from also
-    building each one as a separate page, which defined every label twice.
-    Excluded files can still be included.
+    The example pages are included into examples.rst, and _snippets/ into
+    the pages that use them. Excluding them stops Sphinx from also building
+    each one as a separate page, which would define every label twice.
+    Excluded files can still be included. (Function pages are separate pages,
+    listed in the toctree of their group page.)
     """
     import re
     pattern = re.compile(r'^\s*\.\. include::\s+(\S+)', re.MULTILINE)
@@ -103,12 +109,38 @@ def _included_files(src):
     return sorted(found)
 
 
+def _toctree_children(src, pages):
+    """Pages listed, directly or further down, in the toctrees of ``pages``.
+
+    The function pages are their own HTML pages, listed in the toctree of their
+    group page. When a group page is excluded from a manual, its function pages
+    must be excluded too.
+    """
+    import re
+    found, todo = [], list(pages)
+    while todo:
+        page = todo.pop()
+        with open(os.path.join(src, page), encoding='utf-8') as f:
+            text = f.read().replace('\r\n', '\n')
+        for m in re.finditer(r'^([ \t]*)\.\. toctree::[^\n]*\n((?:\1[ \t]+.*\n|[ \t]*\n)*)', text, re.MULTILINE):
+            for line in m.group(2).splitlines():
+                name = line.strip()
+                if name and not name.startswith(':'):
+                    doc = name + '.rst'
+                    if doc not in found:
+                        found.append(doc)
+                        todo.append(doc)
+    return found
+
+
 exclude_patterns = _included_files(source_dir)
 
 # Pages that only have content for the other language. index.rst lists both
 # variants in its toctree; the excluded one is skipped (see suppress_warnings).
 # mesh_functions documents the Python-only GMSH library (calfem.mesh, calfem.geometry).
-exclude_patterns += ['general_purpose_python.rst', 'utility_functions.rst', 'mesh_functions.rst']
+_other_language = ['general_purpose_python.rst', 'utility_functions.rst', 'mesh_functions.rst']
+exclude_patterns += _other_language
+exclude_patterns += _toctree_children(source_dir, _other_language)
 
 # Argument names that differ between the MATLAB and Python implementations.
 # Shared description text writes |arg-n| etc.; each manual shows its own name.

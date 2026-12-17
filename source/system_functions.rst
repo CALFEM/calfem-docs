@@ -49,13 +49,35 @@ analysis, a function for static condensation, a function for extraction of eleme
 displacements from the global displacement vector and a function for extraction of element
 coordinates.
 
-.. include:: assem.rst
-.. include:: coordxtr.rst
-.. include:: eigen.rst
-.. include:: extract_ed.rst
-.. include:: red.rst
-.. include:: solveq.rst
-.. include:: statcon.rst
+.. list-table::
+    :widths: 20 120
+    :header-rows: 0
+
+    * - ``assem``
+      - Assemble element matrices
+    * - ``coordxtr``
+      - Extract element coordinates from a global coordinate matrix
+    * - ``eigen``
+      - Solve the generalized eigenvalue problem
+    * - ``extract_ed``
+      - Extract element nodal quantities from a global solution vector
+    * - ``red``
+      - Reduce the size of a square matrix by omitting rows and columns
+    * - ``solveq``
+      - Solve equation system
+    * - ``statcon``
+      - Reduce system of equations by static condensation
+
+.. toctree::
+   :hidden:
+
+   assem
+   coordxtr
+   eigen
+   extract_ed
+   red
+   solveq
+   statcon
 
 Dynamic system functions
 ========================
@@ -63,14 +85,44 @@ Dynamic system functions
 The group of system functions comprises functions for solving linear dynamic systems
 by time stepping or modal analysis, functions for frequency domain analysis, etc.
 
-.. include:: dyna2.rst
-.. include:: dyna2f.rst
-.. include:: fft.rst
-.. include:: freqresp.rst
-.. include:: gfunc.rst
-.. include:: ifft.rst
-.. include:: ritz.rst
-.. include:: spectra.rst
-.. include:: step1.rst
-.. include:: step2.rst
-.. include:: sweep.rst
+.. list-table::
+    :widths: 20 120
+    :header-rows: 0
+
+    * - ``dyna2``
+      - Compute the dynamic solution to a set of uncoupled second-order differential equations
+    * - ``dyna2f``
+      - Compute the dynamic solution to a set of uncoupled second-order differential equations
+    * - ``fft``
+      - Transform functions in time domain to frequency domain
+    * - ``freqresp``
+      - Compute frequency response of a known discrete time response
+    * - ``gfunc``
+      - Form vector with function values at equally spaced points by linear interpolation
+    * - ``ifft``
+      - Transform function in frequency domain to time domain
+    * - ``ritz``
+      - Compute approximative eigenvalues and eigenvectors by the Lanczos method
+    * - ``spectra``
+      - Compute seismic response spectra for elastic design
+    * - ``step1``
+      - Compute the dynamic solution to a set of first order differential equations
+    * - ``step2``
+      - Compute the dynamic solution to a set of second order differential equations
+    * - ``sweep``
+      - Compute complex frequency response functions
+
+.. toctree::
+   :hidden:
+
+   dyna2
+   dyna2f
+   fft
+   freqresp
+   gfunc
+   ifft
+   ritz
+   spectra
+   step1
+   step2
+   sweep

@@ -7,13 +7,13 @@ Bar elements are available for one, two, and three-dimensional analysis.
     :widths: 20 120
     :header-rows: 0
 
-    * - bar1e
+    * - ``bar1e``
       - Compute element matrix
-    * - bar1s
+    * - ``bar1s``
       - Compute normal force
-    * - bar1we
+    * - ``bar1we``
       - Compute element matrix for bar element with elastic support
-    * - bar1ws
+    * - ``bar1ws``
       - Compute normal force for bar element with elastic support
 
 
@@ -21,13 +21,13 @@ Bar elements are available for one, two, and three-dimensional analysis.
     :widths: 20 120
     :header-rows: 0
 
-    * - bar2e
+    * - ``bar2e``
       - Compute element matrix
-    * - bar2s
+    * - ``bar2s``
       - Compute normal force
-    * - bar2ge
+    * - ``bar2ge``
       - Compute element matrix for bar element with geometric nonlinearity
-    * - bar2gs
+    * - ``bar2gs``
       - Compute axial and normal forces for bar element with geometric nonlinearity
 
 
@@ -35,9 +35,9 @@ Bar elements are available for one, two, and three-dimensional analysis.
     :widths: 20 120
     :header-rows: 0
 
-    * - bar3e
+    * - ``bar3e``
       - Compute element matrix
-    * - bar3s
+    * - ``bar3s``
       - Compute normal force
 
 
@@ -73,21 +73,30 @@ Bar elements are available for one, two, and three-dimensional analysis.
 .. 1D Bar elements
 .. ---------------
 
-.. include:: bar1e.rst
-.. include:: bar1s.rst
-.. include:: bar1we.rst
-.. include:: bar1ws.rst
+.. toctree::
+   :hidden:
+
+   bar1e
+   bar1s
+   bar1we
+   bar1ws
 
 .. 2D bar elements
 .. ---------------
 
-.. include:: bar2e.rst
-.. include:: bar2s.rst
-.. include:: bar2ge.rst
-.. include:: bar2gs.rst
+.. toctree::
+   :hidden:
+
+   bar2e
+   bar2s
+   bar2ge
+   bar2gs
 
 .. 3D bar elements
 .. ---------------
 
-.. include:: bar3e.rst
-.. include:: bar3s.rst
+.. toctree::
+   :hidden:
+
+   bar3e
+   bar3s

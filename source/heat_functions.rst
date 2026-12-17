@@ -1,5 +1,5 @@
-Heat Flow Elements
-==================
+Heat flow element functions
+===========================
 
 Heat flow elements are available for one, two, and three-dimensional analysis.
 For one-dimensional heat flow the spring element ``spring1`` is used.
@@ -74,48 +74,54 @@ Element types
     :widths: 20 120
     :header-rows: 0
 
-    * - flw2te
+    * - ``flw2te``
       - Compute element matrices for a triangular element
-    * - flw2ts
+    * - ``flw2ts``
       - Compute temperature gradients and flux
-    * - flw2qe
+    * - ``flw2qe``
       - Compute element matrices for a quadrilateral element
-    * - flw2qs
+    * - ``flw2qs``
       - Compute temperature gradients and flux
-    * - flw2i4e
+    * - ``flw2i4e``
       - Compute element matrices, 4 node isoparametric element
-    * - flw2i4s
+    * - ``flw2i4s``
       - Compute temperature gradients and flux
-    * - flw2i8e
+    * - ``flw2i8e``
       - Compute element matrices, 8 node isoparametric element
-    * - flw2i8s
+    * - ``flw2i8s``
       - Compute temperature gradients and flux
 
 .. list-table:: 3D heat flow functions
     :widths: 20 120
     :header-rows: 0
 
-    * - flw3i8e
+    * - ``flw3i8e``
       - Compute element matrices, 8 node isoparametric element
-    * - flw3i8s
+    * - ``flw3i8s``
       - Compute temperature gradients and flux
 
 .. 2D Heat Flow Functions
 .. ----------------------
 
-.. include:: flw2te.rst
-.. include:: flw2ts.rst
-.. include:: flw2qe.rst
-.. include:: flw2qs.rst
-.. include:: flw2i4e.rst
-.. include:: flw2i4s.rst
-.. include:: flw2i8e.rst
-.. include:: flw2i8s.rst
+.. toctree::
+   :hidden:
+
+   flw2te
+   flw2ts
+   flw2qe
+   flw2qs
+   flw2i4e
+   flw2i4s
+   flw2i8e
+   flw2i8s
 
 
 .. 3D Heat Flow Functions
 .. ----------------------
 
-.. include:: flw3i8e.rst
-.. include:: flw3i8s.rst
+.. toctree::
+   :hidden:
+
+   flw3i8e
+   flw3i8s
 

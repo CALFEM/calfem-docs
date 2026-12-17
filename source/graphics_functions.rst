@@ -16,12 +16,38 @@ principal stresses can be displayed for two-dimensional models.
 Two-dimensional graphics functions
 ----------------------------------
 
-.. include:: dispbeam2.rst
-.. include:: eldraw2.rst
-.. include:: eldisp2.rst
-.. include:: elflux2.rst
-.. include:: eliso2.rst
-.. include:: elprinc2.rst
-.. include:: scalfact2.rst
-.. include:: scalgraph2.rst
-.. include:: secforce2.rst
+.. list-table::
+    :widths: 20 120
+    :header-rows: 0
+
+    * - ``dispbeam2``
+      - Draw the displacements for a two-dimensional beam element
+    * - ``eldraw2``
+      - Draw the undeformed mesh for a two-dimensional structure
+    * - ``eldisp2``
+      - Draw the deformed mesh for a two-dimensional structure
+    * - ``elflux2``
+      - Draw element flow arrows for two-dimensional elements
+    * - ``eliso2``
+      - Display element iso lines for two-dimensional elements
+    * - ``elprinc2``
+      - Draw element principal stresses as arrows for two-dimensional elements
+    * - ``scalfact2``
+      - Determine scale factor for drawing computational results
+    * - ``scalgraph2``
+      - Draw a graphic scale
+    * - ``secforce2``
+      - Draw the section force diagrams of a two-dimensional bar or beam element in its global position
+
+.. toctree::
+   :hidden:
+
+   dispbeam2
+   eldraw2
+   eldisp2
+   elflux2
+   eliso2
+   elprinc2
+   scalfact2
+   scalgraph2
+   secforce2

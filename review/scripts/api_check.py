@@ -25,9 +25,25 @@ exported = set()
 for m in MODULES:
     exported |= {n for n in dir(importlib.import_module(m)) if not n.startswith("_")}
 
+def toctree_entries(text):
+    """Document names listed in the toctrees of an rst file."""
+    entries, inside, indent = [], False, 0
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(".. toctree::"):
+            inside, indent = True, len(line) - len(line.lstrip())
+        elif inside:
+            if stripped and len(line) - len(line.lstrip()) <= indent:
+                inside = False
+            elif stripped and not stripped.startswith(":"):
+                entries.append(stripped)
+    return entries
+
+
 documented = {}
 for g in GROUPS:
-    for page in re.findall(r"include::\s*(\S+)\.rst", (src / f"{g}.rst").read_text(encoding="utf-8")):
+    # function pages are listed in the toctree of their group page
+    for page in toctree_entries((src / f"{g}.rst").read_text(encoding="utf-8")):
         documented[page] = g
 
 print("\nDocumented but not exported by calfem-python:")
