@@ -87,22 +87,49 @@ beam3e
 
     .. math::
 
-        \bar{\mathbf{K}}^e = \left[
-        \begin{array}{cccccccccccc}
-        \frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 & -\frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 \\
-        0 & \frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & \frac{6D_{EI_{\bar z}}}{L^2} & 0 & -\frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & \frac{6D_{EI_{\bar z}}}{L^2} \\
-        0 & 0 & \frac{12D_{EI_{\bar y}}}{L^3} & 0 & -\frac{6D_{EI_{\bar y}}}{L^2} & 0 & 0 & 0 & -\frac{12D_{EI_{\bar y}}}{L^3} & 0 & -\frac{6D_{EI_{\bar y}}}{L^2} & 0 \\
-        0 & 0 & 0 & \frac{D_{GK}}{L} & 0 & 0 & 0 & 0 & 0 & -\frac{D_{GK}}{L} & 0 & 0 \\
-        0 & 0 & -\frac{6D_{EI_{\bar y}}}{L^2} & 0 & \frac{4D_{EI_{\bar y}}}{L} & 0 & 0 & 0 & \frac{6D_{EI_{\bar y}}}{L^2} & 0 & \frac{2D_{EI_{\bar y}}}{L} & 0 \\
-        0 & \frac{6D_{EI_{\bar z}}}{L^2} & 0 & 0 & 0 & \frac{4D_{EI_{\bar z}}}{L} & 0 & -\frac{6D_{EI_{\bar z}}}{L^2} & 0 & 0 & 0 & \frac{2D_{EI_{\bar z}}}{L} \\
-        -\frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 & \frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 \\
-        0 & -\frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & -\frac{6D_{EI_{\bar z}}}{L^2} & 0 & \frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & -\frac{6D_{EI_{\bar z}}}{L^2} \\
-        0 & 0 & -\frac{12D_{EI_{\bar y}}}{L^3} & 0 & \frac{6D_{EI_{\bar y}}}{L^2} & 0 & 0 & 0 & \frac{12D_{EI_{\bar y}}}{L^3} & 0 & \frac{6D_{EI_{\bar y}}}{L^2} & 0 \\
-        0 & 0 & 0 & -\frac{D_{GK}}{L} & 0 & 0 & 0 & 0 & 0 & \frac{D_{GK}}{L} & 0 & 0 \\
-        0 & 0 & -\frac{6D_{EI_{\bar y}}}{L^2} & 0 & \frac{2D_{EI_{\bar y}}}{L} & 0 & 0 & 0 & \frac{6D_{EI_{\bar y}}}{L^2} & 0 & \frac{4D_{EI_{\bar y}}}{L} & 0 \\
-        0 & \frac{6D_{EI_{\bar z}}}{L^2} & 0 & 0 & 0 & \frac{2D_{EI_{\bar z}}}{L} & 0 & -\frac{6D_{EI_{\bar z}}}{L^2} & 0 & 0 & 0 & \frac{4D_{EI_{\bar z}}}{L}
-        \end{array}
-        \right]
+        \bar{\mathbf{K}}^e =
+        \begin{bmatrix}
+        \bar{\mathbf{K}}_{11} & \bar{\mathbf{K}}_{12} \\
+        \bar{\mathbf{K}}_{12}^T & \bar{\mathbf{K}}_{22}
+        \end{bmatrix}
+
+    with the :math:`6 \times 6` blocks
+
+    .. math::
+
+        \bar{\mathbf{K}}_{11} =
+        \begin{bmatrix}
+        \frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 \\
+        0 & \frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & \frac{6D_{EI_{\bar z}}}{L^2} \\
+        0 & 0 & \frac{12D_{EI_{\bar y}}}{L^3} & 0 & -\frac{6D_{EI_{\bar y}}}{L^2} & 0 \\
+        0 & 0 & 0 & \frac{D_{GK}}{L} & 0 & 0 \\
+        0 & 0 & -\frac{6D_{EI_{\bar y}}}{L^2} & 0 & \frac{4D_{EI_{\bar y}}}{L} & 0 \\
+        0 & \frac{6D_{EI_{\bar z}}}{L^2} & 0 & 0 & 0 & \frac{4D_{EI_{\bar z}}}{L}
+        \end{bmatrix}
+
+    .. math::
+
+        \bar{\mathbf{K}}_{12} =
+        \begin{bmatrix}
+        -\frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 \\
+        0 & -\frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & \frac{6D_{EI_{\bar z}}}{L^2} \\
+        0 & 0 & -\frac{12D_{EI_{\bar y}}}{L^3} & 0 & -\frac{6D_{EI_{\bar y}}}{L^2} & 0 \\
+        0 & 0 & 0 & -\frac{D_{GK}}{L} & 0 & 0 \\
+        0 & 0 & \frac{6D_{EI_{\bar y}}}{L^2} & 0 & \frac{2D_{EI_{\bar y}}}{L} & 0 \\
+        0 & -\frac{6D_{EI_{\bar z}}}{L^2} & 0 & 0 & 0 & \frac{2D_{EI_{\bar z}}}{L}
+        \end{bmatrix}
+
+    .. math::
+
+        \bar{\mathbf{K}}_{22} =
+        \begin{bmatrix}
+        \frac{D_{EA}}{L} & 0 & 0 & 0 & 0 & 0 \\
+        0 & \frac{12D_{EI_{\bar z}}}{L^3} & 0 & 0 & 0 & -\frac{6D_{EI_{\bar z}}}{L^2} \\
+        0 & 0 & \frac{12D_{EI_{\bar y}}}{L^3} & 0 & \frac{6D_{EI_{\bar y}}}{L^2} & 0 \\
+        0 & 0 & 0 & \frac{D_{GK}}{L} & 0 & 0 \\
+        0 & 0 & \frac{6D_{EI_{\bar y}}}{L^2} & 0 & \frac{4D_{EI_{\bar y}}}{L} & 0 \\
+        0 & -\frac{6D_{EI_{\bar z}}}{L^2} & 0 & 0 & 0 & \frac{4D_{EI_{\bar z}}}{L}
+        \end{bmatrix}
 
     where the axial stiffness :math:`D_{EA}`, the bending stiffness :math:`D_{EI_{\bar z}}`, the bending stiffness :math:`D_{EI_{\bar y}}`, and the Saint-Venant torsion stiffness :math:`D_{GK}` are given by
 
@@ -120,22 +147,20 @@ beam3e
 
     .. math::
 
-        \mathbf{G} = \left[
-        \begin{array}{cccccccccccc}
-        n_{x\bar{x}} & n_{y\bar{x}} & n_{z\bar{x}} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-        n_{x\bar{y}} & n_{y\bar{y}} & n_{z\bar{y}} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-        n_{x\bar{z}} & n_{y\bar{z}} & n_{z\bar{z}} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-        0 & 0 & 0 & n_{x\bar{x}} & n_{y\bar{x}} & n_{z\bar{x}} & 0 & 0 & 0 & 0 & 0 & 0 \\
-        0 & 0 & 0 & n_{x\bar{y}} & n_{y\bar{y}} & n_{z\bar{y}} & 0 & 0 & 0 & 0 & 0 & 0 \\
-        0 & 0 & 0 & n_{x\bar{z}} & n_{y\bar{z}} & n_{z\bar{z}} & 0 & 0 & 0 & 0 & 0 & 0 \\
-        0 & 0 & 0 & 0 & 0 & 0 & n_{x\bar{x}} & n_{y\bar{x}} & n_{z\bar{x}} & 0 & 0 & 0 \\
-        0 & 0 & 0 & 0 & 0 & 0 & n_{x\bar{y}} & n_{y\bar{y}} & n_{z\bar{y}} & 0 & 0 & 0 \\
-        0 & 0 & 0 & 0 & 0 & 0 & n_{x\bar{z}} & n_{y\bar{z}} & n_{z\bar{z}} & 0 & 0 & 0 \\
-        0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & n_{x\bar{x}} & n_{y\bar{x}} & n_{z\bar{x}} \\
-        0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & n_{x\bar{y}} & n_{y\bar{y}} & n_{z\bar{y}} \\
-        0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & n_{x\bar{z}} & n_{y\bar{z}} & n_{z\bar{z}}
-        \end{array}
-        \right]
+        \mathbf{G} =
+        \begin{bmatrix}
+        \boldsymbol{\lambda} & \mathbf{0} & \mathbf{0} & \mathbf{0} \\
+        \mathbf{0} & \boldsymbol{\lambda} & \mathbf{0} & \mathbf{0} \\
+        \mathbf{0} & \mathbf{0} & \boldsymbol{\lambda} & \mathbf{0} \\
+        \mathbf{0} & \mathbf{0} & \mathbf{0} & \boldsymbol{\lambda}
+        \end{bmatrix}
+        \qquad
+        \boldsymbol{\lambda} =
+        \begin{bmatrix}
+        n_{x\bar{x}} & n_{y\bar{x}} & n_{z\bar{x}} \\
+        n_{x\bar{y}} & n_{y\bar{y}} & n_{z\bar{y}} \\
+        n_{x\bar{z}} & n_{y\bar{z}} & n_{z\bar{z}}
+        \end{bmatrix}
 
     with the direction cosines computed as
 

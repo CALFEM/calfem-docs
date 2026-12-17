@@ -81,9 +81,8 @@ statcon
             print(K1)
             print(f1)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             [[ 600. -600.]
              [-600.  600.]]
@@ -101,9 +100,8 @@ statcon
 
             [K1, f1] = statcon(K, f, [2])
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             K1 =
                600  -600

@@ -77,9 +77,8 @@ fft
             print(len(p))
             print(freq[k])
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             20
             2.0
@@ -98,9 +97,8 @@ fft
             n = length(p)
             fpeak = freq(k)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             n =
                 20

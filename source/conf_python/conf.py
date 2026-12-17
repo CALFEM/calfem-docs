@@ -78,6 +78,9 @@ extensions.append('only_language')
 extensions.append('autolink_functions')
 # Each function page lists the examples that call it (see _ext/used_in_examples.py).
 extensions.append('used_in_examples')
+# In the PDF a tab label ("Output") stays on the page of its code block
+# (see _ext/latex_keep_tab_label.py).
+extensions.append('latex_keep_tab_label')
 
 templates_path = [os.path.join(source_dir, '_templates')]
 
@@ -185,7 +188,9 @@ latex_documents = [
 latex_elements = {
     'papersize': '',
     'makeindex': r'\usepackage{makeidx}\makeindex',
-    'printindex': r'\printindex',
+    # One column: long names such as calfem.vis_mpl.draw_nodal_values_contourf
+    # do not fit in half the text width and ran into the other column.
+    'printindex': r'\def\twocolumn[#1]{#1}\printindex',
     'pointsize': '10pt',
     'preamble': r"""
 \geometry{
@@ -381,6 +386,12 @@ latex_elements = {
 {\endlist}
 \renewcommand*\descriptionlabel[1]{\hspace\labelsep
                                    \sffamily\bfseries\fontsize{9}{11}\selectfont #1}
+
+% Keep a field heading (Syntax, Description, ...) on the same page as the
+% first lines of its body. The heading is the first line of the paragraph
+% that holds the body text, so \clubpenalty forbids a break right after it.
+\let\calfem@lineitem\sphinxlineitem
+\renewcommand\sphinxlineitem{\Needspace{7\baselineskip}\clubpenalty\@M\calfem@lineitem}
 
 % \sffamily\bfseries #1                                   
                                    

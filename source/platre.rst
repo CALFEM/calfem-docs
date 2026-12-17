@@ -127,22 +127,47 @@ platre
 
     .. math::
 
-        \mathbf{C} = \left[
-        \begin{array}{cccccccccccc}
-        1 & -a & -b & a^2 & ab & b^2 & -a^3 & -a^2b & -ab^2 & -b^3 & a^3b & ab^3 \\
-        0 & 0 & 1 & 0 & -a & -2b & 0 & a^2 & 2ab & 3b^2 & -a^3 & -3ab^2 \\
-        0 & -1 & 0 & 2a & b & 0 & -3a^2 & -2ab & -b^2 & 0 & 3a^2b & b^3 \\
-        1 & a & -b & a^2 & -ab & b^2 & a^3 & -a^2b & ab^2 & -b^3 & -a^3b & -ab^3 \\
-        0 & 0 & 1 & 0 & a & -2b & 0 & a^2 & -2ab & 3b^2 & a^3 & 3ab^2 \\
-        0 & -1 & 0 & -2a & b & 0 & -3a^2 & 2ab & -b^2 & 0 & 3a^2b & b^3 \\
-        1 & a & b & a^2 & ab & b^2 & a^3 & a^2b & ab^2 & b^3 & a^3b & ab^3 \\
-        0 & 0 & 1 & 0 & a & 2b & 0 & a^2 & 2ab & 3b^2 & a^3 & 3ab^2 \\
-        0 & -1 & 0 & -2a & -b & 0 & -3a^2 & -2ab & -b^2 & 0 & -3a^2b & -b^3 \\
-        1 & -a & b & a^2 & -ab & b^2 & -a^3 & a^2b & -ab^2 & b^3 & -a^3b & -ab^3 \\
-        0 & 0 & 1 & 0 & -a & 2b & 0 & a^2 & -2ab & 3b^2 & -a^3 & -3ab^2 \\
-        0 & -1 & 0 & 2a & -b & 0 & -3a^2 & 2ab & -b^2 & 0 & -3a^2b & -b^3
-        \end{array}
-        \right]
+        \mathbf{C} = \begin{bmatrix} \mathbf{C}_1 & \mathbf{C}_2 \end{bmatrix}
+
+    where the first six columns are
+
+    .. math::
+
+        \mathbf{C}_1 =
+        \begin{bmatrix}
+        1 & -a & -b & a^2 & ab & b^2 \\
+        0 & 0 & 1 & 0 & -a & -2b \\
+        0 & -1 & 0 & 2a & b & 0 \\
+        1 & a & -b & a^2 & -ab & b^2 \\
+        0 & 0 & 1 & 0 & a & -2b \\
+        0 & -1 & 0 & -2a & b & 0 \\
+        1 & a & b & a^2 & ab & b^2 \\
+        0 & 0 & 1 & 0 & a & 2b \\
+        0 & -1 & 0 & -2a & -b & 0 \\
+        1 & -a & b & a^2 & -ab & b^2 \\
+        0 & 0 & 1 & 0 & -a & 2b \\
+        0 & -1 & 0 & 2a & -b & 0
+        \end{bmatrix}
+
+    and the last six columns are
+
+    .. math::
+
+        \mathbf{C}_2 =
+        \begin{bmatrix}
+        -a^3 & -a^2b & -ab^2 & -b^3 & a^3b & ab^3 \\
+        0 & a^2 & 2ab & 3b^2 & -a^3 & -3ab^2 \\
+        -3a^2 & -2ab & -b^2 & 0 & 3a^2b & b^3 \\
+        a^3 & -a^2b & ab^2 & -b^3 & -a^3b & -ab^3 \\
+        0 & a^2 & -2ab & 3b^2 & a^3 & 3ab^2 \\
+        -3a^2 & 2ab & -b^2 & 0 & 3a^2b & b^3 \\
+        a^3 & a^2b & ab^2 & b^3 & a^3b & ab^3 \\
+        0 & a^2 & 2ab & 3b^2 & a^3 & 3ab^2 \\
+        -3a^2 & -2ab & -b^2 & 0 & -3a^2b & -b^3 \\
+        -a^3 & a^2b & -ab^2 & b^3 & -a^3b & -ab^3 \\
+        0 & a^2 & -2ab & 3b^2 & -a^3 & -3ab^2 \\
+        -3a^2 & 2ab & -b^2 & 0 & -3a^2b & -b^3
+        \end{bmatrix}
 
     .. math::
 

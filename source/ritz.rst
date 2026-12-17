@@ -71,9 +71,8 @@ ritz
         Le = eigen(K, M)
         L2 = ritz(K, M, f, 2)
 
-    Output:
-
     .. code-block:: none
+        :caption: Output
 
         L =
            1.0e+03 *

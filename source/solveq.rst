@@ -118,9 +118,8 @@ solveq
             print(a)
             print(r)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             [[0.        ]
              [0.06666667]
@@ -141,9 +140,8 @@ solveq
             bc = [1 0];
             [a, r] = solveq(K, f, bc)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             a =
                      0

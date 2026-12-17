@@ -241,13 +241,15 @@ beam2gxs
     .. math::
 
         \mathbf{C}^{-1}_{\text{beam}} =
-        \frac{1}{k\,(kL \sin kL - 2(1-\cos kL))}
+        \frac{1}{k\,(kLs - 2(1-c))}
         \begin{bmatrix}
-        k (kL \sin kL+\cos kL-1) & -kL \cos kL+\sin kL & -k (1-\cos kL) & -\sin kL+kL \\
-        - k^2  \sin kL & -k (1-\cos kL) &  k^2  \sin kL & -k (1-\cos kL) \\
-        -k(1-\cos kL) & kL \cos kL-\sin kL & k (1-\cos kL) & \sin kL-kL \\
-        k\sin kL & kL \sin kL+\cos kL-1 & -k \sin kL & 1-\cos kL
+        k (kLs+c-1) & -kLc+s & -k (1-c) & -s+kL \\
+        -k^2 s & -k (1-c) &  k^2 s & -k (1-c) \\
+        -k(1-c) & kLc-s & k (1-c) & s-kL \\
+        ks & kLs+c-1 & -k s & 1-c
         \end{bmatrix}
+
+    where :math:`s = \sin kL` and :math:`c = \cos kL`.
 
     For an axial tensile force (:math:`Q_{\bar{x}} > 0`) we have
 
@@ -327,13 +329,15 @@ beam2gxs
     .. math::
 
         \mathbf{C}^{-1}_{\text{beam}} =
-        \frac{1}{k\,(2(\cosh kL - 1) - kL \sinh kL)}
+        \frac{1}{k\,(2(c - 1) - kLs)}
         \begin{bmatrix}
-        k (-kL \sinh kL+\cosh kL-1) & -kL \cosh kL+\sinh kL & k (\cosh kL-1) & -\sinh kL+kL \\
-        k^2 \sinh kL & k (\cosh kL-1) & -k^2 \sinh kL & k (\cosh kL-1) \\
-        k (\cosh kL-1) & kL \cosh kL-\sinh kL & -k (\cosh kL-1) & \sinh kL-kL \\
-        -k \sinh kL & -kL \sinh kL+\cosh kL-1 & k \sinh kL & 1-\cosh kL
+        k (-kLs+c-1) & -kLc+s & k (c-1) & -s+kL \\
+        k^2 s & k (c-1) & -k^2 s & k (c-1) \\
+        k (c-1) & kLc-s & -k (c-1) & s-kL \\
+        -k s & -kLs+c-1 & k s & 1-c
         \end{bmatrix}
+
+    where :math:`s = \sinh kL` and :math:`c = \cosh kL`.
 
     If :math:`Q_{\bar{x}}` is zero, the displacement, the rotation, and the section forces are computed as in :code:`beam2s`.
 

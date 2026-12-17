@@ -91,9 +91,8 @@ eigen
             print(X)
             print(np.sqrt(L) / (2 * np.pi))
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             [ 292.89321881 1707.10678119]
             [[ 0.5        -0.5       ]
@@ -112,9 +111,8 @@ eigen
             [L, X] = eigen(K, M)
             freq = sqrt(L) / (2*pi)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             L =
                1.0e+03 *

@@ -83,9 +83,8 @@ gfunc
             print(t)
             print(g)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             [0.   0.25 0.5  0.75 1.   1.25 1.5 ]
             [0.  0.5 1.  1.  1.  0.5 0. ]
@@ -101,9 +100,8 @@ gfunc
 
             [t, g] = gfunc(G, 0.25)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             t =
                      0    0.2500    0.5000    0.7500    1.0000    1.2500    1.5000

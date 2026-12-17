@@ -139,26 +139,32 @@ soli8e
 
         \mathbf{u}(\xi, \eta, \zeta) = \mathbf{N}^e \mathbf{a}^e
 
+    where
+
+    .. math::
+
         \mathbf{u} =
         \begin{bmatrix}
             u_x \\
             u_y \\
             u_z
         \end{bmatrix}
-        \quad
-        \mathbf{N}^e =
-        \begin{bmatrix}
-            N^e_1 & 0 & 0 & N^e_2 & 0 & 0 & \dots & N^e_8 & 0 & 0 \\
-            0 & N^e_1 & 0 & 0 & N^e_2 & 0 & \dots & 0 & N^e_8 & 0 \\
-            0 & 0 & N^e_1 & 0 & 0 & N^e_2 & \dots & 0 & 0 & N^e_8 \\
-        \end{bmatrix}
-        \quad
+        \qquad
         \mathbf{a}^e =
         \begin{bmatrix}
             u_1 \\
             u_2 \\
             \vdots \\
             u_{24}
+        \end{bmatrix}
+
+    .. math::
+
+        \mathbf{N}^e =
+        \begin{bmatrix}
+            N^e_1 & 0 & 0 & N^e_2 & 0 & 0 & \dots & N^e_8 & 0 & 0 \\
+            0 & N^e_1 & 0 & 0 & N^e_2 & 0 & \dots & 0 & N^e_8 & 0 \\
+            0 & 0 & N^e_1 & 0 & 0 & N^e_2 & \dots & 0 & 0 & N^e_8
         \end{bmatrix}
 
     The element shape functions are given by

@@ -71,9 +71,8 @@ ifft
             x = np.fft.ifft(p)
             print(np.max(np.abs(x.real - g)))
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             2.220446049250313e-16
 
@@ -89,9 +88,8 @@ ifft
             x = ifft(p);
             err = max(abs(real(x) - g))
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             err =
                3.3307e-16

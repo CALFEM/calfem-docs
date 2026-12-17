@@ -129,9 +129,8 @@ coordxtr
             print(ex)
             print(ey)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             [[0. 2.]
              [2. 2.]]
@@ -153,9 +152,8 @@ coordxtr
 
             [Ex, Ey] = coordxtr(Edof, Coord, Dof, 2)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             Ex =
                  0     2

@@ -61,9 +61,8 @@ dyna2
 
         X = dyna2(w2, xi, f, g', dt)
 
-    Output:
-
     .. code-block:: none
+        :caption: Output
 
         X =
                  0    0.0044    0.0238    0.0347    0.0029   -0.0255   -0.0025    0.0218    0.0023

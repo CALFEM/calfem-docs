@@ -155,9 +155,8 @@ step2
             modelhist, dofhist = cfc.step2(K, C, M, f, a0, da0, [], ip, [], [])
             print(modelhist['a'])
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             [[ 1.          0.73278307  0.07394206 -0.62441609 -0.98906514 -0.8251243
               -0.22020909  0.50239331  0.95649972]]
@@ -180,9 +179,8 @@ step2
             [a, da, d2a] = step2(K, C, M, f, a0, da0, [], ip);
             a
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             a =
                 1.0000    0.7328    0.0739   -0.6244   -0.9891   -0.8251   -0.2202    0.5024    0.9565

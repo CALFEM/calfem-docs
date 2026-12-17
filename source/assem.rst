@@ -71,11 +71,11 @@ assem
         el_{nel}
         \end{array}
         \quad
-        \begin{array}{cccccc}
-        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-        \vdots & \vdots &  &  &  & \vdots \\
-        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned}
+        \begin{array}{cccc}
+        dof_1 & dof_2 & \cdots & dof_{ned} \\
+        dof_1 & dof_2 & \cdots & dof_{ned} \\
+        \vdots & \vdots &  & \vdots \\
+        dof_1 & dof_2 & \cdots & dof_{ned}
         \end{array}
         \right] \right\} \text{one row for each element}`
 
@@ -85,11 +85,11 @@ assem
         \begin{array}{c}
         \end{array}
         \quad
-        \begin{array}{cccccc}
-        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned} \\
-        \vdots & \vdots &  &  &  & \vdots \\
-        dof_1 & dof_2 & \cdots & \cdots & \cdots & dof_{ned}
+        \begin{array}{cccc}
+        dof_1 & dof_2 & \cdots & dof_{ned} \\
+        dof_1 & dof_2 & \cdots & dof_{ned} \\
+        \vdots & \vdots &  & \vdots \\
+        dof_1 & dof_2 & \cdots & dof_{ned}
         \end{array}
         \right] \right\} \text{one row for each element}`
 
@@ -119,9 +119,8 @@ assem
             K = cfc.assem(edof[1, :], K, Ke2)
             print(K)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             [[ 1500. -1500.     0.]
              [-1500.  2500. -1000.]
@@ -141,9 +140,8 @@ assem
             K = assem(Edof(1,:), K, Ke1);
             K = assem(Edof(2,:), K, Ke2)
 
-        Output:
-
         .. code-block:: none
+            :caption: Output
 
             K =
                     1500       -1500           0
