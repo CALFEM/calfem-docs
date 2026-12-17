@@ -343,7 +343,7 @@ calfem.geometry
 ~~~~~~~~~~~~~~~
 
 .. list-table::
-    :widths: 20 120
+    :widths: 45 95
     :header-rows: 0
 
     * - ``geometry``
@@ -358,7 +358,7 @@ calfem.mesh
 ~~~~~~~~~~~
 
 .. list-table::
-    :widths: 20 120
+    :widths: 45 95
     :header-rows: 0
 
     * - ``create_mesh``
@@ -376,7 +376,7 @@ calfem.utils
 ~~~~~~~~~~~~
 
 .. list-table::
-    :widths: 20 120
+    :widths: 65 75
     :header-rows: 0
 
     * - ``apply_bc``
@@ -415,7 +415,7 @@ calfem.vis_mpl
 ~~~~~~~~~~~~~~
 
 .. list-table::
-    :widths: 20 120
+    :widths: 65 75
     :header-rows: 0
 
     * - ``draw_mesh``
